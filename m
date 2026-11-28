@@ -1,58 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795699673;
-	b=2X04IhJrH97GtabZdIcf4pK1Lg1Ds9F8woD3NL7Xzah6ouHC2g6Fm6zSjh4qP6EZrt0V
-	 uozVlvoXmSu6z0wFdXdKGfjIep5wiKT06twU58RIEca9iarlgZ3Hz7bIzTjPLgu2I0FLA
-	 iMOCqzCOx8zD5orm75B28JgtRwGgr1/rg4MR5Q9naeEI7OJ4abxnvF4XJ8YJjEbYawT30
-	 HezqOWi4IB0uo0EPWLhojjlpwDCalY81Vl7LFhmHdzfFFX5ci8GuCh72HfUkFtJiW6Nbo
-	 cZ3l0KUoEb/ArqP1z09pNADhhaHh3E25Co8dyIo7Q1WKSh1YQ9cQINkSdhyvP6OY1eA==
+	t=1795891725;
+	b=CcSswKbZxLRwhaW9cydUaPrT1gbm0EhYaFzZY+aMrXFXjhdUsxaKx3Hmpqj0JSmcNj4V
+	 3YRjgsKZhWB7VafYzHM6v/0mVXdIAJqnDadmii3MdG0dUfvTb1nPL1ntZtrVbmQdByQEm
+	 q3+hmsfTXPtNXYoNZJkk6DfZTrwGHPx0fzeBt7NmwH6eJLpWg1eoJWlkHd+nSENj09EXz
+	 N8y7C6gZssNWCrVLXSTXl9eM4PwWAgJHkI9fBYny7/gXcDKmZYBOqesSXIHzf+EUdS9ij
+	 AajOYRkFJbkesSRs7k6R3RRMbPWgndzipquoeY8U+gzp1Yas9TBKKLdHBdzkVxJfY7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795699673;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
-	bh=gzzgXOgo3+SNm0ByCjOvIm/1n5ybZt8er0jBZ3680yc=;
-	b=SfjGnqwaypiY+fmjdfrci+Hu0WfYZlzrVMiA63qNUi66tqdG/rZLOHiVD8CCn7BisUa4
-	 KV7gX41HHYpnJLI+u/lUZehAYK+O994MpMn0fBrrxkghQWdSIFVFAJwichKirhjrabM9q
-	 ErHeyVvF4+l0lZFDG11Jxg7AbhHp+zxcNVeJh0jA9z5jLqbJUgilC2vkgUBLYBIY+zARR
-	 d7BYNKmwIGHGm7dYUJD0pFNCRk/xQxGSxpKY0eIRQu8yls+HgpiCLhpudREEAnJssNQvs
-	 EPTUj8F+qZfJGdepOdMrqXJ88A7AXSmcCzLum5b9s/oCAposEbtAw6cNW0sGrEySg+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795891725;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=tP8QKRJpZigGHJKGRqvFEzv+St6vv1COCqEtNwoaz7I=;
+	b=XD0KKNwNnZgRvUEH3ThmlFAvlYJ3261QfKhaMSqg+p9u6zcSt6Ej23HgToo0CxEUm9Bv
+	 w6H8OBLU/s/NlI1Uq/pft5hnxH/MFVqUWnbbfj2HkCWQP49PxtAuvS4AVOlL9apuBR1SK
+	 k/JVFZauKEWUqBqoa+f+8goNPhVxTPxVqZimNgvBUKeM6/L+wrohCtAlyFvTnYwzNoLPA
+	 IBm9p+9Svqoq8P+SO+QqDZn+1fMkiiznSpvUvJp0d+G+Afyu29MGC28gaSlBlAMGiyGJ5
+	 UbWTMsDw0WHc8L8Y7cvvalQ49evPzMU6EZjrhA8oATUTWBaW9eQfzMmCAnhvhL0xPbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=11fuKA0Q;
-	arc=none smtp.remote-ip=113.46.200.217
-Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GUp+ZnmY;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A81B606A31E;
-	Thu, 26 Nov 2026 13:27:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A81B606A31E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 269A6606A323
+	for <netfs@lists.linux.dev>; Sat, 28 Nov 2026 18:48:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 269A6606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=11fuKA0Q
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=gzzgXOgo3+SNm0ByCjOvIm/1n5ybZt8er0jBZ3680yc=;
-	b=11fuKA0QNmqBcJC+Z7+EDBDEdopqwlPjiHPaNdUAff+L4Rfg5ecopOB7c41g4dYkKVWnsOz+7
-	diR70qy0hMLD9NrzKzTwcexrrEJpSqnu718+skXXx/Va432+IohJ+HmaImsfXw3HGXjPhG8bwg/
-	N0Q+ahJUMGyTnAubGLSqDU0=
-Received: from mail.maildlp.com (unknown [172.19.163.104])
-	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jZy4b4Qsbzcb4D;
-	Thu, 26 Nov 2026 21:26:39 +0800 (CST)
-Received: from whupemk100010.china.huawei.com (unknown [7.152.184.41])
-	by mail.maildlp.com (Postfix) with ESMTPS id 2EF9B4058C;
-	Thu, 26 Nov 2026 21:27:47 +0800 (CST)
-Received: from [10.67.110.140] (10.67.110.140) by
- whupemk100010.china.huawei.com (7.152.184.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 26 Nov 2026 21:27:38 +0800
-Message-ID: <2e7397bb-14fa-4d29-bfb5-620495a40245@huawei.com>
-Date: Thu, 26 Nov 2026 21:27:37 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GUp+ZnmY
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb69f5b161so60527025e9.0
+        for <netfs@lists.linux.dev>; Sat, 28 Nov 2026 10:48:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795891723; x=1796496523; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tP8QKRJpZigGHJKGRqvFEzv+St6vv1COCqEtNwoaz7I=;
+        b=GUp+ZnmYf0OHMwRvoqDoyPRNhH1DJMlnTZg6VOnLKHqInddQPe0z/XRODRQcVX3cUn
+         aWHXrn6iQ3U6/0VHeKG6gTuqNM8gCupafyYlUC+LXER8Q80MC+nfE+GFgCW72hcZra5I
+         Tf9XoyJ0XbkdaZ/MPE9gFqEgIh8aX0LQvgxVkLCV4A6Ev4/io5Zp1+TXA71u6+NvQfJ4
+         hCwsZ0B3+gS4eUrx23JI5xCCgF2yD+8L7i3Z86mqeIMoG108pVdYPtgQ+1+xxYFJsj63
+         coogyFrmvL7Z+31jbcqEtZuj5HEmTZNUg31n1oUp5uKiQXROULrfgdeea9aDi5Mg5XDS
+         YwYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795891723; x=1796496523;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tP8QKRJpZigGHJKGRqvFEzv+St6vv1COCqEtNwoaz7I=;
+        b=oiYYprCwhwpnxPm7y52ZlK8aXk/rQpb3jl6Bmi2tqvUep/S58/vjLZwQtVLONH7oZd
+         4SoVXYdtSOxZMUYa+xoMW6AgnYC+Jz1gscVv9OJTumtRqkz2rpCwLX6AVL/pvWpeVtPi
+         sX23LkGbhm//WJxHDTgWhpfWjVcDKsrOhu9qxMTzEBIyVXQuRNsWCvWDkQEPzao78pQv
+         16vgMNdmeDl0kAoZLvXBC5XD20pO93ByZOgWuJNca6NBwM6R13jIiyXzXOe/WewPfddr
+         rPPSxWkqQT+N5cu3rxOXaKT0JPte45s5If+wEst5rVgsxkqg+S27HV3OU6TPlzSxMoPI
+         BYAA==
+X-Forwarded-Encrypted: i=1; AL+hErHJJ+HN2tmrLl5sMhJR80mej9Nwa8CvQ+J/eLuvXvq2GwirJFVO6s0TQtmyY1T3Dp7t0zWkDw==@lists.linux.dev
+X-Gm-Message-State: APuU4Z88hH8P/z4qR69WuhaOn2J01G1jZgA4LlZimA4uaXJ5f+vB0imb
+	6ry0l/O4swZ86tqyf6xXZ85JoobJuDRMWHOU2ZVYOff3CRh5dUhIFiP/
+X-Gm-Gg: AZFdTZcSD5gnyo4T+GNbiIT9ZcYjUi6gfaHyx5RcjTGcAJS8dHqpj8COnA/rF2YeZj8
+	wm7CviaRnmOOVi7f9hGqmOb4FMbMZ04+LbeRx0sL8P9NIECXpeP18m+VXJ8XHN/zgFgsnraaPqE
+	aw4S+KdlE0i9q0euZoGixCXt0/H6O2knIZUf7lSNM03ibGvGTPEQVZfAG4SDdhBCuuzlFFkGx+J
+	P/WPq/l0Er2xWA+6JoYnu7HVuFOWwCwGUdpJY3zSsYCO+GxYllLrZp9S9Qy7d6bDR0nDSX+UwR7
+	GLWsCTNIkQN5BDowqh1DP6O1KC+JKPu+NXtCekBLrzrFOhQ835bz0x40kAMBicxlDiYoH1OB79f
+	8oUjNBXiNCtfRNGhzCdaQP0X/s8xugVZMMNSxpFSTheIebbT5BlO9fyWE9wsTkNXGh3a9vNpiaC
+	xv2hw1blIBr/ByXMm3kVZdAJZDI+Q2V5kkc7dgWuUH4oSxmoBV4R/HSh6PtKu9Q6a8e6KqKi68T
+	+NFMR1+x0rG4YH6l9yg0EFK5+zlye+05+huw8CD7XMSqBVGPtiLbtg3DbTFWr36j6O73rNx/wX5
+	UtMafeccPp/2CSel5f3DoKG6UPKcRRQ3lHfdA83zNDOCoakg94NKR67neqVB86ja4fU/wV2VtLs
+	Z/RGd6u3NKCLxVDSUlJdsahAgaCoZuVrilRYGZBNv7hm3haE=
+X-Received: by 2002:a05:600c:3113:b0:4bb:5f45:c97f with SMTP id 5b1f17b1804b1-4bb88816b2bmr611845555e9.27.1795891723301;
+        Sat, 28 Nov 2026 10:48:43 -0800 (PST)
+Received: from DESKTOP-IR7J1S9.localdomain ([105.97.33.90])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb88442693sm725115145e9.1.2026.11.28.10.48.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 10:48:43 -0800 (PST)
+From: Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@gmail.com>
+To: brauner@kernel.org
+Cc: dhowells@redhat.com,
+	jack@suse.cz,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	netfs@lists.linux.dev
+Subject: Re: cachefiles: cache objects get created on a frozen cache filesystem
+Date: Sat, 28 Nov 2026 19:48:40 +0100
+Message-ID: <20261128184841.4728-1-drifabdelmalekmohamedsaid@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261114-hingen-unannehmbar-gelage-7397ef6d8e33@brauner>
+References: <20261114-hingen-unannehmbar-gelage-7397ef6d8e33@brauner>
 X-Mailing-List: netfs@lists.linux.dev
 List-Id: <netfs.lists.linux.dev>
 List-Post: <mailto:netfs@lists.linux.dev>
@@ -62,93 +102,9 @@ List-Unsubscribe: <mailto:netfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:netfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH -next -v4 01/17] fs: pass struct path to notify_change()
-To: Al Viro <viro@zeniv.linux.org.uk>
-CC: <mic@digikod.net>, <gnoack@google.com>, <paul@paul-moore.com>,
-	<brauner@kernel.org>, <jack@suse.cz>, <amir73il@gmail.com>,
-	<andrii@kernel.org>, <apparmor@lists.ubuntu.com>, <ast@kernel.org>,
-	<axboe@kernel.dk>, <bpf@vger.kernel.org>, <casey@schaufler-ca.com>,
-	<cel@kernel.org>, <cem@kernel.org>, <chenxiaosong@chenxiaosong.com>,
-	<code@tyhicks.com>, <corbet@lwn.net>, <Dai.Ngo@oracle.com>,
-	<dakr@kernel.org>, <daniel@iogearbox.net>, <dhowells@redhat.com>,
-	<dlemoal@kernel.org>, <dmitry.kasatkin@gmail.com>,
-	<driver-core@lists.linux.dev>, <dsterba@suse.com>,
-	<ecryptfs@vger.kernel.org>, <eddyz87@gmail.com>, <emil@etsalapatis.com>,
-	<eric.snowberg@oracle.com>, <exfat@lists.linux.dev>,
-	<georgia.garcia@canonical.com>, <gregkh@linuxfoundation.org>, <hch@lst.de>,
-	<hirofumi@mail.parknet.co.jp>, <hyc.lee@gmail.com>,
-	<ihor.solodrai@linux.dev>, <jlayton@kernel.org>, <jmorris@namei.org>,
-	<johan@kernel.org>, <john.fastabend@gmail.com>,
-	<john.johansen@canonical.com>, <jolsa@kernel.org>, <kpsingh@kernel.org>,
-	<linkinjeon@kernel.org>, <linux-api@vger.kernel.org>,
-	<linux-block@vger.kernel.org>, <linux-btrfs@vger.kernel.org>,
-	<linux-cifs@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-	<linux-fsdevel@vger.kernel.org>, <linux-integrity@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-	<linux-nfs@vger.kernel.org>, <linux-security-module@vger.kernel.org>,
-	<linux-trace-kernel@vger.kernel.org>, <linux-unionfs@vger.kernel.org>,
-	<linux-xfs@vger.kernel.org>, <liubaolin12138@163.com>,
-	<martin.lau@linux.dev>, <mason@kernel.org>, <mathieu.desnoyers@efficios.com>,
-	<matt@bobrowski.net>, <memxor@gmail.com>, <mhiramat@kernel.org>,
-	<miklos@szeredi.hu>, <neil@brown.name>, <netfs@lists.linux.dev>,
-	<ntfs@lists.linux.dev>, <okorniev@redhat.com>, <omosnacek@gmail.com>,
-	<penguin-kernel@i-love.sakura.ne.jp>, <rafael@kernel.org>,
-	<rdunlap@infradead.org>, <roberto.sassu@huawei.com>, <rostedt@goodmis.org>,
-	<selinux@vger.kernel.org>, <senozhatsky@chromium.org>, <serge@hallyn.com>,
-	<sj1557.seo@samsung.com>, <skhan@linuxfoundation.org>, <song@kernel.org>,
-	<stephen.smalley.work@gmail.com>, <takedakn@nttdata.co.jp>, <tom@talpey.com>,
-	<yonghong.song@linux.dev>, <yuezhang.mo@sony.com>, <zohar@linux.ibm.com>,
-	<utilityemal77@gmail.com>, <lujialin4@huawei.com>
-References: <20261117150542.1169451-1-caixinchen1@huawei.com>
- <20261117150542.1169451-2-caixinchen1@huawei.com>
- <20261117183059.GP989762@ZenIV>
- <32b8d9c9-27d2-4da9-8618-ccfc44dee7a3@huawei.com>
- <20261119052339.GT989762@ZenIV>
-Content-Language: en-US
-From: Cai Xinchen <caixinchen1@huawei.com>
-In-Reply-To: <20261119052339.GT989762@ZenIV>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
- whupemk100010.china.huawei.com (7.152.184.41)
 
-oh, I get it.
-
-I think it would be better to use a new function, such as 
-notify_change_internal，
-to bypass this upperpath check, while retaining the inode check.
-
-ovl_do_notify_change
-->notify_change_internal(...)
-     ->do_notify_change(..., true)
-          ->security_inode_setattr
-              if (!internal)
-                  security_path_setattr
-
-But this leads me to possibly needing to split the inode LSM hooks and 
-the path
-LSM hooks.
-
-On 11/19/2026 1:23 PM, Al Viro wrote:
-> On Wed, Nov 18, 2026 at 05:13:31PM +0800, Cai Xinchen wrote:
->> On whether we want the mount references at all: they are not for NTFS.
->> The path-based LSM hooks need them - Landlock's check walks the hierarchy
->> up from the object with path->mnt->mnt_root and follow_up(), for every
->> layer, and the idmap we pass has to be the one of the mount the path was
->> checked in.
-> Then it won't be happy with overlayfs ones:
->          upper_mnt = clone_private_mount(upperpath);
-> ...
->          upper_layer->mnt = upper_mnt;
-> in ovl_get_upper(),
->                  err = ovl_get_upper(sb, ofs, &layers[0], &ctx->upper);
-> in ovl_fill_super_creds()
-> combined with
-> static inline struct vfsmount *ovl_upper_mnt(struct ovl_fs *ofs)
-> {
->          return ofs->layers[0].mnt;
-> }
->
-> mean that the mount you get won't be attached to anything.  How (un)happy
-> would landlock be with that?
+Hello everyone, I’d like to take this one unless one of you is already working
+on it.
+Cordially,
