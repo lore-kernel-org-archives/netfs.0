@@ -1,98 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795891725;
-	b=CcSswKbZxLRwhaW9cydUaPrT1gbm0EhYaFzZY+aMrXFXjhdUsxaKx3Hmpqj0JSmcNj4V
-	 3YRjgsKZhWB7VafYzHM6v/0mVXdIAJqnDadmii3MdG0dUfvTb1nPL1ntZtrVbmQdByQEm
-	 q3+hmsfTXPtNXYoNZJkk6DfZTrwGHPx0fzeBt7NmwH6eJLpWg1eoJWlkHd+nSENj09EXz
-	 N8y7C6gZssNWCrVLXSTXl9eM4PwWAgJHkI9fBYny7/gXcDKmZYBOqesSXIHzf+EUdS9ij
-	 AajOYRkFJbkesSRs7k6R3RRMbPWgndzipquoeY8U+gzp1Yas9TBKKLdHBdzkVxJfY7g==
+	t=1795916476;
+	b=y6tXHcUgICRRYnQpabsu8dQYeUfwHS6cOVoa5bwsyrdSwfzk7CT+k2KKt2heQcjhSEzg
+	 /+0d+MMqRWxNOcBKwnsQEof9p3RefBQ5cQ3jnLZl0ApdGmSKCnpr0ReKQgqx6REHHgewW
+	 OTCphb1kTywIAoLjm8J0SuRorO80oi7r3swYvCk/PPM28TIvQGgZIGB+bW/sKqaK2X1Bi
+	 LtTDGISUNZ4QvoSsWekAoYDOHfXkAFMV7YGBqJMTMQCW2IB2ViQkTNrL4I06NBLKqahY8
+	 ltaw+xjnzerRQYRti2KXoxmSkc6hURU0F5o8Ms5qntq/TDVVhaQVg9gLsKJVKDxS5fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795891725;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795916476;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=tP8QKRJpZigGHJKGRqvFEzv+St6vv1COCqEtNwoaz7I=;
-	b=XD0KKNwNnZgRvUEH3ThmlFAvlYJ3261QfKhaMSqg+p9u6zcSt6Ej23HgToo0CxEUm9Bv
-	 w6H8OBLU/s/NlI1Uq/pft5hnxH/MFVqUWnbbfj2HkCWQP49PxtAuvS4AVOlL9apuBR1SK
-	 k/JVFZauKEWUqBqoa+f+8goNPhVxTPxVqZimNgvBUKeM6/L+wrohCtAlyFvTnYwzNoLPA
-	 IBm9p+9Svqoq8P+SO+QqDZn+1fMkiiznSpvUvJp0d+G+Afyu29MGC28gaSlBlAMGiyGJ5
-	 UbWTMsDw0WHc8L8Y7cvvalQ49evPzMU6EZjrhA8oATUTWBaW9eQfzMmCAnhvhL0xPbg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=0zwwAGLhKoVqdvjwQeoltNKnbHV0DMQ7mOMabWk6sng=;
+	b=Vq4YW7aBHce8KY2lT0aPcUpcI1BMqIvQ/j7gYKvGmmON12dz+dHATFjluRi1WTA4Tidi
+	 Ieb2ouvIafdNToygQfYopPdGJguvR2n7JE5xoqM9yH7gUdpr8J58N1aU7/pGt/RHrBcmH
+	 yGgdTzLwbWfBl+3YDktjp8xq+8jRQTQ8yVSk0dmHJ3QLwNViEu/9v11qlV5trko5xb9ns
+	 aCug4QsHQ3ZCKatb3ZGHnOjomkt0xihpJZUTVqFPQW0xldwkfurfZy45gdNPgE+OgAjKu
+	 8zZxRtkAtHDQhFTLDnAEzpxTvGcp5NVgvab7eIyp+TqGDTjReUEu9pMzqIQMvdOM1VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GUp+ZnmY;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0t0XXK5A;
+	arc=none smtp.remote-ip=209.85.160.172
+Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 269A6606A323
-	for <netfs@lists.linux.dev>; Sat, 28 Nov 2026 18:48:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 269A6606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96D47606A688
+	for <netfs@lists.linux.dev>; Sun, 29 Nov 2026 01:41:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96D47606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GUp+ZnmY
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb69f5b161so60527025e9.0
-        for <netfs@lists.linux.dev>; Sat, 28 Nov 2026 10:48:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0t0XXK5A
+Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-5495d549924so97302131cf.1
+        for <netfs@lists.linux.dev>; Sat, 28 Nov 2026 17:41:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795891723; x=1796496523; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tP8QKRJpZigGHJKGRqvFEzv+St6vv1COCqEtNwoaz7I=;
-        b=GUp+ZnmYf0OHMwRvoqDoyPRNhH1DJMlnTZg6VOnLKHqInddQPe0z/XRODRQcVX3cUn
-         aWHXrn6iQ3U6/0VHeKG6gTuqNM8gCupafyYlUC+LXER8Q80MC+nfE+GFgCW72hcZra5I
-         Tf9XoyJ0XbkdaZ/MPE9gFqEgIh8aX0LQvgxVkLCV4A6Ev4/io5Zp1+TXA71u6+NvQfJ4
-         hCwsZ0B3+gS4eUrx23JI5xCCgF2yD+8L7i3Z86mqeIMoG108pVdYPtgQ+1+xxYFJsj63
-         coogyFrmvL7Z+31jbcqEtZuj5HEmTZNUg31n1oUp5uKiQXROULrfgdeea9aDi5Mg5XDS
-         YwYw==
+        d=gmail.com; s=20260707; t=1795916475; x=1796521275; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0zwwAGLhKoVqdvjwQeoltNKnbHV0DMQ7mOMabWk6sng=;
+        b=0t0XXK5AquSi0O1aPnyzPHgGB+AjWeCJ5Ue7collm9s6yBnesfjMOKsHC3rlJcoNeL
+         UIGo0Rg20qafdm5nlhjhizxsfo5yaOtPkXp+4fYtlEBg2TMzT0OaDDQXAU+hB3xHtpXP
+         qmqwI/5D5JGLQH4xPQKz6ew7pgu4luvIAEPsFNT3Ll1Ju7XI8e4gCf+gPbbq7jbVGnIo
+         3loVp2DVArRagTzTD1v9NAiNL0P8VwzA7T450zYh3gxm3FhpiiqHwukCsVj9Yccd3UUa
+         Xj0RbuVOkSYrUsnBX3co4Gc8f0KdFY71qkK21VR+Oq3d++yErpIAexRM34xL7dnMZCkD
+         f3xw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795891723; x=1796496523;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tP8QKRJpZigGHJKGRqvFEzv+St6vv1COCqEtNwoaz7I=;
-        b=oiYYprCwhwpnxPm7y52ZlK8aXk/rQpb3jl6Bmi2tqvUep/S58/vjLZwQtVLONH7oZd
-         4SoVXYdtSOxZMUYa+xoMW6AgnYC+Jz1gscVv9OJTumtRqkz2rpCwLX6AVL/pvWpeVtPi
-         sX23LkGbhm//WJxHDTgWhpfWjVcDKsrOhu9qxMTzEBIyVXQuRNsWCvWDkQEPzao78pQv
-         16vgMNdmeDl0kAoZLvXBC5XD20pO93ByZOgWuJNca6NBwM6R13jIiyXzXOe/WewPfddr
-         rPPSxWkqQT+N5cu3rxOXaKT0JPte45s5If+wEst5rVgsxkqg+S27HV3OU6TPlzSxMoPI
-         BYAA==
-X-Forwarded-Encrypted: i=1; AL+hErHJJ+HN2tmrLl5sMhJR80mej9Nwa8CvQ+J/eLuvXvq2GwirJFVO6s0TQtmyY1T3Dp7t0zWkDw==@lists.linux.dev
-X-Gm-Message-State: APuU4Z88hH8P/z4qR69WuhaOn2J01G1jZgA4LlZimA4uaXJ5f+vB0imb
-	6ry0l/O4swZ86tqyf6xXZ85JoobJuDRMWHOU2ZVYOff3CRh5dUhIFiP/
-X-Gm-Gg: AZFdTZcSD5gnyo4T+GNbiIT9ZcYjUi6gfaHyx5RcjTGcAJS8dHqpj8COnA/rF2YeZj8
-	wm7CviaRnmOOVi7f9hGqmOb4FMbMZ04+LbeRx0sL8P9NIECXpeP18m+VXJ8XHN/zgFgsnraaPqE
-	aw4S+KdlE0i9q0euZoGixCXt0/H6O2knIZUf7lSNM03ibGvGTPEQVZfAG4SDdhBCuuzlFFkGx+J
-	P/WPq/l0Er2xWA+6JoYnu7HVuFOWwCwGUdpJY3zSsYCO+GxYllLrZp9S9Qy7d6bDR0nDSX+UwR7
-	GLWsCTNIkQN5BDowqh1DP6O1KC+JKPu+NXtCekBLrzrFOhQ835bz0x40kAMBicxlDiYoH1OB79f
-	8oUjNBXiNCtfRNGhzCdaQP0X/s8xugVZMMNSxpFSTheIebbT5BlO9fyWE9wsTkNXGh3a9vNpiaC
-	xv2hw1blIBr/ByXMm3kVZdAJZDI+Q2V5kkc7dgWuUH4oSxmoBV4R/HSh6PtKu9Q6a8e6KqKi68T
-	+NFMR1+x0rG4YH6l9yg0EFK5+zlye+05+huw8CD7XMSqBVGPtiLbtg3DbTFWr36j6O73rNx/wX5
-	UtMafeccPp/2CSel5f3DoKG6UPKcRRQ3lHfdA83zNDOCoakg94NKR67neqVB86ja4fU/wV2VtLs
-	Z/RGd6u3NKCLxVDSUlJdsahAgaCoZuVrilRYGZBNv7hm3haE=
-X-Received: by 2002:a05:600c:3113:b0:4bb:5f45:c97f with SMTP id 5b1f17b1804b1-4bb88816b2bmr611845555e9.27.1795891723301;
-        Sat, 28 Nov 2026 10:48:43 -0800 (PST)
-Received: from DESKTOP-IR7J1S9.localdomain ([105.97.33.90])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb88442693sm725115145e9.1.2026.11.28.10.48.42
+        d=1e100.net; s=20260707; t=1795916475; x=1796521275;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0zwwAGLhKoVqdvjwQeoltNKnbHV0DMQ7mOMabWk6sng=;
+        b=QyYJc9MG75/EISdMFXDme2MaRcDB6AO5rInuSUad0QzLqFume7ao54wAfJxOXHIoTs
+         IH6dBUzcVHX0TZS9fuvrYNSa+kS+S6VI28LzxF5LQevTsprSLxB80SgVkB2q6aGC3vdl
+         qTH7P2bEqvXgdZ/yAA104FW3AcG89cZ6uhrP6le9CpOO0HyKcCozLhXYtdiYSBv5TBz6
+         YhGGsorsmxvXdg5GLR15F0Lx2HHRia2/5RqAibbNAn+mfv/Udg3oTaNPZkandpycRQSJ
+         c/l02SKZYypmUY282AG/0+IlphhDBFvHavGtq7MQDoTmyQkk5V2t/d7b7aWAeg1/fI4b
+         SOHg==
+X-Forwarded-Encrypted: i=1; AL+hErGWT2clGVL+zW7GG+t5y3FS6oY1HxzxEGc1OZYJkK8t+v9zwS8HAelzPW/gajdN69S38wfnwA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+U+MbeZF2bswV5Y0ojM1CV5mVhIu4cEBh0uktP2taGy5mCeMC6
+	vvGh5zYQt0vRtltxRr7wp7DGuysScUF7Umf4CPVypBaBVxgWbsZI4K6k
+X-Gm-Gg: AZFdTZcMKBMpep6YKXCCplM5b2JRTgXJ+HZ5jTqS5ee4/To9+vijf67cd0k/UbxeBtH
+	ej3mxQacb7jCu9sqRsUWYroGbW3kOap1fB2erq0zGYk5IJisaUJy31j1WDyi7pp2NxGSjI1sl1N
+	WTXBWKa1tgmIm3RLfv3UoHng1gU3KJD1GLDZIYfVq0xKSqPWN/KDippqoriQi8MKAAEXCEb+R8e
+	PvhUgw41KEG+OvJPMHGj8uhwnuoq4RfBaCXdkUm+NCoCk6koOw/x12cmrBSRJrD5CA2TbJzv9cN
+	4E72HCrFcsW+lBPX+OYrzp6atk+B2W7BjLzTDqWG9ViByfEZMLRjngzmAzIdvP813K1my1dA+iS
+	lcwgSMeGMTAdtWMRu8v0RsaIwNPsvBr57XGRahyE6rHsyjMb6oVCtDs/+M6KO8C6mBVH34o8YDe
+	4uVXK7+z79A8bgM7HiZury7ZxaolRaTsIeBL2tI0jUbgwE5zlxl9qS+RZqatkj2RTu7A4HLBBC5
+	9YE2Wo4MD/Ap2wX0kfaaOem2bvQFr6Zi3VCTbnbwlbFmS3jX9mpp4w1K2ihQtlgzjEXTX27dxNX
+	nB60AJHxpJAG7gsolud1Zn25rBgKkWS1lhpuvZyf9j+gkqUARn8WvV3nAzDAS2SIHyeuHgX9gyV
+	y/Gch
+X-Received: by 2002:a05:620a:17a2:b0:949:6170:b78c with SMTP id af79cd13be357-949ba9addbbmr5236024885a.39.1795916475510;
+        Sat, 28 Nov 2026 17:41:15 -0800 (PST)
+Received: from localhost ([138.197.109.108])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949ca846322sm2016757685a.34.2026.11.28.17.41.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 10:48:43 -0800 (PST)
-From: Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@gmail.com>
-To: brauner@kernel.org
-Cc: dhowells@redhat.com,
-	jack@suse.cz,
+        Sat, 28 Nov 2026 17:41:15 -0800 (PST)
+From: Nikolai Dokutovich <ndokutovich@gmail.com>
+To: David Howells <dhowells@redhat.com>,
+	Paulo Alcantara <pc@manguebit.org>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	netfs@lists.linux.dev,
 	linux-fsdevel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	netfs@lists.linux.dev
-Subject: Re: cachefiles: cache objects get created on a frozen cache filesystem
-Date: Sat, 28 Nov 2026 19:48:40 +0100
-Message-ID: <20261128184841.4728-1-drifabdelmalekmohamedsaid@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261114-hingen-unannehmbar-gelage-7397ef6d8e33@brauner>
-References: <20261114-hingen-unannehmbar-gelage-7397ef6d8e33@brauner>
+	Nikolai Dokutovich <ndokutovich@gmail.com>
+Subject: [PATCH] cachefiles: drop the remaining histogram documentation
+Date: Sun, 29 Nov 2026 04:41:13 +0300
+Message-ID: <20261129014113.57320-1-ndokutovich@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netfs@lists.linux.dev
 List-Id: <netfs.lists.linux.dev>
 List-Post: <mailto:netfs@lists.linux.dev>
@@ -102,9 +101,73 @@ List-Unsubscribe: <mailto:netfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:netfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello everyone, I’d like to take this one unless one of you is already working
-on it.
-Cordially,
+CONFIG_CACHEFILES_HISTOGRAM and /proc/fs/cachefiles/histogram were
+removed together with the histogram code, but the document still
+describes both in a "Statistical Information" section and lists that
+section in its contents.
+
+Fixes: 6ae9bd8bb037 ("fscache, cachefiles: Remove the histogram stuff")
+Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+---
+ .../filesystems/caching/cachefiles.rst        | 36 -------------------
+ 1 file changed, 36 deletions(-)
+
+diff --git a/Documentation/filesystems/caching/cachefiles.rst b/Documentation/filesystems/caching/cachefiles.rst
+index adfb7d079027..8c3c84350a16 100644
+--- a/Documentation/filesystems/caching/cachefiles.rst
++++ b/Documentation/filesystems/caching/cachefiles.rst
+@@ -24,8 +24,6 @@ Cache on Already Mounted Filesystem
+ 
+  (*) A note on security.
+ 
+- (*) Statistical information.
+-
+  (*) Debugging.
+ 
+ 
+@@ -423,40 +421,6 @@ for CacheFiles to run in a context of a specific security label, or to create
+ files and directories with another security label.
+ 
+ 
+-Statistical Information
+-=======================
+-
+-If FS-Cache is compiled with the following option enabled::
+-
+-	CONFIG_CACHEFILES_HISTOGRAM=y
+-
+-then it will gather certain statistics and display them through a proc file.
+-
+- /proc/fs/cachefiles/histogram
+-
+-     ::
+-
+-	cat /proc/fs/cachefiles/histogram
+-	JIFS  SECS  LOOKUPS   MKDIRS    CREATES
+-	===== ===== ========= ========= =========
+-
+-     This shows the breakdown of the number of times each amount of time
+-     between 0 jiffies and HZ-1 jiffies a variety of tasks took to run.  The
+-     columns are as follows:
+-
+-	=======		=======================================================
+-	COLUMN		TIME MEASUREMENT
+-	=======		=======================================================
+-	LOOKUPS		Length of time to perform a lookup on the backing fs
+-	MKDIRS		Length of time to perform a mkdir on the backing fs
+-	CREATES		Length of time to perform a create on the backing fs
+-	=======		=======================================================
+-
+-     Each row shows the number of events that took a particular range of times.
+-     Each step is 1 jiffy in size.  The JIFS column indicates the particular
+-     jiffy range covered, and the SECS field the equivalent number of seconds.
+-
+-
+ Debugging
+ =========
+ 
+-- 
+2.43.0
+
