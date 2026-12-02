@@ -1,98 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796154907;
-	b=KBQ+DeVeVVmqFxiU2EWFr2IkM1q/8pU9SdoPSvpHsSW0EX6gKywG0Mv/42wlnXEdrMwt
-	 VJIlM7vHRocR9g7OyzZdjv+rJOrC+2T8JVbcwsd3ElTLc5dwS5lIWvMajYLwGRWAnjceD
-	 RRwhknfWJiBajHOXO2QIBoOSe04pfbttCAzk9qyXOIuW3R3WgszFkVkVrYQlEeqiBrxpW
-	 fmq/qZycoS7/fBgyXYcPCps99OMmTdXubSXLKgQDnTUBOkPPvbfFs61BVW5frTZzR4oLT
-	 +3ZoaQWZ3MVuzuKH/aqmTae/nqh7WMMKnFzld1bUCaAMd6OPCJIS0eFAgtsoWlO5beA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796154907;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=wUmLMaDR7T92rsZhdSRWfZ7K8i1yRDoFeMh/bQ5q1HE=;
-	b=L6MEWKd0a2QKw9n/Ez1Ch/0DUjQEAe2soe4XeEEfLssNwdwBoftNIGXlvyI3CIYlQN9W
-	 HIX5jaQWZQ4usWwOcDP+6k4/+lY75ONa0VCOfuN/Oztz7ujpoRHy2vh6ag/N5UDcX3wi6
-	 lcFrr2mGbz6wilqZaKxeK++/+w0zObPTutAdgB6vna4PPZfQzGWrq67Ma7KZBz6jZtsCI
-	 cro+HdTDBtiAH+arYDoSFdQLvzX0JdAr5bp17OJyQkzys8lXziTR9k347JnxRzwVnWCEM
-	 uqSV0gwq46v+hse+eE2anLVZG0OmAcREsxc4a7li3vyYn7XGlNRpQfP9n0gQ2BMKrSQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="V5iMUgG/";
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.16
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796185752;
+	b=VgK064wXkwXG7odEN6GoYFQsoBYusoDHkn0kZ3yNOlRZIlDiNAYXW3u3c9GB6Ka9KZkQ
+	 z4XxuFfsYwkTlPqzTQl4rD3ZEi5+xy0mdAQIVP4yJobnY7SW2UTq2zhol48Pgo7W/cLqQ
+	 uql+p+7tvfE4onW1868+XUKCShDTo4ifdN33yEl4hzf6sG7sW29lQD0bM1WNjXHrTqBTq
+	 X3dxLddXGe6jUsuB98+EvrInjE214AfEipzfKKu58UNn03LxfyVUDatIUqqjuNRozDTLU
+	 DgPMKUsqmMKsaZ24F2ZVb8RasnWJ8K64m4i9ZG/GGNjALtUICYYXqq6G8RJa49XVQ+Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796185752;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-ZohoMailClient;
+	bh=KAmSWFH+vSLGewvRHIJrbWxj/RtkNq397Z5PEpM+gVA=;
+	b=2jPmuRiKc97LhGQ6cgSh+YJ9y5HJ+sDVQ46xHUz30H900a28M7o0lcs42YGlSO40A/KF
+	 2ob4MdVXsrelK0efqOFnwcI6IE/dpDR+6gQH3sJUmH6u2fg/Jsohh4EIaoPU9BoOuYdHl
+	 4hLOcDkfc0poe1w1ISSWHo87JhI0flW5cx+gmzrrmDUNk7eDfQnQ+hsIgfQNPQ4/iaVaC
+	 1NdTGNb6FnxhpvWaKHnsHRkLXEjQjB9epRF6zKFpnZe3Jvosr/ZJ0Md91GY3JGdd8R3Bu
+	 hiW1KPoRyvTkFJc/SuT6Q+FPBYZ6WORGpzTwe0xGavsp7A5zzyIIGrumH0ih+d0MMdA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=laveeshbansal.com;
+	spf=pass smtp.mailfrom=laveeshbansal.com;
+	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=MAb8+x04;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.16
+Received: from sender5-op-o16.zoho.com (sender5-op-o16.zoho.com [165.173.182.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F184606A320
-	for <netfs@lists.linux.dev>; Tue,  1 Dec 2026 19:55:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F184606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14AC7606A31A
+	for <netfs@lists.linux.dev>; Wed,  2 Dec 2026 04:29:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14AC7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V5iMUgG/
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4c84abcb549so1656414f8f.1
-        for <netfs@lists.linux.dev>; Tue, 01 Dec 2026 11:55:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796154905; x=1796759705; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wUmLMaDR7T92rsZhdSRWfZ7K8i1yRDoFeMh/bQ5q1HE=;
-        b=V5iMUgG/oLFI3ZT5xSpDTrgqmZChHi1vRM+ex5rDHxWxs7gqM54Ogmi4RHeNfwwcsQ
-         iIwUyuMccuWWtgEsmido0qXBrzLN2mrRSI/Xvi3YbVMmD3YpU6MhknUrNX5qC00On9J5
-         2MkpZ1eeRID8SqMOzoxsvA3fZQTnTIqJfAHu1tPKLkHjL3cycMmoWXO+XdKhZBOZ7h2m
-         RXebjRtgD6wyyiJsUmk2QKXqyWu2rpoyl1H1aBe9G0G29q2C3iP62MBgwcChrCaU0BPc
-         GO4uVZpF2OuiMWGuON2p534Oa1JqenJHZ+7UBO5N2FsMJhDS+Iadm6920m9jyKkl03Tf
-         kz2w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796154905; x=1796759705;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wUmLMaDR7T92rsZhdSRWfZ7K8i1yRDoFeMh/bQ5q1HE=;
-        b=1CR/j6uDtu+Gv5dF0P+WFkFWC5BwHBwUICcF7iboKACwWIk7RrL2KOuHJ3BZyzg+OH
-         1akzvge7nsw5bHtDRabPFs+tys1WtDvOkFDVSFRumgau6x1L3FZmXrhV5bRpt6JAEAbY
-         WfsqJM7RdySB2tSZThJNqwiq7JjBUMoEc0SAA7HNA5RyyKlAUsWH0Yc6cwj6Ii2lljwi
-         cClKopiquMbNoOy+zwnwYcXzAFStPJ+a6jHZC9iYFckfIOvjA/M/3cfz0DXm3bC2Fess
-         oSdUDAfnSkZQuyyiHLsitLohaCHmboXhpoDnu77uMQdMpib4l6WVX487GHdYp6R58ihr
-         +9mA==
-X-Forwarded-Encrypted: i=1; AL+hErHeHtjJuhUr9V0o0XsLA/qSvXGd57GvY3fdtghARkNroZIDN63QJRVIg9wIS24fKB9/TeHQvA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+ZcFtVGIeQBTrl3nrVVcWQpYwgrJxRS+DEoaLGg1gVOs+f+A9C
-	ELDdpJZO6OZ0c1UGW65osDggqXEbw9WeA+tcpE/gf18ChOkwBoPwQWrv
-X-Gm-Gg: AZFdTZfE+3nHRCom9mSZsD0x9tAGjwbPDPT0H1pyzg1LLiCD7NW9A6WZckSOm0HAnfz
-	HneUf7I4RBynj75KHQL/U/F6ItdZUu40DjwCbp++pqbQFi4rVcBXVdYxaiaYgm7CVmodZs5uliO
-	Dgxoad3EsD6vRuZT8J3KxodeKlEO1n8LL4vftfiTQdeKI5jXluz6VPYPooAAMbhMyf2kTsqDjOU
-	WZAg9QpwfLJ1tIJSMLcPaPPqu6BLJDjAbdzfKVXwXUrlRqmjNy/iInpExyoXwUKacuB85XNTBqt
-	n7TeHwfASicclbPX3BzDYKEkha+mwan3ZB0byJpL0V7TxBW95gWiDZUU1ndRK+LKlOUnK5vFnBO
-	8vLvwqR08Cb4YtN2HWkI8tB7EhU4JuUBWFVWg57lkbtlRGDZ7lg7nJUZ77u4ZHrGOdgSnRFXGnY
-	Yyc6Jkq4E8gzRR7bwkmq7PaNK0AK45uLvPxBtFMKnO4Cx7VheBMLxv7fEeCFJ/VriSxScYP2BA6
-	PR83uyaolMm3AfRkt3qW/yoZO/wZm9sXrCQkgT5amaOkSWMftp7U2t19EclkRASwv+LiPHK3ezt
-	AnhlyGs823SnoDOl0o4Go8Qox3ypni03V6ncMGpppURQZEV3rFvjODZGpdn3/AfCFVeKqMBENax
-	p6TsVPXaJ1puWMlGs5KqjLsLc4dUnUbFHepAa6LtRmc96HFGXUkyDbixNvarEGz+dwQTubiKK
-X-Received: by 2002:a05:6000:4812:b0:490:88e5:92d6 with SMTP id ffacd0b85a97d-4abb57f6e95mr72061446f8f.49.1796154905420;
-        Tue, 01 Dec 2026 11:55:05 -0800 (PST)
-Received: from DESKTOP-IR7J1S9.localdomain ([105.102.216.123])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4bef07f9e0dsm23815865f8f.53.2026.12.01.11.55.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 11:55:05 -0800 (PST)
-From: Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@gmail.com>
-To: brauner@kernel.org
-Cc: dhowells@redhat.com,
-	drifabdelmalekmohamedsaid@gmail.com,
-	jack@suse.cz,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	netfs@lists.linux.dev
-Subject: Re: cachefiles: cache objects get created on a frozen cache filesystem
-Date: Tue,  1 Dec 2026 20:55:04 +0100
-Message-ID: <20261201195504.11066-1-drifabdelmalekmohamedsaid@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261201-gebinde-kurzreisen-machwerk-7c9ac263203c@brauner>
-References: <20261201-gebinde-kurzreisen-machwerk-7c9ac263203c@brauner>
+	dkim=pass (1024-bit key, unprotected) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=MAb8+x04
+ARC-Seal: i=1; a=rsa-sha256; t=1796185743; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=nkidJf6ApnSqRBB5osjb+UvmcUcQFjKus1LzpBKkF13qH4P6+DiBR2H+loMtxQA6dGwscU6IJLzrU61E/E3OmRkP+/1GVu28avw1GmCqIzeNR8UQ6Sev77oVztCgot155MOMT64uPE89dt4v+yr7S0UnqOBd8f+gzGZNgNT28do=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796185743; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=KAmSWFH+vSLGewvRHIJrbWxj/RtkNq397Z5PEpM+gVA=; 
+	b=j/TLZ+lyFIJII6WeZDFWS70ZJc1Izb9ng5Kq7tdhhA8+jtrSEOJkZli0x35hXemTpUQ4RHKhJ4FfBjhOiq7pp5cUvi0Sf6bExdDgvEc0TXnbZ93N/conjEoU1Xj8djN/S7hqfl6kjSGbowtJhn2V9C48qtPjWmzZ9/teNdC/Ziw=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=laveeshbansal.com;
+	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
+	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
+DKIM-Signature: a=rsa-sha256; b=MAb8+x04ctIJqT0bfAijvDWsR2GGoYo0d8HeFRQO4LeRVSJUXCVvHbplY0kRsdAr8EOoosZeU8myiYQqX9sQLIP3Ga1Scg7pmGijwNA90+mZgYwfuUveNZSz61Qu3w5ajAd42EzgsMZi/d3UrtTRv1dzp7EYBtCLOqjTIQQ5S/s=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=KAmSWFH+vSLGewvRHIJrbWxj/RtkNq397Z5PEpM+gVA=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796185739767856.7764878667625;
+	Tue, 1 Dec 2026 20:28:59 -0800 (PST)
+From: Laveesh Bansal <laveeshb@laveeshbansal.com>
+To: Trond Myklebust <trondmy@kernel.org>,
+	Anna Schumaker <anna@kernel.org>
+Cc: Nurullah Morshed <nurullah@morshed.eu>,
+	Dave Wysochanski <dwysocha@redhat.com>,
+	David Howells <dhowells@redhat.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	linux-nfs@vger.kernel.org,
+	netfs@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org
+Subject: [PATCH] NFS: count all bytes of a retried READ in netfs reads
+Date: Tue,  1 Dec 2026 20:28:57 -0800
+Message-ID: <20261202042857.29113-1-laveeshb@laveeshbansal.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: netfs@lists.linux.dev
 List-Id: <netfs.lists.linux.dev>
 List-Post: <mailto:netfs@lists.linux.dev>
@@ -103,31 +71,58 @@ List-Owner: <mailto:netfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-Hello, 
+A file read with fsc from a server that sends short READ replies can
+come back with its end zeroed. No error is returned.
 
-I sent a patch for freeze protection in cachefiles, here is the link:
-https://lore.kernel.org/all/20261201194842.10572-1-drifabdelmalekmohamedsaid@gmail.com/
+nfs_readpage_retry() resends the rest of a short READ on the same
+header and resets res.count. Commit 000dbe0bec05 ("NFS: Convert
+buffered read paths to use netfs when fscache is enabled") added
+nfs_netfs_read_completion(). It adds only the last reply to the bytes
+transferred.
 
-> Sounds fine. It's the same pattern as for ecryptfs and as the xattr
-> helpers already do since 80887f316729: take mnt_want_write(cache->mnt)
-> before the parent's inode lock and drop it after. The call sites I know
-> of are:
->
-> - kernel_tmpfile_open() in cachefiles_create_tmpfile()
-> - vfs_mkdir() in cachefiles_get_directory()
-> - vfs_rename() in cachefiles_bury_object()
-> - vfs_unlink() in cachefiles_unlink()
-> - vfs_link() in cachefiles_commit_tmpfile()
->
-> Please double check that there aren't any others.
+Add hdr->good_bytes instead. nfs_read_completion() already uses it as
+the number of valid bytes in the header.
 
-It's not entirely like that, because, as i specified in commit message
-of the patch, some functions like cachefiles_bury_object and cachefiles_unlink
-assume the inode lock is already taken, so freeze protection is added to their
-callers.
+Fixes: 000dbe0bec05 ("NFS: Convert buffered read paths to use netfs when fscache is enabled")
+Cc: stable@vger.kernel.org # 6.4+
+Reported-by: Nurullah Morshed <nurullah@morshed.eu>
+Closes: https://lore.kernel.org/r/YQBP288MB016467ACB8048B62A153F00CBB642@YQBP288MB0164.CANP288.PROD.OUTLOOK.COM
+Signed-off-by: Laveesh Bansal <laveeshb@laveeshbansal.com>
+---
+Notes:
 
-Christian, you can also check the patch for ecryptfs fixes here:
-https://lore.kernel.org/all/20261127195500.1414-1-drifabdelmalekmohamedsaid@gmail.com/
+I tested on arm64 and x86_64 (QEMU) with KASAN and lockdep:
 
-Cordially
+ - Changed nfsd to cap READ replies at 32 KiB.
+ - Read 100 files with known MD5s over NFSv3 with fsc.
+    - Without the patch: 77 files on arm64 and 70 on x86_64
+      came back with a zeroed tail.
+    - With the patch: 0 files on either arch showed the issue.
+ - Same result with NFSv4 and with random reply sizes.
+
+I used an LLM for the research, the test runs and the first
+draft of this patch. I did the final changes and review myself.
+
+ fs/nfs/fscache.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/fs/nfs/fscache.c b/fs/nfs/fscache.c
+index 9b7fdad4a9201..8108e53addb8f 100644
+--- a/fs/nfs/fscache.c
++++ b/fs/nfs/fscache.c
+@@ -374,7 +374,7 @@ void nfs_netfs_read_completion(struct nfs_pgio_header *hdr)
+ 	if (hdr->error)
+ 		netfs->error = hdr->error;
+ 	else
+-		atomic64_add(hdr->res.count, &netfs->transferred);
++		atomic64_add(hdr->good_bytes, &netfs->transferred);
+ 
+ 	nfs_netfs_put(netfs);
+ 	hdr->netfs = NULL;
+
+base-commit: 3e19991734326332c736e24c9b47b2cffb8f9e42
+-- 
+2.43.0
+
