@@ -1,111 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796422269;
-	b=am4f+K5yR8MgB/vHkqy/z+iunjmgf2KHBwsPIdoBCiD67uof+g9WpSrA281WHZ3CjXA3
-	 NniVrO2QxGgoCgXLu/CLiNBcWDDnWZxYBvtuOUTZuPdEgNgUl31oMgQo/I45XUIsbManv
-	 s5HqjBRSiDRBqwGgRJ9jQXiEZFe4ew57ssnFai++9stQ+stW4l16KYtkceY4On/xPCyUi
-	 q51s6DSuTpdNPOYOqawuIcwGw50Fy/I3hp+tYQXG+ytW/j3hAmDLIh4oKOr/Jpb2p1cea
-	 54VgZOyu7ssv7/vYoE+IMlz4RbRUUqm6FY/XzpGOFBdW6n1c1WAs1X402i3723Bn+PA==
+	t=1796491905;
+	b=pPiAortMVs7GbRFhvcb+U4jckutawM+ik4S3rkPi5DuI2cp9hzbSF2BvreHIsQtg4kEq
+	 lPYjBfDG2CXPlIjlz1UFgSyBGjPXJvvkyroNETwfmbq8z2v6K3wz1puh+NI9+4ZKWA8mt
+	 efjy1DhRjdzln8HeoBj51R+yDSwCgiMwf1gFAPvuyQB97z21qXiERY7hgMSDCNwURT+bh
+	 vFCdU7Qqy6W2TeKrRn7BUOBwgGcEudJTqzV1M4L0UA3jL+JlXm/3X8FtEe8eqmhQdZ7nm
+	 F8lGpm4txpUk57Wq925wqxuTIjlJzjSWx/yW5zmCk/1G7r29f6qts8Zcbk2lggOLJzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796422269;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=ORrsqcZHEOB7y682JOh2wnpwEj8pymSNW1FMD3QBuKo=;
-	b=QJECT9/PAYlm9ONUUZHpX/JgNOLq9y2MVxX3VJR8ryFDh3c5z7Yb2HwF+7unpNCz6XMC
-	 Z942+gP9DdrhWjGNm37MqAoxvVpUVmb/Sha4de4ulZPRvw2xcC0FmXqVwCF6w7MK1Zcn5
-	 iMbCggw96XODExuDr5KZ8JZpUVNviuBVulkya7T/1oubQv2Fi1ewL9fUc4KOH/ksTFm4v
-	 sRUcqne0n6iPvFXHMDAf+iizhAMipEFiiZ2Yw3LDwHrqBD+WhKRtC6Tlx1jpZDgI7m/I8
-	 Yi34zfeF9af4hYY5r0K2aygMN/o9zrEHK9b258TIAq6nCUE69tkr/z4RV5x3zldwMiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796491905;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=1/gevMNaN/4/mzj8OcBdAuLmnCDkOprGqyE3lg4OXhU=;
+	b=kYgbaqY5AJw8dYeZEzHInHN1Tn28MY1lZn8ZwiV9tEs9KxIG48XnsWdTBKX3PukDxoTr
+	 M0v/rPelz2ow624r7BvCpxxwPd6cXkowh14HVRKCX/erkajYJHBpP6KtYCPbP18+C/PrK
+	 zEVsh+KEfemS3maOe3lXfQT9wRF2r0QwaxxCBlziiGhQTgpWK1Z7ewjdj3FNLlBeRh1M9
+	 PsKXRoppycaAoqDt0T6hOfZj8VlTCZ3hnh/YEnlq53xkgkO4OP7ac8wfL6wEqBEIPBrfJ
+	 b/MeuGVvB6LE9JA/qEfhQ5kIAifcTdDbUfZJ6Zocj/nz7OLv7mOSnCGCvliFiOF3Usw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b="gzsKqTQ/";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=xx7ZlXv6;
-	arc=none smtp.remote-ip=103.168.172.139
-Received: from flow-a4-smtp.messagingengine.com (flow-a4-smtp.messagingengine.com [103.168.172.139])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eIAxa2pp;
+	arc=none smtp.remote-ip=209.85.210.69
+Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28793606A688
-	for <netfs@lists.linux.dev>; Fri,  4 Dec 2026 22:11:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28793606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACA91606A322
+	for <netfs@lists.linux.dev>; Sat,  5 Dec 2026 17:31:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACA91606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=gzsKqTQ/;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=xx7ZlXv6
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.phl.internal (Postfix) with ESMTP id 5D20613802F8
-	for <netfs@lists.linux.dev>; Fri,  4 Dec 2026 17:11:06 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Fri, 04 Dec 2026 17:11:06 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796422266;
-	 x=1796425866; bh=ORrsqcZHEOB7y682JOh2wnpwEj8pymSNW1FMD3QBuKo=; b=
-	gzsKqTQ/ey9e0RqGn1RyY4opM8cFBMsn3E0MUbzcNS1wpfZlrcASUWLYpjp9QVVx
-	UUwWa4wyIZJBncqOn+SdpKILiY2NHMvNHNZryM9J+JTYOuMTsVVaZI3OoshGBhup
-	ml6w1dg7t7kzCzllpj3EyeUcOXDCt9CkS3XeF8zR7QL9rKDJ87fhs78BbZm+yoe9
-	+69TaY483cfZil4tJn2uG8pDr9qO4AkC6JefRUUWU5a6GR1VueARwQkiUnqlI0Ut
-	D4rHwRPt+9FcC0HG7kBBN/G65D08zKRoTOo+K80tDQEPi0HwCbfBY64GV9cV2fHJ
-	UxISk3H8mUAesw+CE8qKGw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796422266; x=
-	1796425866; bh=ORrsqcZHEOB7y682JOh2wnpwEj8pymSNW1FMD3QBuKo=; b=x
-	x7ZlXv6Q+TrQF+Xdc8PCGVFuNzbIe3PLtVyV/04eJN4U26bgxbOrFWPHAmQEVApd
-	rtJ9C0xxupuMaa77NltOMY4VfbPfqmMNMQ11TDGJKNdzsf+b7MF+fQPWzJxAwis/
-	okd4xKZIoPsLzwW7wbwxh3kimWDormjUXQ7Imckb8gsdFSG9zpxX/LM8t0TPEV6E
-	psNqYkzsW6LSTqJYxm2CbSkYE8uCmkyXLhIE1ewX1VlgsJLTvGU+S6mHkH4KqG7o
-	RHzVRRcGzDiodxR0Q9QdUeoJDQqmhIFieHfrbne26U4xEdifK0ruwTSFSqUFnP+p
-	Z3k8BW8ccesD8bStTvaJw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796422266; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PG5ldGZzQGxpc3RzLmxpbnV4LmRldj4=;
-	s=fm1:rsa-sha256:fdKo4IKBmsVp+vJyWpVVonyIV6MIHdQeVbSIAqoDb9Ny7fk
-	NRwTvYB5tKBLTUj7ux6KwFrDgE6tXcGfWxNPOGJQVo2bXtP6Cr4tdwqtHS66JQk4
-	3Lc9+/Z7sAlw6pSB0Zrctu0mernlhI+wrFc5xyYYtYBE0n9F483TUe4YFg1bIsEr
-	YOLIJCY4JC8sUhFanhhXWHnwa8zxQ/lue/tn8w2UsUxdifI7zFVJX2YRRs6vfIKK
-	bbSRq/EXIUfxW0kNLbUm6lKYLbDCli+v2NZjXRhCpoX1kXmpOaFxVRqMs4otGvzj
-	p02NiegLWxcDQSUrB8vP97vaN0+TtAhD14KcN4g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:ktS0P5P2gxbaL0VGTt9EtExFEbJTABV2ZEX3njBUD1A=:i3zir4ZZChIpLOi0f4gk7UccJIr3sHK/By2rMcrNu/Q=;
-X-ME-Sender: <xms:ejoTa7ThchXt6zgqJrjBUOwBEjfdRnZBzaIsHkuugVJCmAt6QpacYg>
-    <xme:ejoTa3mlMF4hFYsFICJA1Aqi95eyTkXW0pa87dW1QEfp1PANgyTP3kZRANG6r9Czw
-    Of9hqTdY6BdpC1uS5UVN5w3xw9hA7a8oWYhVKoYZSJieYxUgZ7zGQ>
-X-ME-Proxy-Cause: dmFkZTF+FJORcl1atRszSQB+cn8HTiihSAt9XYbxScvT+0oRECls2hIFCSRqvrwfGMuR90
-    MbSjJ6AggCtxRG2HXFbtg24YHbCl37iUOxZjH3GfauAbuFj/75K5K1zHV6MDVg6374Cbrm
-    YS8VJyHEf7XqYppLOUox7Br5AlaBTGEvi8g9VqiJAFNFDly72dPB/mb/7AdmwSSqrKS8Af
-    /l+cW9HnS0HklnNWKLFwMrK6vTOLWvz9ztuNwJDPIpLTPJgfY3FRKXrXkkqp/L56T3yDTQ
-    rPbGjonUdOTZ/roU55rL8dDjis8dbZVog6b9etriNc3QoDbtQ89WdV21qmNst+JFXJDsRH
-    jJBOO7wGClyLLFQEWO0hyeI33qmiqF8qPNN21D0wKbUpcxXmrjuuzzxBQF52uUgbvqWYIY
-    kEBtGYkYlWDhRWUy651DNemtPuR3g/KvH32HrdeIhWzzd5QIObechpIrZbREoDPP7EwM+d
-    eXHNFC1AH9Jb93fFWbjW6eiW7rgVDxG+DfUPpZ82bubjkeZxWIqRCL73oUJkoBsDZMCVwl
-    LbXDKItkSnQWhqj7jXauRt60+JuVoH2Kb2bwLOTTjg8fgBcfqFpvEt6zgBk36sIvc9YlZV
-    mmTnjF4uxz+pXyhviyKYsh/c4TztJk5M7g9E7mNaPTR2jnrYXgIOXnQ8YN8w
-X-ME-Proxy: <xmx:ejoTa_Vmwewc84b1KsR5js0jlhqpdzlvG3UQ_OCH-kuVB0E-YmWqbw>
-    <xmx:ejoTa2rvHX-4s6KkTk3Ke2_zErc_Nwu9sPGJf920IQ4EMmoBcn4T6A>
-    <xmx:ejoTaxnqHDqU6db8I4M5Ch22mcErI4mVS-KDyZ9YhiEye0SJ378o_A>
-    <xmx:ejoTa21Al6pTHMvgjPcWKcdgSXuPE8184uJEjb1b0Mq2BW6A1ix9LA>
-    <xmx:ejoTa-veTk4Dho-kB9Eb8CNvVBLVGut5HPjX8DQ41kmDsPYVfWwL9bpl>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 12842B6006E; Fri,  4 Dec 2026 17:11:06 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eIAxa2pp
+Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-8634b4bb1f7so1430722a34.0
+        for <netfs@lists.linux.dev>; Sat, 05 Dec 2026 09:31:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796491903; x=1797096703; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1/gevMNaN/4/mzj8OcBdAuLmnCDkOprGqyE3lg4OXhU=;
+        b=eIAxa2pp+1550F2ZkFKAg/M6wS39t7ZCFrTDBM2ciT4UjGOWhzcFe+snzPf0IL/mv7
+         S/MnJYpJClC62UI5UHAA8hLRyZZ32uvjUwGSVT7z5eqjUXTQn/Lw1eLw8EJ14WR2B5py
+         m9PhCYw87tPznUdxV8L4OcBP1T/lskSd/RWIespHP6zVMZmimgnskOaGwxA6QLm2Vk28
+         T9KFLjD64ypS4BJWqG2i1t567kabs2i4KFqMR1iMqKJcByNoeYYGI6V5sPD541+qO2xF
+         qSabZgfA02iw77igdbCIhcW+/E7ysQ3zEzFiAMEhUoXQJ5d3lh3NBy8OGiYNElmJhAVS
+         5UXw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796491903; x=1797096703;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1/gevMNaN/4/mzj8OcBdAuLmnCDkOprGqyE3lg4OXhU=;
+        b=AgW4v2flgcM9L3MNf9KQuSNULMuV3wo1TyjsGcyYl8OTz6FDC5+xewGykkql/qx8er
+         DnUUPfgeY456pAJh1TIru4j2znSGAB/v/8MuUsykRCO/CJ+EIJaLzkD7Z0R4h9fCuZ8k
+         uIL1Rl/CK2pvzeuEyQWvmWJCgCzHVLy/+Inoks511p0AgaBzRBXgAKgXjsUa4mLWqEmM
+         v+2BNZFL9wbSZIAjxnmBk4eyJKspn5rQcb9LhMphbSToGEzHcm0/yu6uNghCafe1wOg4
+         nvHzPPkH0QTlLW6bZ74gCC1xUa9j9A/HmqnsVhSwFYSYyArhqwWsG60WAW6IWs/2I0vO
+         yFXw==
+X-Forwarded-Encrypted: i=1; AL+hErEKRlpaQlvjbE6N9LZdI7Z8zIfPRyXnNHTL97HeZGNcYoaqca+SKvAB0Rj27a6KhWcjpDZ7Rg==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+b6Se49f7s9rGh+fPDk4leDJQAGTJkVl/XYaCfN/4mWXhBPZ+7
+	TZGhYJR+3rgBG7V9AKR3QVS0s73YHbie+pnrhpBxXQZYZIQCyy84CZSVyU3i0SpjX+OHRgNShke
+	uUvf0/eb64RHoqCwqyVNSKHRcua9qBA==
+X-Received: from jabem13.prod.google.com ([2002:a05:6638:4dad:b0:622:9529:ee52])
+ (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:c7cd:b0:71a:ef4a:8693 with SMTP id 006d021491bc7-71bf20739c1mr3371357eaf.21.1796491903488;
+ Sat, 05 Dec 2026 09:31:43 -0800 (PST)
+Date: Sat,  5 Dec 2026 17:31:40 +0000
 X-Mailing-List: netfs@lists.linux.dev
 List-Id: <netfs.lists.linux.dev>
 List-Post: <mailto:netfs@lists.linux.dev>
@@ -114,194 +75,99 @@ List-Subscribe: <mailto:netfs+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:netfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:netfs+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-X-ThreadId: AhA1A09r2DmR
-Date: Fri, 04 Dec 2026 17:10:45 -0500
-From: "Josef Bacik" <josef@bacik.io>
-To: "Trond Myklebust" <trondmy@kernel.org>, "Anna Schumaker" <anna@kernel.org>
-Cc: "Dave Wysochanski" <dwysocha@redhat.com>,
- "David Howells" <dhowells@redhat.com>, linux-nfs@vger.kernel.org,
- netfs@lists.linux.dev, linux-kernel@vger.kernel.org
-Message-Id: <20261204-b4-nfs-netfs-reads-v1-2-1c4b6379509c@bacik.io>
-In-Reply-To: <20261204-b4-nfs-netfs-reads-v1-0-1c4b6379509c@bacik.io>
-References: <20261204-b4-nfs-netfs-reads-v1-0-1c4b6379509c@bacik.io>
-Subject: [PATCH 2/2] NFS: Tie the netfs reference to the pageio header
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261205173140.231384-1-zhenwenliang@google.com>
+Subject: [PATCH] netfs: Order the issued_to update after queueing the subrequest
+From: Zhenwen Liang <zhenwenliang@google.com>
+To: David Howells <dhowells@redhat.com>, netfs@lists.linux.dev
+Cc: Paulo Alcantara <pc@manguebit.org>, linux-fsdevel@vger.kernel.org, 
+	Christian Brauner <brauner@kernel.org>, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-With fscache, a netfs subrequest is finished when the last reference to
-its nfs_netfs_io_data is dropped.  A pageio header takes a reference in
-nfs_initiate_read(), when its RPC is set up, and drops it at the end of
-nfs_read_completion().  The two do not always go together:
+netfs_prepare_write() queues a new subrequest with a release store and
+then drops wreq->lock, and the issuer then advances wreq->issued_to with
+a plain atomic64_set(). netfs_collect_write_results() reads issued_to
+before the subrequest list, so on arm64 it can see the new issued_to but
+an empty list, jump collected_to past the in-flight subrequest and end
+writeback on its folios too early. Not reproduced. x86 and POWER are not
+affected (TSO, and the lwsync in the unlock orders the two stores).
 
- - A header with NFS_IOHDR_REDO leaves nfs_read_completion() at once.
-   If a data server has failed the READ, and the files or flexfiles
-   driver has sent the requests again by way of other headers, the
-   reference of the first header is never dropped.  The subrequest never
-   ends and the folios stay locked: the reader hangs, and so does
-   everybody else who wants these pages.
+Use atomic64_set_release() for the issued_to updates and
+atomic64_read_acquire() in the collector, as David Howells' unmerged
+bvecq series already does.
 
- - The block and SCSI layout drivers do the I/O without an RPC: no
-   reference is taken, but one is dropped.  The subrequest can finish
-   while the I/O is in flight, and whichever of nfs_netfs_issue_read()
-   and the completion comes second uses a freed nfs_netfs_io_data.
+The problem was found, and this patch prepared, with the help of a
+formal analysis tool we are developing that uses AI assistance; I have
+reviewed the analysis and the patch.
 
-Take the reference where the header gets the pointer, in
-nfs_pgheader_init(), and drop it in every completion.  A header that is
-redone adds nothing to the result: its count, EOF flag and error belong
-to the attempt that was given up.
-
-If sending the requests again fails, whoever sends them passes the error
-to netfs: nfs_pageio_resend(), or nfs_netfs_issue_read() if they went
-back to its own descriptor.  The header cannot carry it: when the
-failure comes in nfs_pageio_complete(), only pg_error holds it and
-nfs_pageio_resend() returns 0.  Without the error, the EOF flag of
-another header would make netfs clear the tail and mark folios up to
-date that were never read.
-
-A redone read now comes to an end, and its replies can be short, so this
-needs "NFS: Report all of a read done in parts to netfs" with it.
-
-Fixes: 000dbe0bec05 ("NFS: Convert buffered read paths to use netfs when fscache is enabled")
-Signed-off-by: Josef Bacik <josef@bacik.io>
+Link: https://lore.kernel.org/r/20261008102253.1003776-7-dhowells@redhat.com/
+Fixes: 288ace2f57c9 ("netfs: New writeback implementation")
+Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
 ---
- fs/nfs/fscache.c  | 21 +++++++++++----------
- fs/nfs/fscache.h  | 14 ++++++++++++--
- fs/nfs/pagelist.c |  2 ++
- fs/nfs/read.c     |  4 +---
- 4 files changed, 26 insertions(+), 15 deletions(-)
+David, would you rather carry this ordering yourself as a separate fix
+(so that it can go to stable), or take this patch?
 
-diff --git a/fs/nfs/fscache.c b/fs/nfs/fscache.c
-index 8108e53addb8f..a2ca3e00616e7 100644
---- a/fs/nfs/fscache.c
-+++ b/fs/nfs/fscache.c
-@@ -331,19 +331,11 @@ static void nfs_netfs_issue_read(struct netfs_io_subrequest *sreq)
- 	}
- out:
- 	nfs_pageio_complete_read(&pgio);
-+	if (pgio.pg_error < 0)
-+		netfs->error = pgio.pg_error;
- 	nfs_netfs_put(netfs);
- }
+In linux-next, 6703bfa120ef removes netfs_write_folio_single(), so the
+last two write_issue.c hunks drop there.
+
+Compile-tested only (arm64, W=1).
+
+ fs/netfs/write_collect.c | 3 ++-
+ fs/netfs/write_issue.c   | 8 ++++----
+ 2 files changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/fs/netfs/write_collect.c b/fs/netfs/write_collect.c
+index 6e8ea53..efad395 100644
+--- a/fs/netfs/write_collect.c
++++ b/fs/netfs/write_collect.c
+@@ -230,7 +230,8 @@ static void netfs_collect_write_results(struct netfs_io_request *wreq)
+ 	trace_netfs_rreq(wreq, netfs_rreq_trace_collect);
  
--void nfs_netfs_initiate_read(struct nfs_pgio_header *hdr)
--{
--	struct nfs_netfs_io_data        *netfs = hdr->netfs;
--
--	if (!netfs)
--		return;
--
--	nfs_netfs_get(netfs);
--}
--
- int nfs_netfs_folio_unlock(struct folio *folio)
- {
- 	struct inode *inode = folio->mapping->host;
-@@ -365,6 +357,14 @@ void nfs_netfs_read_completion(struct nfs_pgio_header *hdr)
- 	if (!netfs)
- 		return;
+ reassess_streams:
+-	issued_to = atomic64_read(&wreq->issued_to);
++	/* Order reading the issued_to point before reading the queue it refers to. */
++	issued_to = atomic64_read_acquire(&wreq->issued_to);
+ 	smp_rmb();
+ 	collected_to = ULLONG_MAX;
+ 	if (wreq->origin == NETFS_WRITEBACK ||
+diff --git a/fs/netfs/write_issue.c b/fs/netfs/write_issue.c
+index f233641..f00f1f4 100644
+--- a/fs/netfs/write_issue.c
++++ b/fs/netfs/write_issue.c
+@@ -505,7 +505,7 @@ static int netfs_write_folio(struct netfs_io_request *wreq,
+ 			iter_off = stream->submit_off;
+ 		}
  
-+	/*
-+	 * A redone header gave up its requests, so its count, EOF flag and
-+	 * error say nothing about them.  If sending them again fails, netfs
-+	 * hears of it from nfs_pageio_resend() or nfs_netfs_issue_read().
-+	 */
-+	if (test_bit(NFS_IOHDR_REDO, &hdr->flags))
-+		goto out;
-+
- 	sreq = netfs->sreq;
- 	if (test_bit(NFS_IOHDR_EOF, &hdr->flags) &&
- 	    sreq->rreq->origin != NETFS_UNBUFFERED_READ &&
-@@ -376,6 +376,7 @@ void nfs_netfs_read_completion(struct nfs_pgio_header *hdr)
- 	else
- 		atomic64_add(hdr->good_bytes, &netfs->transferred);
+-		atomic64_set(&wreq->issued_to, fpos + stream->submit_off);
++		atomic64_set_release(&wreq->issued_to, fpos + stream->submit_off);
+ 		stream->submit_extendable_to = fsize - stream->submit_off;
+ 		part = netfs_advance_write(wreq, stream, fpos + stream->submit_off,
+ 					   stream->submit_len, to_eof);
+@@ -520,7 +520,7 @@ static int netfs_write_folio(struct netfs_io_request *wreq,
  
-+out:
- 	nfs_netfs_put(netfs);
- 	hdr->netfs = NULL;
- }
-diff --git a/fs/nfs/fscache.h b/fs/nfs/fscache.h
-index 9d86868f49984..a50a3cecb578b 100644
---- a/fs/nfs/fscache.h
-+++ b/fs/nfs/fscache.h
-@@ -82,7 +82,6 @@ static inline void nfs_netfs_inode_init(struct nfs_inode *nfsi)
- {
- 	netfs_inode_init(&nfsi->netfs, &nfs_netfs_ops, false);
- }
--extern void nfs_netfs_initiate_read(struct nfs_pgio_header *hdr);
- extern void nfs_netfs_read_completion(struct nfs_pgio_header *hdr);
- extern int nfs_netfs_folio_unlock(struct folio *folio);
+ 	if (fsize > iter_off)
+ 		rolling_buffer_advance(&wreq->buffer, fsize - iter_off);
+-	atomic64_set(&wreq->issued_to, fpos + fsize);
++	atomic64_set_release(&wreq->issued_to, fpos + fsize);
  
-@@ -149,6 +148,9 @@ static inline void nfs_netfs_set_pgio_header(struct nfs_pgio_header *hdr,
- 					     struct nfs_pageio_descriptor *desc)
- {
- 	hdr->netfs = desc->pg_netfs;
-+	/* Dropped by nfs_netfs_read_completion() */
-+	if (hdr->netfs)
-+		nfs_netfs_get(hdr->netfs);
- }
- static inline void nfs_netfs_set_pageio_descriptor(struct nfs_pageio_descriptor *desc,
- 						   struct nfs_pgio_header *hdr)
-@@ -159,9 +161,16 @@ static inline void nfs_netfs_reset_pageio_descriptor(struct nfs_pageio_descripto
- {
- 	desc->pg_netfs = NULL;
- }
-+
-+static inline void nfs_netfs_set_error(struct nfs_pgio_header *hdr, int error)
-+{
-+	struct nfs_netfs_io_data *netfs = hdr->netfs;
-+
-+	if (netfs && error < 0)
-+		netfs->error = error;
-+}
- #else /* CONFIG_NFS_FSCACHE */
- static inline void nfs_netfs_inode_init(struct nfs_inode *nfsi) {}
--static inline void nfs_netfs_initiate_read(struct nfs_pgio_header *hdr) {}
- static inline void nfs_netfs_read_completion(struct nfs_pgio_header *hdr) {}
- static inline int nfs_netfs_folio_unlock(struct folio *folio)
- {
-@@ -198,5 +207,6 @@ static inline void nfs_netfs_set_pgio_header(struct nfs_pgio_header *hdr,
- static inline void nfs_netfs_set_pageio_descriptor(struct nfs_pageio_descriptor *desc,
- 						   struct nfs_pgio_header *hdr) {}
- static inline void nfs_netfs_reset_pageio_descriptor(struct nfs_pageio_descriptor *desc) {}
-+static inline void nfs_netfs_set_error(struct nfs_pgio_header *hdr, int error) {}
- #endif /* CONFIG_NFS_FSCACHE */
- #endif /* _NFS_FSCACHE_H */
-diff --git a/fs/nfs/pagelist.c b/fs/nfs/pagelist.c
-index 71f0ce2bc4eab..f7e7eef0fdff6 100644
---- a/fs/nfs/pagelist.c
-+++ b/fs/nfs/pagelist.c
-@@ -1438,8 +1438,10 @@ int nfs_pageio_resend(struct nfs_pageio_descriptor *desc,
- 			break;
- 	}
- 	nfs_pageio_complete(desc);
-+	nfs_netfs_set_error(hdr, desc->pg_error);
- 	if (!list_empty(&pages)) {
- 		int err = desc->pg_error < 0 ? desc->pg_error : -EIO;
-+		nfs_netfs_set_error(hdr, err);
- 		hdr->completion_ops->error_cleanup(&pages, err);
- 		nfs_set_pgio_error(hdr, err, hdr->io_start);
- 		return err;
-diff --git a/fs/nfs/read.c b/fs/nfs/read.c
-index e7497b029d6ce..a79941e9a463c 100644
---- a/fs/nfs/read.c
-+++ b/fs/nfs/read.c
-@@ -203,9 +203,8 @@ static void nfs_read_completion(struct nfs_pgio_header *hdr)
- 		nfs_list_remove_request(req);
- 		nfs_readpage_release(req, error);
- 	}
--	nfs_netfs_read_completion(hdr);
--
- out:
-+	nfs_netfs_read_completion(hdr);
- 	hdr->release(hdr);
- }
+ 	if (!debug)
+ 		kdebug("R=%x: No submit", wreq->debug_id);
+@@ -721,7 +721,7 @@ static int netfs_write_folio_single(struct netfs_io_request *wreq,
+ 			iter_off = stream->submit_off;
+ 		}
  
-@@ -215,7 +214,6 @@ static void nfs_initiate_read(struct nfs_pgio_header *hdr,
- 			      struct rpc_task_setup *task_setup_data, int how)
- {
- 	rpc_ops->read_setup(hdr, msg);
--	nfs_netfs_initiate_read(hdr);
- 	trace_nfs_initiate_read(hdr);
- }
+-		atomic64_set(&wreq->issued_to, fpos + stream->submit_off);
++		atomic64_set_release(&wreq->issued_to, fpos + stream->submit_off);
+ 		stream->submit_extendable_to = fsize - stream->submit_off;
+ 		part = netfs_advance_write(wreq, stream, fpos + stream->submit_off,
+ 					   stream->submit_len, to_eof);
+@@ -737,7 +737,7 @@ static int netfs_write_folio_single(struct netfs_io_request *wreq,
+ 	wreq->buffer.iter.iov_offset = 0;
+ 	if (fsize > iter_off)
+ 		rolling_buffer_advance(&wreq->buffer, fsize - iter_off);
+-	atomic64_set(&wreq->issued_to, fpos + fsize);
++	atomic64_set_release(&wreq->issued_to, fpos + fsize);
  
+ 	if (!no_debug)
+ 		kdebug("R=%x: No submit", wreq->debug_id);
