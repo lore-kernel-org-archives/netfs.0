@@ -1,72 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796491905;
-	b=pPiAortMVs7GbRFhvcb+U4jckutawM+ik4S3rkPi5DuI2cp9hzbSF2BvreHIsQtg4kEq
-	 lPYjBfDG2CXPlIjlz1UFgSyBGjPXJvvkyroNETwfmbq8z2v6K3wz1puh+NI9+4ZKWA8mt
-	 efjy1DhRjdzln8HeoBj51R+yDSwCgiMwf1gFAPvuyQB97z21qXiERY7hgMSDCNwURT+bh
-	 vFCdU7Qqy6W2TeKrRn7BUOBwgGcEudJTqzV1M4L0UA3jL+JlXm/3X8FtEe8eqmhQdZ7nm
-	 F8lGpm4txpUk57Wq925wqxuTIjlJzjSWx/yW5zmCk/1G7r29f6qts8Zcbk2lggOLJzQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796491905;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796503152;
+	b=Tu/FKpE6WG5/V/kkA13htDgdVr1ESw3KBt2G1dm1sqpH8tj4TQ+RxhFwAg4kBGoSd/DV
+	 keMOf9NMoGqoH2nBWtPBZNewbERVBbADDmb7EeqiIfNOhLTAZLi2q9mXfyb/NN2xXsbNf
+	 Wl6c5qcblKv8FOAUKgxyDcZcMxbq8IeKx514NzwEVWartCGam9OjDN03oX2ZiEL26JgRh
+	 80rG6RL3L94IAObIyei/i8Pm7XBb705mLJ/Jl9ZpXj8hyZrGO6zeq3yWyp42zfRV1k+c9
+	 w7KwGzABkC16M/LGHQIMVlAHnjYHKZG9qelHArjf19MlnCzh/9Z6OmETZZbcnA2x4mQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796503152;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=1/gevMNaN/4/mzj8OcBdAuLmnCDkOprGqyE3lg4OXhU=;
-	b=kYgbaqY5AJw8dYeZEzHInHN1Tn28MY1lZn8ZwiV9tEs9KxIG48XnsWdTBKX3PukDxoTr
-	 M0v/rPelz2ow624r7BvCpxxwPd6cXkowh14HVRKCX/erkajYJHBpP6KtYCPbP18+C/PrK
-	 zEVsh+KEfemS3maOe3lXfQT9wRF2r0QwaxxCBlziiGhQTgpWK1Z7ewjdj3FNLlBeRh1M9
-	 PsKXRoppycaAoqDt0T6hOfZj8VlTCZ3hnh/YEnlq53xkgkO4OP7ac8wfL6wEqBEIPBrfJ
-	 b/MeuGVvB6LE9JA/qEfhQ5kIAifcTdDbUfZJ6Zocj/nz7OLv7mOSnCGCvliFiOF3Usw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eIAxa2pp;
-	arc=none smtp.remote-ip=209.85.210.69
-Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=CCtlNdWWKmngOpvmokpCx9Y7THyIemiJu30xTLn7sSg=;
+	b=RQQAyDqVR2LBrMRju+3WltWAoERGF6+rlgiQ3F7ohu55/aEdHSWsG6LhiADr6N5KXOq+
+	 xFtv8lWe715u/ObPaj7Jqr6MCakW1wR3kiZCbBX49XsvsYzEb+T1QVr0at5wTQTS0Rb+y
+	 8DaZSotVeIhcuQHi845mLCa4ea5mNesImxeoidn1s2SwVP8IH74ZwijN3Ph8TfPGpIEpN
+	 NbtSGJch3gXktn2qb4LyQuWWVspX09EL3Av/RI0nhFMk2RQ4xa9VeUw5bH3h5O6NCjZtF
+	 uulLZX8/muu+89P0g7ItqtXRDUR1ejPV5j3dQjnKZNh/ySBO0PaEgCjpyuLnC5RIUdQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ep7dtvk2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
+Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACA91606A322
-	for <netfs@lists.linux.dev>; Sat,  5 Dec 2026 17:31:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACA91606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90173606A322
+	for <netfs@lists.linux.dev>; Sat,  5 Dec 2026 20:39:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90173606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eIAxa2pp
-Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-8634b4bb1f7so1430722a34.0
-        for <netfs@lists.linux.dev>; Sat, 05 Dec 2026 09:31:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ep7dtvk2
+Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b4ea3c5afaso14357977b3.1
+        for <netfs@lists.linux.dev>; Sat, 05 Dec 2026 12:39:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796503151; cv=none;
+        d=google.com; s=arc-20260327;
+        b=mCWrafVm3hcMPpVHZXfqqzdFbiOUcVhzptldjQMmisG3HJKht8sWhfDiyGke5yQiYo
+         T3MS+Fffiwt0cHhWJD84AsDYrKSdJyycSB4h8CYQ+JbU9aZbho6K2xkB8NfYlutZbVZ0
+         vvx1pboMkzPBqrLWydAYuKFtprP8/iX0zWsyHZ+lna7VD4S+AXNKNeiTysiTKobKrUfv
+         FFVT3JkV5d0m+lJTbdfQBbMdsqawYScyRldexsNlaw2mjjVvMmCnKVbqWKEEiaDA1rTQ
+         1LC6wWs6GZiFeE46Z550wuHIbeI1SBnepfkKz3mw2fzJOYJcGTv4NuKrVCze5SnzkLhL
+         sc1g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=CCtlNdWWKmngOpvmokpCx9Y7THyIemiJu30xTLn7sSg=;
+        fh=qhGzZKYupLQogtD4xEFjdRagNJ+UgdI3elrtEm0iEsw=;
+        b=fXUhF8EwdIE+JzlaCEx/iU2PayNATuG+76vPhXAswdTtD8jdOQJTxk2uVw4UcDDG+Q
+         4XClOOpJve1v6G6sb0BwTUVn+rvYoQi8xm9ju5DzOmc7Wi8Y66rZsgOT8RNd+huqIB3h
+         Fk2yGPfti4XoeCtDNU3qSO/PcfXgX9vxy7/L5edzc7xs9/0SqVb8NWf86RNToUmSN/gl
+         ktkJLG9sCnVJgxBOC9n6abuYnDTOjDRsktWsHaYuHNVgDb4GkaxGAnoctbRi5DZla30y
+         sRB+9oGnYFA6sBl3CBBsE2WLbVNnJMx4+kowS25VRacu88L6mKTStkj4udnQ9yR9WEse
+         SmDQ==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796491903; x=1797096703; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+        d=gmail.com; s=20260707; t=1796503151; x=1797107951; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1/gevMNaN/4/mzj8OcBdAuLmnCDkOprGqyE3lg4OXhU=;
-        b=eIAxa2pp+1550F2ZkFKAg/M6wS39t7ZCFrTDBM2ciT4UjGOWhzcFe+snzPf0IL/mv7
-         S/MnJYpJClC62UI5UHAA8hLRyZZ32uvjUwGSVT7z5eqjUXTQn/Lw1eLw8EJ14WR2B5py
-         m9PhCYw87tPznUdxV8L4OcBP1T/lskSd/RWIespHP6zVMZmimgnskOaGwxA6QLm2Vk28
-         T9KFLjD64ypS4BJWqG2i1t567kabs2i4KFqMR1iMqKJcByNoeYYGI6V5sPD541+qO2xF
-         qSabZgfA02iw77igdbCIhcW+/E7ysQ3zEzFiAMEhUoXQJ5d3lh3NBy8OGiYNElmJhAVS
-         5UXw==
+        bh=CCtlNdWWKmngOpvmokpCx9Y7THyIemiJu30xTLn7sSg=;
+        b=ep7dtvk2byZedm8Mc2Fh1PeukNfgKnd4nB9zBxGaqh23Rm3B/uuWKpx7QiBgwF5mKg
+         SqMYfXTjrbAKU3TdQslTFeW4GFVkIEiHFaRA0Rk37bMj4h4SEaigvEeR5D2iJZf8nt1Q
+         ln1SSdeohm79KpzdU6sUZ3RHCPK/e5ir2M+XY3IEh+/qvGeukhXIpiivO6EKIAjaxcQu
+         dB0WeTFXVAV74ncHLgA/FU4oswXOXMf8gSVRnc5JEiVuoomsEbxdw95Rde9PG9C8dLka
+         i5wlcX/IM6/LD3B4y1+4GtJV2Fm2OU4Yl/lPDmNan1uNK7rVVryV3NghlEQJoCgWftDE
+         QjVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796491903; x=1797096703;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1/gevMNaN/4/mzj8OcBdAuLmnCDkOprGqyE3lg4OXhU=;
-        b=AgW4v2flgcM9L3MNf9KQuSNULMuV3wo1TyjsGcyYl8OTz6FDC5+xewGykkql/qx8er
-         DnUUPfgeY456pAJh1TIru4j2znSGAB/v/8MuUsykRCO/CJ+EIJaLzkD7Z0R4h9fCuZ8k
-         uIL1Rl/CK2pvzeuEyQWvmWJCgCzHVLy/+Inoks511p0AgaBzRBXgAKgXjsUa4mLWqEmM
-         v+2BNZFL9wbSZIAjxnmBk4eyJKspn5rQcb9LhMphbSToGEzHcm0/yu6uNghCafe1wOg4
-         nvHzPPkH0QTlLW6bZ74gCC1xUa9j9A/HmqnsVhSwFYSYyArhqwWsG60WAW6IWs/2I0vO
-         yFXw==
-X-Forwarded-Encrypted: i=1; AL+hErEKRlpaQlvjbE6N9LZdI7Z8zIfPRyXnNHTL97HeZGNcYoaqca+SKvAB0Rj27a6KhWcjpDZ7Rg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+b6Se49f7s9rGh+fPDk4leDJQAGTJkVl/XYaCfN/4mWXhBPZ+7
-	TZGhYJR+3rgBG7V9AKR3QVS0s73YHbie+pnrhpBxXQZYZIQCyy84CZSVyU3i0SpjX+OHRgNShke
-	uUvf0/eb64RHoqCwqyVNSKHRcua9qBA==
-X-Received: from jabem13.prod.google.com ([2002:a05:6638:4dad:b0:622:9529:ee52])
- (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:c7cd:b0:71a:ef4a:8693 with SMTP id 006d021491bc7-71bf20739c1mr3371357eaf.21.1796491903488;
- Sat, 05 Dec 2026 09:31:43 -0800 (PST)
-Date: Sat,  5 Dec 2026 17:31:40 +0000
+        d=1e100.net; s=20260707; t=1796503151; x=1797107951;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=CCtlNdWWKmngOpvmokpCx9Y7THyIemiJu30xTLn7sSg=;
+        b=F2MUBZ9G33W09NEmqj83HzAxm/ldjb2OTKa3UvqjXqvHDphDbpi5bQLMEtydz4JVIf
+         5Kbd7X30FoJBiJEojMZ1hM1EU7OQZXGeOCnjFY1m7bzWAScSLb3N+KhFe3sRuCTgl/hv
+         JssIIxNmy26ltzvOwnWQD2AxfY6iH5i09FmvdEiGRAi2FbPSZYBUVztBoGmTzssgS1Eb
+         Oz9XZQ72YBrllByrCANMPbzp2HcSKtp81bSSHvhJyFhPMAL1rXWKgRfUWETBPpKW3qv6
+         1GRN7dR/frYJBOwlusmn2o1Ou5sBqCz/nj/pwUagS7a1ixac+3qmkDotIHC0uzDCxK/c
+         tC1g==
+X-Gm-Message-State: AB4q+uGGTEsMTCB4M1NLjnev4yNn4APeNo2KUfBWb12dUaBwR16fXG8C
+	odiAmVfKCfqRqtvW3ZjScJ3dX3lrXtErsMB1vPbiAYFDXSOfFOb0o6gj0zxjwlBBnnfKhxQqzLo
+	oEYUkJExFY2PKC8cZsQZRJOccsXBRkehS+wl9ijk=
+X-Gm-Gg: AZFdTZfYxoUgMEJq+FEkgOlJgiZv12CPrCEhBcsci7T6XTb7S0HHgUsA0uWaPW7xoGm
+	iKTh0dnlN9Lj+u7NQoYYZFOQXbW+9Pfmcde9VQuPbzRSc66rdNE/c9BC160HIIsJnYqphaDLj3m
+	ee9ycqxtrKRB1DrmMT1aeS19PwHZ9h2BFvL/DQa8YR1WclCr4IkelcuEvEoA6YYLo4YHuy1lsTF
+	2ITLRmxLe++/KwiZrI3YvDZFISGNsFfHhOXkoO5FEX3w++d7cnX0feN1Ej9PD7DPnZYsVVKQFp0
+	Uu92wpy8kC1eZK3jjwgF6BhS0aBxn7Y1MQaM4inwPVj/YaV9UgIT9Ld7p6x7P9rJftH4uNo1bwV
+	D6CelLuZY5OXElNjSkIXm988p8nwxVF8usAM=
+X-Received: by 2002:a05:690c:60c1:b0:8b4:d516:f855 with SMTP id
+ 00721157ae682-8b66064f1camr24718607b3.26.1796503151571; Sat, 05 Dec 2026
+ 12:39:11 -0800 (PST)
 X-Mailing-List: netfs@lists.linux.dev
 List-Id: <netfs.lists.linux.dev>
 List-Post: <mailto:netfs@lists.linux.dev>
@@ -75,99 +98,76 @@ List-Subscribe: <mailto:netfs+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:netfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:netfs+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261205173140.231384-1-zhenwenliang@google.com>
-Subject: [PATCH] netfs: Order the issued_to update after queueing the subrequest
-From: Zhenwen Liang <zhenwenliang@google.com>
-To: David Howells <dhowells@redhat.com>, netfs@lists.linux.dev
-Cc: Paulo Alcantara <pc@manguebit.org>, linux-fsdevel@vger.kernel.org, 
-	Christian Brauner <brauner@kernel.org>, linux-kernel@vger.kernel.org
+MIME-Version: 1.0
+From: Roman Rus <rus.roman@gmail.com>
+Date: Sat, 5 Dec 2026 15:39:00 -0500
+X-Gm-Features: Aa3M54o3qELVCzGVJbVFwiBDAevXyHHujgwBXSDtA2R_-kSQtKJjOzD7mT30Kgw
+Message-ID: <CABJonzZYerAPD02qvdDUh+RJBYeL7ps9M6p+cBRcC_F671auYw@mail.gmail.com>
+Subject: [REGRESSION] CIFS buffered write returns EFAULT under memcg pressure:
+ 6.9 works, 6.10 fails
+To: linux-cifs@vger.kernel.org
+Cc: netfs@lists.linux.dev, regressions@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
 
-netfs_prepare_write() queues a new subrequest with a release store and
-then drops wreq->lock, and the issuer then advances wreq->issued_to with
-a plain atomic64_set(). netfs_collect_write_results() reads issued_to
-before the subrequest list, so on arm64 it can see the new issued_to but
-an empty list, jump collected_to past the in-flight subrequest and end
-writeback on its folios too early. Not reproduced. x86 and POWER are not
-affected (TSO, and the lwsync in the unlock orders the two stores).
+Hello,
 
-Use atomic64_set_release() for the issued_to updates and
-atomic64_read_acquire() in the collector, as David Howells' unmerged
-bvecq series already does.
+CIFS buffered writes return EFAULT under memory-cgroup pressure. An
+isolated two-VM reproducer passes on 6.9 and fails on 6.10. It also fails
+on 7.4-rc5, the latest published mainline as of 2026-12-05. Is this known,
+or would a bisect or further tracing be most useful?
 
-The problem was found, and this patch prepared, with the help of a
-formal analysis tool we are developing that uses AI assistance; I have
-reviewed the analysis and the patch.
+Client results (Ubuntu mainline packaged builds):
 
-Link: https://lore.kernel.org/r/20261008102253.1003776-7-dhowells@redhat.com/
-Fixes: 288ace2f57c9 ("netfs: New writeback implementation")
-Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
----
-David, would you rather carry this ordering yourself as a separate fix
-(so that it can go to stable), or take this patch?
+  6.9.0-060900-generic:    PASS, 10 GiB, fsync and SHA-256 verified
+  6.10.0-061000-generic:   EFAULT after 4,505,731,072 bytes; repeated
+  7.4.0-070400rc5-generic: EFAULT after 4,598,005,760 bytes
 
-In linux-next, 6703bfa120ef removes netfs_write_folio_single(), so the
-last two write_issue.c hunks drop there.
+The separate Samba server stays on 6.1.0-54-cloud-amd64; its boot ID,
+Samba PID and configuration stayed unchanged during each comparison.
+Failing clients had kernel taint zero and no OOM events/kills. A return
+probe captured this on both 6.10 and 7.4-rc5:
 
-Compile-tested only (arm64, W=1).
+  netfs_buffered_write_iter_locked <- netfs_perform_write: ret=-14
 
- fs/netfs/write_collect.c | 3 ++-
- fs/netfs/write_issue.c   | 8 ++++----
- 2 files changed, 6 insertions(+), 5 deletions(-)
+Reproducer:
 
-diff --git a/fs/netfs/write_collect.c b/fs/netfs/write_collect.c
-index 6e8ea53..efad395 100644
---- a/fs/netfs/write_collect.c
-+++ b/fs/netfs/write_collect.c
-@@ -230,7 +230,8 @@ static void netfs_collect_write_results(struct netfs_io_request *wreq)
- 	trace_netfs_rreq(wreq, netfs_rreq_trace_collect);
- 
- reassess_streams:
--	issued_to = atomic64_read(&wreq->issued_to);
-+	/* Order reading the issued_to point before reading the queue it refers to. */
-+	issued_to = atomic64_read_acquire(&wreq->issued_to);
- 	smp_rmb();
- 	collected_to = ULLONG_MAX;
- 	if (wreq->origin == NETFS_WRITEBACK ||
-diff --git a/fs/netfs/write_issue.c b/fs/netfs/write_issue.c
-index f233641..f00f1f4 100644
---- a/fs/netfs/write_issue.c
-+++ b/fs/netfs/write_issue.c
-@@ -505,7 +505,7 @@ static int netfs_write_folio(struct netfs_io_request *wreq,
- 			iter_off = stream->submit_off;
- 		}
- 
--		atomic64_set(&wreq->issued_to, fpos + stream->submit_off);
-+		atomic64_set_release(&wreq->issued_to, fpos + stream->submit_off);
- 		stream->submit_extendable_to = fsize - stream->submit_off;
- 		part = netfs_advance_write(wreq, stream, fpos + stream->submit_off,
- 					   stream->submit_len, to_eof);
-@@ -520,7 +520,7 @@ static int netfs_write_folio(struct netfs_io_request *wreq,
- 
- 	if (fsize > iter_off)
- 		rolling_buffer_advance(&wreq->buffer, fsize - iter_off);
--	atomic64_set(&wreq->issued_to, fpos + fsize);
-+	atomic64_set_release(&wreq->issued_to, fpos + fsize);
- 
- 	if (!debug)
- 		kdebug("R=%x: No submit", wreq->debug_id);
-@@ -721,7 +721,7 @@ static int netfs_write_folio_single(struct netfs_io_request *wreq,
- 			iter_off = stream->submit_off;
- 		}
- 
--		atomic64_set(&wreq->issued_to, fpos + stream->submit_off);
-+		atomic64_set_release(&wreq->issued_to, fpos + stream->submit_off);
- 		stream->submit_extendable_to = fsize - stream->submit_off;
- 		part = netfs_advance_write(wreq, stream, fpos + stream->submit_off,
- 					   stream->submit_len, to_eof);
-@@ -737,7 +737,7 @@ static int netfs_write_folio_single(struct netfs_io_request *wreq,
- 	wreq->buffer.iter.iov_offset = 0;
- 	if (fsize > iter_off)
- 		rolling_buffer_advance(&wreq->buffer, fsize - iter_off);
--	atomic64_set(&wreq->issued_to, fpos + fsize);
-+	atomic64_set_release(&wreq->issued_to, fpos + fsize);
- 
- 	if (!no_debug)
- 		kdebug("R=%x: No submit", wreq->debug_id);
+* Debian 12 client VM: 16 GiB RAM, 4 GiB swap; copying service has
+  MemoryMax=4G, MemorySwapMax=4G. Dirty ratios: 80/10.
+* Separate Debian 12 server VM: 4 GiB RAM, Samba 4.17.12, XFS target
+  throttled to 40 MB/s; dirty_bytes=134217728,
+  dirty_background_bytes=33554432. No Samba memory cap.
+* SMB mount: vers=3.0,cache=strict,rsize=4194304,wsize=4194304.
+  Samba: aio read size=0, aio write size=0, smb2 max credits=256.
+* Copy an actual 10 GiB ext4 source file using Python 3.11 and a 1 MiB
+  anonymous mmap buffer. Source reads use O_DIRECT; destination writes
+  are buffered. Handle short writes, then fsync and verify SHA-256.
+
+  systemd-run --unit=cifs-repro --wait --pipe --collect \
+    -p MemoryMax=4G -p MemorySwapMax=4G \
+    python3 -u /root/cifs-repro/copy-repro-validate.py direct
+
+After failure and close/drain, the still-mapped user buffer was readable
+and matched its source chunk. This does not establish its residency at
+the failing write. The 7.4-rc5 run took 110.2 seconds including drain and
+validation, used about 5 MiB of swap, and left the server healthy.
+
+Originally observed in LXC copying to a slow SMB disk: 6.8.12-43-pve
+passed; 6.14.11-9-pve and 7.0.14-24/-25-pve failed. The isolated test
+requires neither LXC nor that disk. cache=none and locking the application
+buffer allowed full copies in the original setup.
+
+The version boundary aligns with 3ee1a1fc3981 ("cifs: Cut over to using
+netfslib"), but this is not a same-config source bisect and the commit
+is not a confirmed culprit. Relevant CIFS/netfs, swap, memcg and LRU
+config options match between the 6.9 and 6.10 builds.
+
+Reproducer/setup scripts, full kernel configs, result logs and traces are
+available on request. The reproducer reports failure in its RESULT JSON;
+its process exits zero even when the copy fails.
+
+Please feel free to contact me for any additional test data or details on how
+to reproduce it.
+
+
+Regards,
+Roman
