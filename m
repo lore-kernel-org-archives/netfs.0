@@ -1,116 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796819432;
-	b=o/A+K1U8UFKrD2VemecJNr0a1unKVQq9JJUdkJ7OIjHkbZdcRGaPxTxsml4/xogE/YmG
-	 P60QRvYpDInSHWl2Ft6BUm11zxq+QkH4s9qlBVw6TvxB9ferKvQIpe9D3eqYYgncHPZ1A
-	 V4taE5sFi5pErCUYFJes/PY0EEzeUwAb77Qco6OjImTia4Qg3czROfGkUieHRhDOvK0q3
-	 h2ktGUnUWI299D5m/y+SW9boE9RzfEAD2Wdaw4EVpNfm+RadJjN61pRYHFzPRnmJHdV9t
-	 JEb2moenwBEEpNLtcU8fLwCZT8LXmjm1CgtYE1hD+3xYfnSqcm40/5FngKrPsE6Fcow==
+	t=1796832259;
+	b=ZLu5bQT0xDvzloMQLi+TmNjdhIXgFDrMXpxEdjEG/KBQAd2ndBmzlyVqvnYa9pE4+GYN
+	 0PJDomeH1FX97WgoSPD+ppxnZhTGE25tPU3ENSCSFgq6fB6tlydJiGFj2+n2ExbUhClVy
+	 DUKpV/2t4P/iVQEdWiWyZbreoKPsdL8KBf35YaXZU7vvdNrKeCSYMP0Kav2Qmu+I+YYof
+	 oRoaug11Vmmgyn9AhveLsYW9yV5jguO0bshOmSL9Og7vaMuLxh4Ln4QalfUb7kF39lHUm
+	 FZg2E+zmAiw2wBtzVdXe6hoNuWOUc0d9x12DWfw5l228vbYVAk053FJFaIkdz0pKksQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796819432;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spamd-Result:X-Rspamd-Server:X-Rspamd-Action:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id;
-	bh=m9hoSFgRQ/JQDx70I7TNrTH6G6LGQSDoK5yaIc66jrU=;
-	b=AJTCxjqEaV/4OUuzas81KXFx6ppCDx6UiWsVFuRFDY22DXsbyUSNzssJAuk8euT9VaDq
-	 V5PJrYpCF3N6SxIqA3cJfOSYS+gqeawPAvLv4H/lWZsvMmSVYoTPfh9QKX509f0LcJ8T9
-	 3w0jh/lsAwKyUlelo8BfHWE5nXR8/K2v1lnlR7QDyXzHW45WXaD+voFv4vBS5LCxGIYl7
-	 iq9yrY6EWi9tisLvxITF7qb+Ka77sDuQTWLQZsQqnj3F1AQ5kW4ofZAuRrwD3/+IUgaf4
-	 y0gePIdxwl9bfqhjLv+uuamzBt8Cwyrf7TMgjbq6mf/Vmc3JLO8rp5AKjXSF0RSfnxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796832259;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-NC-CID;
+	bh=BfBUOFgbxXkheV3iN6ahWqh0Zy4zbHOb8c9+PM7souI=;
+	b=HgWDaf8GFGavviqWRsWszBwl417i6MvpdGw/azsoD6Lg5KUxIRmwGiGhJdNun0cTIguQ
+	 jXQFUgZUxBmHKMqKV6w6HixvLekx7hR7VNMQ1vCfri9rAFj3l1pcg1Rk1vyeSV73lLTpj
+	 +vTbZa7yXETgsuBJINHo316Uozp+IQT7KEPLAvlRVFdtd20rPxey+hk4pDa8rzJU0LS6A
+	 UvgOqkPWeJxCGIgMjQCpzuT13xrL7I3z4ddWlMC7tSyrL6e7CxEX3LGEhJ/7+t47T+iG5
+	 WUzWE2vpG4W+QGrf2bmPVDsy0uDYHjFHH8h4n08TZ47benC7vPO3n08Wo4gdr8mv+gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=lIJ54+Ut;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YYP6Q8Ur;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=lIJ54+Ut;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YYP6Q8Ur;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b="L7qxYo/Q";
+	arc=none smtp.remote-ip=188.68.63.102
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.102])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B277C606A33B;
-	Wed,  9 Dec 2026 12:30:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B277C606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6847606A32D;
+	Wed,  9 Dec 2026 16:04:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6847606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=lIJ54+Ut;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YYP6Q8Ur;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=lIJ54+Ut;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YYP6Q8Ur
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=L7qxYo/Q
+Received: from mors-relay-2502.netcup.net (localhost [127.0.0.1])
+	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jl0xs14X5z6ZK9;
+	Wed,  9 Dec 2026 17:03:45 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796832225;
+	bh=n6gIXDKVGnRnRBrvP2hK2SYBpJ9syqYH7fY3CYHrQMo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=L7qxYo/Q0UsJgffMWXJyDSMnt7r261sdRNCopuUluvUYi3c9rA0xU/Sq+bisx9PsZ
+	 b7hJdR3975cLQJCUDzbcRCXiPkp3rcDlRlKM/4H2HdMs3J8k9etduo8T8SbWjbj3+I
+	 7Vh3dPi89DQl4FbY1jNDRgKM5BfzsucmeAaRxZcX+Bjck9CUezW5ydc5aE+kGOPxr4
+	 jMrZbPS8VwMigOJ30VOOjrpgJVqMbyumRwTOEfPTO1L04z9/gbrlsoSRALLsidpCMK
+	 yR11NCJAPSLt06FJEa3P8+1TPZVYIwaYFo2MqRYzWIzqUQdbeqCNNCDGfaQlrfqGJR
+	 PUjqR9/g6Rx3Q==
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jl0xs0L3Sz505Z;
+	Wed,  9 Dec 2026 17:03:45 +0100 (CET)
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id B21971FB30;
-	Wed,  9 Dec 2026 12:30:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796819429; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=m9hoSFgRQ/JQDx70I7TNrTH6G6LGQSDoK5yaIc66jrU=;
-	b=lIJ54+UttYmwNsC4RQM6jvD+bLifaLNUfGgRxwD4AE6mpiJWZwoTJv5UhbjCGjIsLCSiUr
-	CAZ4VgbcoLpelidw4VZ+XQ457IIBLVHCZKAthiG7DBIeg7ncU0lXJgjB4uHT+6bWK71/Mr
-	7zOqXUbcfld6PfZ7miR2qv1ZNbreD5w=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796819429;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=m9hoSFgRQ/JQDx70I7TNrTH6G6LGQSDoK5yaIc66jrU=;
-	b=YYP6Q8Ur7SEdcS6YHp9IEygM/LXxnvO2YhVxrMyRy4uYbKwf/NGkV9tMj0L9WhC4JLSA1M
-	YEuMHVUC7PpwxFAA==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=lIJ54+Ut;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=YYP6Q8Ur
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796819429; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=m9hoSFgRQ/JQDx70I7TNrTH6G6LGQSDoK5yaIc66jrU=;
-	b=lIJ54+UttYmwNsC4RQM6jvD+bLifaLNUfGgRxwD4AE6mpiJWZwoTJv5UhbjCGjIsLCSiUr
-	CAZ4VgbcoLpelidw4VZ+XQ457IIBLVHCZKAthiG7DBIeg7ncU0lXJgjB4uHT+6bWK71/Mr
-	7zOqXUbcfld6PfZ7miR2qv1ZNbreD5w=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796819429;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=m9hoSFgRQ/JQDx70I7TNrTH6G6LGQSDoK5yaIc66jrU=;
-	b=YYP6Q8Ur7SEdcS6YHp9IEygM/LXxnvO2YhVxrMyRy4uYbKwf/NGkV9tMj0L9WhC4JLSA1M
-	YEuMHVUC7PpwxFAA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 82633134AB;
-	Wed,  9 Dec 2026 12:30:29 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id Jv+OF+VJGWuLPwAAD6G6ig
-	(envelope-from <jack@suse.cz>); Wed, 09 Dec 2026 12:30:29 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 0C306C9FC7; Wed, 09 Dec 2026 13:30:29 +0100 (CET)
-Date: Wed, 9 Dec 2026 13:30:29 +0100
-From: Jan Kara <jack@suse.cz>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, 
-	Sungjong Seo <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>, 
-	David Howells <dhowells@redhat.com>, Paulo Alcantara <pc@manguebit.org>, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
-	Andrew Morton <akpm@linux-foundation.org>, "Darrick J. Wong" <djwong@kernel.org>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Kiryl Shutsemau <kas@kernel.org>, Zi Yan <ziy@nvidia.com>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Dev Jain <dev.jain@arm.com>, exfat@lists.linux.dev, netfs@lists.linux.dev, 
-	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, stable@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH RFC] mm/truncate: handle large folios in
- pagecache_isize_extended()
-Message-ID: <hrlwfc7xb57agn4nzeu3vvfyvl645kcs24qtjhbpggb3p2hlcx@tdsybpbhiyzd>
-References: <20261208-isize_extended-v1-1-53c546980e16@kernel.org>
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jl0xr3Qt2z8scM;
+	Wed,  9 Dec 2026 17:03:44 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id CDFA85F8A8;
+	Wed,  9 Dec 2026 17:03:25 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <020d5369-e9e7-4c87-a3a4-9192d5be1e12@leemhuis.info>
+Date: Wed, 9 Dec 2026 17:03:25 +0100
 X-Mailing-List: netfs@lists.linux.dev
 List-Id: <netfs.lists.linux.dev>
 List-Post: <mailto:netfs@lists.linux.dev>
@@ -120,167 +73,88 @@ List-Unsubscribe: <mailto:netfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:netfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208-isize_extended-v1-1-53c546980e16@kernel.org>
-X-Spamd-Result: default: False [-13.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCVD_COUNT_THREE(0.00)[3];
-	ARC_NA(0.00)[];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCPT_COUNT_TWELVE(0.00)[22];
-	MIME_TRACE(0.00)[0:+];
-	FROM_HAS_DN(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	TO_DN_SOME(0.00)[];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	MISSING_XM_UA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.cz:dkim,suse.com:email]
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spam-Score: -13.01
-X-Spam-Level: 
-X-Rspamd-Queue-Id: B21971FB30
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] CIFS buffered write returns EFAULT under memcg
+ pressure: 6.9 works, 6.10 fails
+To: Roman Rus <rus.roman@gmail.com>, linux-cifs@vger.kernel.org
+Cc: netfs@lists.linux.dev, regressions@lists.linux.dev
+References: 
+ <CABJonzZYerAPD02qvdDUh+RJBYeL7ps9M6p+cBRcC_F671auYw@mail.gmail.com>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: 
+ <CABJonzZYerAPD02qvdDUh+RJBYeL7ps9M6p+cBRcC_F671auYw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: <179683220611.92717.15548063335861975610@mxe9fb.netcup.net>
+X-NC-CID: b1el1/BGQmsdanJ233YqlzrgK1PtjUsja2CgXYUOw1uH/jmSudg=
 
-On Tue 08-12-26 10:13:18, David Hildenbrand (Arm) wrote:
-> When growing a file (extending i_size), pagecache_isize_extended()
-> write-protects the folio whose page the old i_size straddles, so the next
-> write access through a shared mapping will properly trigger
-> ->page_mkwrite().
+On 12/5/26 21:39, Roman Rus wrote:
 > 
-> This is required for the filesystem to prepare blocks beyond the old i_size
-> before user space can write to these blocks.
-> 
-> As soon as the folio is dirty, we assume that the entire folio was
-> prepared and can be mapped writable without going through
-> ->page_mkwrite().
-> 
-> However, pagecache_isize_extended() was never updated to handle large
-> folios: it only looks at a single page straddling the old i_size, and does
-> nothing if the block size is at least PAGE_SIZE. With large folios, a
-> single folio can span multiple blocks beyond the old i_size, and we miss
-> these cases.
-> 
-> Consequently, we can end up with writable PTEs mapping pages of a large
-> folio beyond the old i_size, without ->page_mkwrite() having prepared
-> the corresponding blocks. Stores to these pages don't trigger a fault,
-> the blocks remain holes, and writeback cleans the folio without writing
-> the data, resulting in data loss.
-> 
-> Two examples where that can happen:
-> 
-> (1) finish_fault() maps the whole large folio writable after
->     ->page_mkwrite() prepared the folio only up to the i_size it
->     observed, but i_size got extended in the meantime. See
->     set_pte_range(). For PMD-sized folios, finish_fault() maps the
->     folio through do_set_pmd() even before commit 19773df031bc
->     ("mm/fault: try to map the entire file folio in finish_fault()").
-> 
-> (2) change_pte_range() batches PTEs of a large folio when restoring
->     write permissions, and can_change_shared_pte_writable() considers
->     all of them writable if one of them is dirty; but the other PTEs
->     might map pages beyond the old i_size that were mapped read-only
->     after i_size got extended.
-> 
-> Reproduced (1) with ext4 by racing the first write fault in such a folio
-> with a write() beyond the folio that extends the file: after fsync(), the
-> blocks beyond the old i_size remain holes, although the mapping was used
-> to write to them.
-> 
-> Reproduced (2) with XFS with 4 KiB blocks: write 64 KiB to a file to
-> get a 64 KiB folio, truncate the file to 8 KiB while holding a folio
-> reference so the folio is not split, write to the first page through a
-> shared mapping, extend the file to 64 KiB, read from the sixth page, and
-> mprotect() the mapping read-only and back to writable. Writing to the
-> sixth page then does not trigger a fault, and the data is lost after
-> writeback. With CONFIG_MEM_SOFT_DIRTY the soft-dirty bits must be cleared
-> (e.g., through /proc/self/clear_refs) before mprotect(), as PTEs with
-> different soft-dirty bits are not batched.
-> 
-> Let's fix it by write-protecting the folio straddling the old i_size
-> whenever it extends beyond the first block boundary after the old
-> i_size, independent of the block size.
-> 
-> Use the maximum folio order of the mapping to avoid the folio lookup if
-> no folio can extend beyond the first block boundary after the old i_size.
-> In particular, using this, nothing changes for mappings that don't support
-> large folios.
-> 
-> While at it, update the comments in netfs and exfat that refer to the
-> old behavior. Note that netfs_clear_stale_isize() already handles large
-> folios correctly, and exfat does not support large folios yet.
-> 
-> This has low urgency, as it is harder to trigger. Still CC stable, as we
-> can lose data.
-> 
-> Fixes: 6795801366da ("xfs: Support large folios")
-> Fixes: 19773df031bc ("mm/fault: try to map the entire file folio in finish_fault()")
-> Fixes: cac1db8c3aad ("mm: optimize mprotect() by PTE batching")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> CIFS buffered writes return EFAULT under memory-cgroup pressure. An
+> isolated two-VM reproducer passes on 6.9 and fails on 6.10. It also fails
+> on 7.4-rc5, the latest published mainline as of 2026-12-05. Is this known,
+> or would a bisect or further tracing be most useful?
 
-Good catch and overall this looks OK to me except for one thing:
+Nobody replied so far, so unless this reply triggers some reaction from
+someone with cifs knowledge (I'm not from that camp) I guess you will
+have to bisect this.
 
-> -	folio = filemap_lock_folio(inode->i_mapping, from / PAGE_SIZE);
-> -	/* Folio not cached? Nothing to do */
-> +	/*
-> +	 * Look up the folio containing the last byte of the old i_size.
-> +	 * Nothing to do if there is no such folio.
-> +	 */
-> +	folio = filemap_lock_folio(inode->i_mapping, (from - 1) / PAGE_SIZE);
->  	if (IS_ERR(folio))
->  		return;
+Ciao, Thorsten
 
-Why have you changed the lookup from 'from' to 'from - 1'? If the old
-i_size happened to be rounded at the folio boundary, we really want to look
-at folio at index from / PAGE_SIZE. Plus in this case we don't really need
-to zero anything which I don't think your conditions now detect (previous
-this was handled by "bail if !(rounded_from & (PAGE_SIZE - 1))".
-
-								Honza
-
-> +
-> +	/* Nothing to do if the folio does not extend beyond that boundary. */
-> +	if (folio_next_pos(folio) <= rounded_from)
-> +		goto unlock;
-> +
->  	/*
->  	 * See folio_clear_dirty_for_io() for details why folio_mark_dirty()
->  	 * is needed.
-> @@ -931,7 +948,7 @@ void pagecache_isize_extended(struct inode *inode, loff_t from, loff_t to)
->  		end = min_t(loff_t, to - folio_pos(folio), folio_size(folio));
->  		folio_zero_segment(folio, offset, end);
->  	}
-> -
-> +unlock:
->  	folio_unlock(folio);
->  	folio_put(folio);
->  }
+> Client results (Ubuntu mainline packaged builds):
 > 
-> ---
-> base-commit: f29bc496032191a1ba7a827124014d40ec2eb8bc
-> change-id: 20261207-isize_extended-99b125cd577c
+>   6.9.0-060900-generic:    PASS, 10 GiB, fsync and SHA-256 verified
+>   6.10.0-061000-generic:   EFAULT after 4,505,731,072 bytes; repeated
+>   7.4.0-070400rc5-generic: EFAULT after 4,598,005,760 bytes
 > 
-> Best regards,
-> --  
-> David Hildenbrand (Arm) <david@kernel.org>
+> The separate Samba server stays on 6.1.0-54-cloud-amd64; its boot ID,
+> Samba PID and configuration stayed unchanged during each comparison.
+> Failing clients had kernel taint zero and no OOM events/kills. A return
+> probe captured this on both 6.10 and 7.4-rc5:
 > 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+>   netfs_buffered_write_iter_locked <- netfs_perform_write: ret=-14
+> 
+> Reproducer:
+> 
+> * Debian 12 client VM: 16 GiB RAM, 4 GiB swap; copying service has
+>   MemoryMax=4G, MemorySwapMax=4G. Dirty ratios: 80/10.
+> * Separate Debian 12 server VM: 4 GiB RAM, Samba 4.17.12, XFS target
+>   throttled to 40 MB/s; dirty_bytes=134217728,
+>   dirty_background_bytes=33554432. No Samba memory cap.
+> * SMB mount: vers=3.0,cache=strict,rsize=4194304,wsize=4194304.
+>   Samba: aio read size=0, aio write size=0, smb2 max credits=256.
+> * Copy an actual 10 GiB ext4 source file using Python 3.11 and a 1 MiB
+>   anonymous mmap buffer. Source reads use O_DIRECT; destination writes
+>   are buffered. Handle short writes, then fsync and verify SHA-256.
+> 
+>   systemd-run --unit=cifs-repro --wait --pipe --collect \
+>     -p MemoryMax=4G -p MemorySwapMax=4G \
+>     python3 -u /root/cifs-repro/copy-repro-validate.py direct
+> 
+> After failure and close/drain, the still-mapped user buffer was readable
+> and matched its source chunk. This does not establish its residency at
+> the failing write. The 7.4-rc5 run took 110.2 seconds including drain and
+> validation, used about 5 MiB of swap, and left the server healthy.
+> 
+> Originally observed in LXC copying to a slow SMB disk: 6.8.12-43-pve
+> passed; 6.14.11-9-pve and 7.0.14-24/-25-pve failed. The isolated test
+> requires neither LXC nor that disk. cache=none and locking the application
+> buffer allowed full copies in the original setup.
+> 
+> The version boundary aligns with 3ee1a1fc3981 ("cifs: Cut over to using
+> netfslib"), but this is not a same-config source bisect and the commit
+> is not a confirmed culprit. Relevant CIFS/netfs, swap, memcg and LRU
+> config options match between the 6.9 and 6.10 builds.
+> 
+> Reproducer/setup scripts, full kernel configs, result logs and traces are
+> available on request. The reproducer reports failure in its RESULT JSON;
+> its process exits zero even when the copy fails.
+> 
+> Please feel free to contact me for any additional test data or details on how
+> to reproduce it.
+> 
+> 
+> Regards,
+> Roman
+
