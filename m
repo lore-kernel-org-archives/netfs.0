@@ -1,94 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796808075;
-	b=W8wVAvlR7LCgB2b4q9GdZdCKT7+JKuIb0ungk9sz5oXIlfT10HvXoT5lq8ezAL261HI9
-	 d+B/FqxuSn3dsfMHb1TKMRxkLBSQE7n+u31mCbcDRGmfCMqHZUW9mkyfSKsxC8XnqSXyc
-	 pGxmFOhL6dbYXD6QiMaCwJxbCf65/MBIL0hDHgFXVr4H1MiaPgkftUITmrM1aKdUK9HpR
-	 +4w7b4S4QxXMKZSqmz+QTSzs8mSYl5OZNRY3BG/xjkYGt9fMiOB/iA3/hVyZOWbCmshOs
-	 turlaaYE9sLfvIwywhgISzFjWBNdC38TLMZw0OL7v1xWI4JBoglDuruEZlktCSqAfZA==
+	t=1796819432;
+	b=o/A+K1U8UFKrD2VemecJNr0a1unKVQq9JJUdkJ7OIjHkbZdcRGaPxTxsml4/xogE/YmG
+	 P60QRvYpDInSHWl2Ft6BUm11zxq+QkH4s9qlBVw6TvxB9ferKvQIpe9D3eqYYgncHPZ1A
+	 V4taE5sFi5pErCUYFJes/PY0EEzeUwAb77Qco6OjImTia4Qg3czROfGkUieHRhDOvK0q3
+	 h2ktGUnUWI299D5m/y+SW9boE9RzfEAD2Wdaw4EVpNfm+RadJjN61pRYHFzPRnmJHdV9t
+	 JEb2moenwBEEpNLtcU8fLwCZT8LXmjm1CgtYE1hD+3xYfnSqcm40/5FngKrPsE6Fcow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808075;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ovaDaBgjBTUSl4+cgC4r1ckgZeIoFJOnRkAhvtVboMY=;
-	b=BI07pScBptGxEk0WYak7/wNbPbAPFrmqzh5IqmoN6uK6oi5YoabtdimK+yYAdt8N+j0T
-	 SxdCS68vUb0wxK0AAIpJCFj4ASv25AwmCLAOUm1tSPQ0XdhPZ6GyYs+zTuxivioSpjiy6
-	 46Gqdo/udORkBWhY/m70/NU744cmU/ZRgo/GHbLVUxjCtE43yV0TB3bfIPKoUKfAaZwy1
-	 9WuYEJQEESpmlyJcVs/OZjAuO81MYOJbicXbWfl7I8tqQlFe2bc1mTSmpPgSEExi2d1go
-	 poucCcs+17u+ooZlKJD6dZ3FsqGtFZyy1iAVeIsUiqiiIHo+wTzMnt4Sm702ljHwuMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796819432;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spamd-Result:X-Rspamd-Server:X-Rspamd-Action:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id;
+	bh=m9hoSFgRQ/JQDx70I7TNrTH6G6LGQSDoK5yaIc66jrU=;
+	b=AJTCxjqEaV/4OUuzas81KXFx6ppCDx6UiWsVFuRFDY22DXsbyUSNzssJAuk8euT9VaDq
+	 V5PJrYpCF3N6SxIqA3cJfOSYS+gqeawPAvLv4H/lWZsvMmSVYoTPfh9QKX509f0LcJ8T9
+	 3w0jh/lsAwKyUlelo8BfHWE5nXR8/K2v1lnlR7QDyXzHW45WXaD+voFv4vBS5LCxGIYl7
+	 iq9yrY6EWi9tisLvxITF7qb+Ka77sDuQTWLQZsQqnj3F1AQ5kW4ofZAuRrwD3/+IUgaf4
+	 y0gePIdxwl9bfqhjLv+uuamzBt8Cwyrf7TMgjbq6mf/Vmc3JLO8rp5AKjXSF0RSfnxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ionos.com;
-	spf=pass smtp.mailfrom=ionos.com;
-	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b="ixNw0g5/";
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=lIJ54+Ut;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YYP6Q8Ur;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=lIJ54+Ut;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YYP6Q8Ur;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42223606A31D
-	for <netfs@lists.linux.dev>; Wed,  9 Dec 2026 09:21:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42223606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B277C606A33B;
+	Wed,  9 Dec 2026 12:30:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B277C606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=ixNw0g5/
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc0b0c5eefso4765025e9.1
-        for <netfs@lists.linux.dev>; Wed, 09 Dec 2026 01:21:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ionos.com; s=google; t=1796808072; x=1797412872; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ovaDaBgjBTUSl4+cgC4r1ckgZeIoFJOnRkAhvtVboMY=;
-        b=ixNw0g5/wv0f6axjdiTobkZ0Hpum9PL6HuLW+c6edpnuCkgra2syWwDdEop2+g1Om3
-         2YHhJVaaCM609B52v2wHfEtiFtDyQauAeZU04yLU8le5HVFIO+7YAZMUGh8VQfo8poDB
-         oOL/x2cHwXirk6Wazgvce9ChaAaHCgmoHuJR6UH8InO7sqdgFwIUCFyEvaJG28BTJSvf
-         DUaWa8LoKq8wO1Q/kRYCjB0Y8jOtPhEXJ+Xz8qM1PfhGc2NHqht+tv82zhQPv+W09RDx
-         2BFrRIM9gdHU2xTXRj7mYfiC+tXElx7UXQw8NH8x44kKK914MSRgq9otXvuRUfN0wrb5
-         6SMw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796808072; x=1797412872;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ovaDaBgjBTUSl4+cgC4r1ckgZeIoFJOnRkAhvtVboMY=;
-        b=b+Iny8EF6rxre3qwSQMThwIM7cD631uog41b866dlAd5rpKbzcJ3NJj+3OG+zLPTzn
-         lfd0GhSIXc/6/kZOf3sVnjxTkmxwmZ7eJUD6hazNVm99JBHueEux9/z1ar8bvpwGt36C
-         9Cn7dgIUhM9TY69148NXNir++QauMcSQuP489/tcHIyXJVA26Rk6pIKabX5NMFQKvU6B
-         YsLtBxTJzraTNNcZm3P0mV3/Sj/ZkUOI7feZnjeau9+l4q94NrGLDvvvWM2ayByBZcV7
-         j4FUONILZ+VAaBfcWziwKI4QEwO+Da46cfGYn/aJu8D5usoHCqsY3BJAUbNMNYfoHto3
-         YCGA==
-X-Forwarded-Encrypted: i=1; AL+hErH8qGO/OeCsNQSepqhm2v2yShXW7wNdBOJMTrqzp/gfTQkYphXsRT3AHCqV63YDBUUkoyIRfg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/iZ/1w/CMSznBfsClM1VtgMfAc75K39PLunaItwWSxNVqdQUXH
-	e+isp1cpqPLvyBy8+b3NDd/9+u5/CZ3xs2kjyiJMB9x9thP5+VWzci1DYnVaQxw8zRM=
-X-Gm-Gg: AZFdTZe6MQrtHQ5fQwYXHsNqgP1DbsVT8kz81lbJMz2jve1v6O9zyqR3uF5m/+Kukoc
-	LrA7HjAX61YICdJQFBqjdeNM9++A83ghRXq2ZK7pU4HRExDnSax46DonfhRKOSmVVTfSlRqAwWG
-	DHBZYqDcPlzs7I+2810bj54OoAVoOEfycV6FI9BAvzg1lzp5sfJ2qxA4H4DWAeMwLffsRLM5tsX
-	VRGPOGHthcKmSe1218qwBjCjEdFoMFeJSgdd68LcKq0ovKTzup4XDBfFG+pE3Z1RCShG+Eb4wO1
-	PakNUZ1pbwCzR+yrimyZwZu+9/8lx4oZYE9weGa0uonsLoRG3+ZqozWtJU8NdmD2n7upx7ySavs
-	PBDnwr7O52mPrTDx7U1RFpEJ/5Asl2c1x2zkODKUDHY98qhQBmLHRctioHRzdS7R/8pq3uUxFq+
-	C+x/Gpneg5VzFO1HfosDF99+jsTzRX/lPmH0/uXnWc+kzKWSHdpudgbz1gYu+o1ohfi6LIuwWf1
-	xY/y/eCSKYyUYRZ01+y/5r2V2Snyfmb0Kv9jYFhA/zyJlOGd53WcERdI+sDCT+xG62MHuzzYVWj
-	FMwdtI5XYYpb7/g0fZMBCGegchZBUYbjpzy1UOj5xmYO1j1kHGKLRzStFUvUnHPgauSQcOpHwXi
-	Suu1OtIVAKBRlatzG6dExBskmw/1jirQ=
-X-Received: by 2002:a05:600c:81c9:b0:4bb:6871:8f21 with SMTP id 5b1f17b1804b1-4bc0ed52ca2mr37386485e9.23.1796808072511;
-        Wed, 09 Dec 2026 01:21:12 -0800 (PST)
-Received: from raven.intern.cm-ag (p200300dc6f011100023064fffe740809.dip0.t-ipconnect.de. [2003:dc:6f01:1100:230:64ff:fe74:809])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be5affsm5096072f8f.13.2026.12.09.01.21.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 01:21:11 -0800 (PST)
-From: Max Kellermann <max.kellermann@ionos.com>
-To: David Howells <dhowells@redhat.com>,
-	Jeff Layton <jlayton@kernel.org>,
-	Christian Brauner <brauner@kernel.org>,
-	Max Kellermann <max.kellermann@ionos.com>
-Cc: stable@vger.kernel.org,
-	netfs@lists.linux.dev
-Subject: [PATCH] cachefiles: don't stop the cache when a truncate is interrupted
-Date: Wed,  9 Dec 2026 10:21:03 +0100
-Message-ID: <20261209092105.2271710-1-max.kellermann@ionos.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=lIJ54+Ut;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YYP6Q8Ur;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=lIJ54+Ut;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YYP6Q8Ur
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id B21971FB30;
+	Wed,  9 Dec 2026 12:30:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796819429; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=m9hoSFgRQ/JQDx70I7TNrTH6G6LGQSDoK5yaIc66jrU=;
+	b=lIJ54+UttYmwNsC4RQM6jvD+bLifaLNUfGgRxwD4AE6mpiJWZwoTJv5UhbjCGjIsLCSiUr
+	CAZ4VgbcoLpelidw4VZ+XQ457IIBLVHCZKAthiG7DBIeg7ncU0lXJgjB4uHT+6bWK71/Mr
+	7zOqXUbcfld6PfZ7miR2qv1ZNbreD5w=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796819429;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=m9hoSFgRQ/JQDx70I7TNrTH6G6LGQSDoK5yaIc66jrU=;
+	b=YYP6Q8Ur7SEdcS6YHp9IEygM/LXxnvO2YhVxrMyRy4uYbKwf/NGkV9tMj0L9WhC4JLSA1M
+	YEuMHVUC7PpwxFAA==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=lIJ54+Ut;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=YYP6Q8Ur
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796819429; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=m9hoSFgRQ/JQDx70I7TNrTH6G6LGQSDoK5yaIc66jrU=;
+	b=lIJ54+UttYmwNsC4RQM6jvD+bLifaLNUfGgRxwD4AE6mpiJWZwoTJv5UhbjCGjIsLCSiUr
+	CAZ4VgbcoLpelidw4VZ+XQ457IIBLVHCZKAthiG7DBIeg7ncU0lXJgjB4uHT+6bWK71/Mr
+	7zOqXUbcfld6PfZ7miR2qv1ZNbreD5w=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796819429;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=m9hoSFgRQ/JQDx70I7TNrTH6G6LGQSDoK5yaIc66jrU=;
+	b=YYP6Q8Ur7SEdcS6YHp9IEygM/LXxnvO2YhVxrMyRy4uYbKwf/NGkV9tMj0L9WhC4JLSA1M
+	YEuMHVUC7PpwxFAA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 82633134AB;
+	Wed,  9 Dec 2026 12:30:29 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id Jv+OF+VJGWuLPwAAD6G6ig
+	(envelope-from <jack@suse.cz>); Wed, 09 Dec 2026 12:30:29 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 0C306C9FC7; Wed, 09 Dec 2026 13:30:29 +0100 (CET)
+Date: Wed, 9 Dec 2026 13:30:29 +0100
+From: Jan Kara <jack@suse.cz>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, 
+	Sungjong Seo <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>, 
+	David Howells <dhowells@redhat.com>, Paulo Alcantara <pc@manguebit.org>, 
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
+	Andrew Morton <akpm@linux-foundation.org>, "Darrick J. Wong" <djwong@kernel.org>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Kiryl Shutsemau <kas@kernel.org>, Zi Yan <ziy@nvidia.com>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Dev Jain <dev.jain@arm.com>, exfat@lists.linux.dev, netfs@lists.linux.dev, 
+	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, stable@vger.kernel.org, 
+	Chris Mason <mason@kernel.org>
+Subject: Re: [PATCH RFC] mm/truncate: handle large folios in
+ pagecache_isize_extended()
+Message-ID: <hrlwfc7xb57agn4nzeu3vvfyvl645kcs24qtjhbpggb3p2hlcx@tdsybpbhiyzd>
+References: <20261208-isize_extended-v1-1-53c546980e16@kernel.org>
 X-Mailing-List: netfs@lists.linux.dev
 List-Id: <netfs.lists.linux.dev>
 List-Post: <mailto:netfs@lists.linux.dev>
@@ -98,94 +120,167 @@ List-Unsubscribe: <mailto:netfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:netfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208-isize_extended-v1-1-53c546980e16@kernel.org>
+X-Spamd-Result: default: False [-13.01 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCVD_COUNT_THREE(0.00)[3];
+	ARC_NA(0.00)[];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCPT_COUNT_TWELVE(0.00)[22];
+	MIME_TRACE(0.00)[0:+];
+	FROM_HAS_DN(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	TO_DN_SOME(0.00)[];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	MISSING_XM_UA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.cz:dkim,suse.com:email]
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spam-Score: -13.01
+X-Spam-Level: 
+X-Rspamd-Queue-Id: B21971FB30
 
-Since commit d68687564280 ("fs/open: make do_truncate() killable"),
-vfs_truncate() takes the inode lock with inode_lock_killable(), so it
-fails with -EINTR if the calling task has a fatal signal pending while
-another task holds the lock, e.g. for a DIO read or write on the same
-backing file.  Filesystems may also bail out with -EINTR when a fatal
-signal is pending, e.g. in iomap_write_begin().
+On Tue 08-12-26 10:13:18, David Hildenbrand (Arm) wrote:
+> When growing a file (extending i_size), pagecache_isize_extended()
+> write-protects the folio whose page the old i_size straddles, so the next
+> write access through a shared mapping will properly trigger
+> ->page_mkwrite().
+> 
+> This is required for the filesystem to prepare blocks beyond the old i_size
+> before user space can write to these blocks.
+> 
+> As soon as the folio is dirty, we assume that the entire folio was
+> prepared and can be mapped writable without going through
+> ->page_mkwrite().
+> 
+> However, pagecache_isize_extended() was never updated to handle large
+> folios: it only looks at a single page straddling the old i_size, and does
+> nothing if the block size is at least PAGE_SIZE. With large folios, a
+> single folio can span multiple blocks beyond the old i_size, and we miss
+> these cases.
+> 
+> Consequently, we can end up with writable PTEs mapping pages of a large
+> folio beyond the old i_size, without ->page_mkwrite() having prepared
+> the corresponding blocks. Stores to these pages don't trigger a fault,
+> the blocks remain holes, and writeback cleans the folio without writing
+> the data, resulting in data loss.
+> 
+> Two examples where that can happen:
+> 
+> (1) finish_fault() maps the whole large folio writable after
+>     ->page_mkwrite() prepared the folio only up to the i_size it
+>     observed, but i_size got extended in the meantime. See
+>     set_pte_range(). For PMD-sized folios, finish_fault() maps the
+>     folio through do_set_pmd() even before commit 19773df031bc
+>     ("mm/fault: try to map the entire file folio in finish_fault()").
+> 
+> (2) change_pte_range() batches PTEs of a large folio when restoring
+>     write permissions, and can_change_shared_pte_writable() considers
+>     all of them writable if one of them is dirty; but the other PTEs
+>     might map pages beyond the old i_size that were mapped read-only
+>     after i_size got extended.
+> 
+> Reproduced (1) with ext4 by racing the first write fault in such a folio
+> with a write() beyond the folio that extends the file: after fsync(), the
+> blocks beyond the old i_size remain holes, although the mapping was used
+> to write to them.
+> 
+> Reproduced (2) with XFS with 4 KiB blocks: write 64 KiB to a file to
+> get a 64 KiB folio, truncate the file to 8 KiB while holding a folio
+> reference so the folio is not split, write to the first page through a
+> shared mapping, extend the file to 64 KiB, read from the sixth page, and
+> mprotect() the mapping read-only and back to writable. Writing to the
+> sixth page then does not trigger a fault, and the data is lost after
+> writeback. With CONFIG_MEM_SOFT_DIRTY the soft-dirty bits must be cleared
+> (e.g., through /proc/self/clear_refs) before mprotect(), as PTEs with
+> different soft-dirty bits are not batched.
+> 
+> Let's fix it by write-protecting the folio straddling the old i_size
+> whenever it extends beyond the first block boundary after the old
+> i_size, independent of the block size.
+> 
+> Use the maximum folio order of the mapping to avoid the folio lookup if
+> no folio can extend beyond the first block boundary after the old i_size.
+> In particular, using this, nothing changes for mappings that don't support
+> large folios.
+> 
+> While at it, update the comments in netfs and exfat that refer to the
+> old behavior. Note that netfs_clear_stale_isize() already handles large
+> folios correctly, and exfat does not support large folios yet.
+> 
+> This has low urgency, as it is harder to trigger. Still CC stable, as we
+> can lose data.
+> 
+> Fixes: 6795801366da ("xfs: Support large folios")
+> Fixes: 19773df031bc ("mm/fault: try to map the entire file folio in finish_fault()")
+> Fixes: cac1db8c3aad ("mm: optimize mprotect() by PTE batching")
+> Cc: stable@vger.kernel.org
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-cachefiles_resize_cookie() runs in the context of the task that
-shrinks the network file, so killing that task at the wrong moment
-makes cachefiles_shorten_object() fail.  It treats every error as an
-I/O error and stops the whole cache:
+Good catch and overall this looks OK to me except for one thing:
 
- CacheFiles: I/O Error: Trunc-to-size failed -4 [o=57f40c8b]
- netfs: Cache 'mycache' stopped due to I/O error
+> -	folio = filemap_lock_folio(inode->i_mapping, from / PAGE_SIZE);
+> -	/* Folio not cached? Nothing to do */
+> +	/*
+> +	 * Look up the folio containing the last byte of the old i_size.
+> +	 * Nothing to do if there is no such folio.
+> +	 */
+> +	folio = filemap_lock_folio(inode->i_mapping, (from - 1) / PAGE_SIZE);
+>  	if (IS_ERR(folio))
+>  		return;
 
-The cache then remains unused until the daemon rebinds it.
+Why have you changed the lookup from 'from' to 'from - 1'? If the old
+i_size happened to be rounded at the folio boundary, we really want to look
+at folio at index from / PAGE_SIZE. Plus in this case we don't really need
+to zero anything which I don't think your conditions now detect (previous
+this was handled by "bail if !(rounded_from & (PAGE_SIZE - 1))".
 
-If a fatal signal is pending, invalidate only the cookie instead,
-which makes fscache replace the backing file with an empty one.
+								Honza
 
-Fixes: 7623ed6772de ("cachefiles: Implement cookie resize for truncate")
-Fixes: d68687564280 ("fs/open: make do_truncate() killable")
-Cc: stable@vger.kernel.org
-Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
----
- fs/cachefiles/interface.c | 26 ++++++++++++++++++++++----
- 1 file changed, 22 insertions(+), 4 deletions(-)
-
-diff --git a/fs/cachefiles/interface.c b/fs/cachefiles/interface.c
-index 4a31904aaf0e..44f925ba3ac5 100644
---- a/fs/cachefiles/interface.c
-+++ b/fs/cachefiles/interface.c
-@@ -11,6 +11,7 @@
- #include <linux/file.h>
- #include <linux/namei.h>
- #include <linux/falloc.h>
-+#include <linux/sched/signal.h>
- #include <trace/events/fscache.h>
- #include "internal.h"
- 
-@@ -152,6 +153,23 @@ static bool cachefiles_lookup_cookie(struct fscache_cookie *cookie)
- 	return false;
- }
- 
-+/*
-+ * Handle a failure to shorten the backing object.
-+ */
-+static void cachefiles_shorten_failed(struct cachefiles_object *object,
-+				      struct file *file, loff_t new_size,
-+				      const char *what, int ret)
-+{
-+	cachefiles_remove_object_xattr(object->volume->cache, object,
-+				       file->f_path.dentry);
-+
-+	if (fatal_signal_pending(current))
-+		/* not the cache's fault: discard only this object */
-+		fscache_invalidate(object->cookie, NULL, new_size, 0);
-+	else
-+		cachefiles_io_error_obj(object, "%s failed %d", what, ret);
-+}
-+
- /*
-  * Shorten the backing object to discard any dirty data and free up
-  * any unused granules.
-@@ -175,8 +193,8 @@ static bool cachefiles_shorten_object(struct cachefiles_object *object,
- 	if (ret < 0) {
- 		trace_cachefiles_io_error(object, file_inode(file), ret,
- 					  cachefiles_trace_trunc_error);
--		cachefiles_io_error_obj(object, "Trunc-to-size failed %d", ret);
--		cachefiles_remove_object_xattr(cache, object, file->f_path.dentry);
-+		cachefiles_shorten_failed(object, file, new_size,
-+					  "Trunc-to-size", ret);
- 		return false;
- 	}
- 
-@@ -190,8 +208,8 @@ static bool cachefiles_shorten_object(struct cachefiles_object *object,
- 		if (ret < 0) {
- 			trace_cachefiles_io_error(object, file_inode(file), ret,
- 						  cachefiles_trace_fallocate_error);
--			cachefiles_io_error_obj(object, "Trunc-to-dio-size failed %d", ret);
--			cachefiles_remove_object_xattr(cache, object, file->f_path.dentry);
-+			cachefiles_shorten_failed(object, file, new_size,
-+						  "Trunc-to-dio-size", ret);
- 			return false;
- 		}
- 	}
+> +
+> +	/* Nothing to do if the folio does not extend beyond that boundary. */
+> +	if (folio_next_pos(folio) <= rounded_from)
+> +		goto unlock;
+> +
+>  	/*
+>  	 * See folio_clear_dirty_for_io() for details why folio_mark_dirty()
+>  	 * is needed.
+> @@ -931,7 +948,7 @@ void pagecache_isize_extended(struct inode *inode, loff_t from, loff_t to)
+>  		end = min_t(loff_t, to - folio_pos(folio), folio_size(folio));
+>  		folio_zero_segment(folio, offset, end);
+>  	}
+> -
+> +unlock:
+>  	folio_unlock(folio);
+>  	folio_put(folio);
+>  }
+> 
+> ---
+> base-commit: f29bc496032191a1ba7a827124014d40ec2eb8bc
+> change-id: 20261207-isize_extended-99b125cd577c
+> 
+> Best regards,
+> --  
+> David Hildenbrand (Arm) <david@kernel.org>
+> 
 -- 
-2.53.0
-
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
