@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797023386;
-	b=dtu++G4g8SbBwCAB/ztzF43ehWZwlmQcYc/mTmwcHwtCrkpxEXOiL5InAVwpSVb1Fs08
-	 WGqUwWlXRWXugSBesF3iipnc8TfXgs6L303XgWb6DkYij+MhrEjI15r8O4KH0DqUI4AWI
-	 cvyv/+WVd0oLH0qywBe08mEOIM2HdMrFQhXgXEIT9QcDQWadi7/YENyQlSE2BZvZSsxn7
-	 6lHcRhlGdemGVPUtpimgYu/Ml/PTNuxPg1EtWpBj4V1S5h56ed95+ycXKqcimx3EmseUp
-	 XyWat+76yBh+satW//xFx3/4Wt6ASrpWY3OxQOCz3Y8fgZ7YyUp5IWs0a+HWRKPuZsw==
+	t=1797024068;
+	b=OdoBXovzb8U7xu6qRXuCEUjYsZoFcDCLUsi7M2X1RiSQmKIwH99Ah3QyELNMjwOXTvIU
+	 gmXFB+b0G2a6JLsJ+wAl+EHpXXrdLw6vGjP8pgsOiiuU7BxXpGIDHLt6N02ohaBCfX1/v
+	 dV1y9H9EIF7PG+x2I4Hh1wvzkrxeP1Jg9x+GGzMqNjY83+NMvIJj+ludg77fc8DCd1Jar
+	 8U4VyDxs+Vlt1deo0PoIOTSUESJcQj1ZRrk32dashv3hvp+o4HyeBlcI5ZcaoXAlQrdoZ
+	 qnpByyEolx82NKIEQC0V28efqMIHZ0wCFowyZ/vfkXqYnt6ZUlly21a8xnZqdEKRUew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797023386;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=hnxmQagF6jwg/fldTS62X3S+wsEsRA8+lKXlR+9CeCU=;
-	b=jRAQFW+QrgMRXOObhX7BOjOwIbcMAomRk6MXix8F3yoTdzS1Qj0bj8GC1sjEI5dysdM8
-	 ej7pdkjNCJdPmf2QxOb5pljV8KG39GtI+bEgubhz+De+Uvh3UO1AqC8l6BQPQU243jVFK
-	 bnuQHzVOBzcbwTe3t+CJvavfttUxFCZxAvWNX/c2dy0tbrTQ5gh7BsAtWreXR0h08MCen
-	 PPGpRIwDKj22fVIWt5Y39R5OHdaQmfYtZ/MXkpbu0b+iA5fg0GAMmHTPJw+t2AiY8TMot
-	 EWjx5wtLjjMeNhPlkStbasLFvc0+Ga5VKOR2LpDu5W9lZ88CqzB0LvV23z3Qe/V0TgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797024068;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=g9++4ohTxSvhiadwE5oaCwoa6OwZa0ZeZMICi3Jjojg=;
+	b=mePCTdWw/ZcBREMFhZ1o9VOdE9ONa0es7wUKQlQtsTZb8fzQH2ssNg1+lrYoR3elyidZ
+	 Jr3vQiRJRhKdq8sHFmu0k4CPTvaZYtrkJkrPnuvxc5rEjmwhR4N3/WInTPPuR6m/mDLUI
+	 CasU5DRs0ARpeM8wPwtACgdmzGY+yzJNY68XlrzOzof9cmSwDteToebFCdvz4AatiZPG0
+	 jClS+4IUp3hMC/qQf1pChkXCEmNsNO8drS5OxIOTWXwpX7hocjqxg5yfGM0071GjTwY64
+	 qHwREd949BzvDLuf+0eW09i6xutt6qjyaffjryAFiDeV9BIf7CqlJNNf2ID/PgH9lWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jVDKsOe+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZQ3XsuyC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 261AD606A31A;
-	Fri, 11 Dec 2026 21:09:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13CE3606A31A;
+	Fri, 11 Dec 2026 21:21:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jVDKsOe+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 027531F01562;
-	Fri, 11 Dec 2026 21:09:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZQ3XsuyC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E457C1F01562;
+	Fri, 11 Dec 2026 21:21:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797023385;
-	bh=hnxmQagF6jwg/fldTS62X3S+wsEsRA8+lKXlR+9CeCU=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=jVDKsOe+mji0tJF4WLY1yr2IPGhhm2rb/o34bXvDLM+EVPsPha2hug8WO2+YZalG+
-	 +dNS0JI/+WUXzIVB/hxw5ndZIa0ET2iH7NisMqeq3np+NEwTwBaTHs/61vQkSDfF5p
-	 o4/pVkYjdkt313rMyDHpRM1ixUq8HjzZ6rD8lIpKzGBjCQa4RBeTUcYSalPrKV6whp
-	 HMJHmEE5iJ9XM5ds78gmlUIW0aWGdwbexTIBrNqJmIVEmCMF2BfKf5w7x4nGtG7Jzq
-	 9lzUjF8RlpH4UHBq2dhuA9PKbxonA2Cr8qyBxSCk4lTGlyuG8vS+Q5P5x0PpHN0BfX
-	 SEXE/V+aNfhuw==
+	s=k20260515; t=1797024067;
+	bh=g9++4ohTxSvhiadwE5oaCwoa6OwZa0ZeZMICi3Jjojg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZQ3XsuyC7LeDvXfWMwY8gMWrKCOFn5oSYbsRz3q1G63ygBhYPi5v60Cy9jeNnE4+w
+	 IN4WROk4P2eBK9dmXeOs56WOZUQ0odj8hW5hdXXLZCrWt6TovQ/Q0L/ffowATXrACu
+	 tNhg+H2UvZC/YRraEg4v/bldkbZ6J9GFh+nJfo6FH5l0IlyRn14VOoxtfGNdPGlxw1
+	 dIM1XmphSXyZ9KHn20qfw+pXaBaIPgsMg7lApBp/bHf1ad1YcuLHRWv6Ui93sL4/mq
+	 2tRykJdpCGEf+9gyc+BLv3qpPvzpE/QCakeKjkOL627Hc4kxEMWwyZDU9KJJyt6XAv
+	 CQte2SLSeoX6A==
+Date: Fri, 11 Dec 2026 22:21:01 +0100
 From: Christian Brauner <brauner@kernel.org>
-To: David Howells <dhowells@redhat.com>, 
- Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@gmail.com>
-Cc: Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>, 
- netfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261201194842.10572-1-drifabdelmalekmohamedsaid@gmail.com>
-References: <20261201194842.10572-1-drifabdelmalekmohamedsaid@gmail.com>
-Subject: Re: [PATCH] cachefiles: Fix missing freeze protection on namespace
- operations
-Message-Id: <20261211-entnahmen-wandmalerei-hebamme-29112a7c9cee@brauner>
-Date: Fri, 11 Dec 2026 22:09:42 +0100
+To: David Howells <dhowells@redhat.com>
+Cc: Paulo Alcantara <pc@manguebit.org>, 
+	Matthew Wilcox <willy@infradead.org>, Namjae Jeon <linkinjeon@kernel.org>, 
+	Marc Dionne <marc.dionne@auristor.com>, Stefan Metzmacher <metze@samba.org>, 
+	Eric Van Hensbergen <ericvh@kernel.org>, Dominique Martinet <asmadeus@codewreck.org>, 
+	Ilya Dryomov <idryomov@gmail.com>, netfs@lists.linux.dev, linux-afs@lists.infradead.org, 
+	linux-cifs@vger.kernel.org, linux-nfs@vger.kernel.org, ceph-devel@vger.kernel.org, 
+	v9fs@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Christoph Hellwig <hch@infradead.org>
+Subject: Re: [PATCH v19 04/17] netfs: Add some tools for managing bvecq chains
+Message-ID: <20261211-erneuerbar-einchecken-modem-d4a0caf31b33@brauner>
+References: <20261119083851.3306418-5-dhowells@redhat.com>
+ <20261119083851.3306418-1-dhowells@redhat.com>
+ <3331436.1795088959@dhowells-thinkpadp1gen8.rmtgb.csb>
 X-Mailing-List: netfs@lists.linux.dev
 List-Id: <netfs.lists.linux.dev>
 List-Post: <mailto:netfs@lists.linux.dev>
@@ -61,39 +64,12 @@ List-Unsubscribe: <mailto:netfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:netfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-79e7b
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <3331436.1795088959@dhowells-thinkpadp1gen8.rmtgb.csb>
 
-On Tue, 01 Dec 2026 20:48:42 +0100, Drif Abdelmalek Mohamed Said wrote:
-> cachefiles only takes freeze protection around its xattr updates since
-> 80887f316729 ("cachefiles: Fix non-taking of sb_writers around
-> set/removexattr").  The namespace operations on the cache filesystem
-> still don't take it, so cachefiles can modify a frozen cache filesystem;
-> on ext4 this trips the WARN_ON() in ext4_journal_check_start().
-> 
-> Fix this by taking mnt_want_write(cache->mnt) around every namespace
-> operation.  To match the freeze protection ordering, it must be taken
-> before the parent's inode lock is acquired and dropped after that lock
-> is released.
-> 
-> [...]
+On Thu, Nov 19, 2026 at 11:49:19AM +0000, David Howells wrote:
+> If you pull this patch, can you apply the attached diff to it to fix some
+> issues that Sashiko brought up[1]?
 
-Applied to the vfs-7.5.netfs branch of the vfs/vfs.git tree.
-Patches in the vfs-7.5.netfs branch should appear in linux-next soon.
-
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
-
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
-
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs-7.5.netfs
-
-[1/1] cachefiles: Fix missing freeze protection on namespace operations
-      https://git.kernel.org/vfs/vfs/c/24a51fddcf1c
-
+Done. Folded into the patch on vfs-7.5.netfs now.
