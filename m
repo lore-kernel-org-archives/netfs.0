@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798199743;
-	b=yf88WzSsj6ylj2B28lj/mKMT4Qm/nzw/TMnvV2wlL7TP7gSyaGsNTlYwvQyWu2XE2YsI
-	 eXBhullKJofE/AUcVRNJdIfR4S5fAr/WqnzvDpPymiwC3IonahBP0XldMQtJQjn1U3U21
-	 oGkqG3CplOjhiMkyPtODfh0Mq3kkNz7Cbzj/nCQpwtZMLX2As6YA+fBhfBEYtBkIRho1a
-	 Yw1UZxYo2doMGEyYoywo6rd2MAvYBn6viEFpk+CJB6dDx70MsvUA/pyjxMpJ+El/Zk5Co
-	 GSgFyvb7bmDPHpSrn65WlaVW8lXiFJ/gp81JVPIMdZN916XzwYVjQtcrzBujMvVYlMQ==
+	b=RZR2067r/vUMjDDJ4k8gPsUhTM96bl66jIhHk8qdAU9vB2alBa4SqSJpvMJwBKz3N/3x
+	 RgTl7hO6w3GRoPmCrPL18pFiq8hvFrlPwAaBlEegRXkDmMkBhGROBd7xqXgUVrCsSBv+h
+	 bz3JssZX7UOKPQn3TDXroh0fmBDlfQMMcTtFoXKh++u5b6unWMjA/y25LPGR0OaJsMVhJ
+	 IOuWZ2BCzZoJ2F9Fzy1Q4XSFoC+PZCGlWBtdggPXnEnETF5o+v727fED6brD94z72lHvA
+	 nEfdlqcV5istaPFj917SDpVRhf0W6KALTuaXzn531ExYlbCLKQaLc2Dy6TJTWbCl93Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798199743;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=y6o5PGpqu1aNt79LalyiV9T4bwQq+p+BVg/t30aZwMg=;
-	b=4yDc0Da1CGJuVZtDcoQJBM2rD1yylj6luJM84cE/zANUPot1H4ROg+QoylQDBJvx3P4x
-	 /w3NQsJyxHwDz7C7dvq1PtqDgyKHYBOuKOhW9MJqa5/qMsKQjiqX6x3EH3Y1KiOwNSuAQ
-	 4APzPb1g5uAestG9X//ED57ejE1CJ0wJMf8G4WV0EPcFnrpZM2QivhRe3oR7dp0X4mltt
-	 xWkDbjtaF8yaNoa7isQI8fp/H8/VOVZ/8MGQp6UWrbtndzovdB7lyw7LftUDqGkbjPmy1
-	 ISNjqM6HNF9ex2RNCEtnBAfjezrsS88xBrVbkFLIoeoksCN7RdKhletWK981ey8Ef2g==
+	bh=vtAdZ8sUHyDBPmM5FRGNOaYuxoqt5SPa/UfwQOJxe60=;
+	b=ObgxBc25x/i3zt8+llMxgp2YyDJlb4BoU1rH0ejYSTKfaK4KJO5q0fPyaQQQOkHLOLn+
+	 1ARxxJSX1PZof91vy9VE4mr78xzUxxQxjAjJv7GabNNxdgKchI9hKCxMrDPnxsnb94tZH
+	 uNsOfIJ7tcUhfMZtNLe4zlOQpV0eebdBO5L1qsITuO2RD/wtPGRyPlRQYkVlQrEZuC4n6
+	 aVLh4ceO5v1NpCvRZ0do85jorlSz5zvP+m9Hqtnuc1WURqW8FdALbb/EC5J4lcg9SZfbu
+	 dMLTS4w9SAr+KFERo4eNX8PEMHYZk+F4Uplbg/eIIRz9lZOphzftC/eGXehStjUQzIg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oAATE7PC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FYzokaDz;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0074606A327;
-	Fri, 25 Dec 2026 11:55:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05FB7606A333;
+	Fri, 25 Dec 2026 11:55:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oAATE7PC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FYzokaDz
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798199742;
-	b=JoovCt5M+lkBFrcpxws5KfR3jBY7uGoby8gWwBvbyUbOQsAwVpkRklyyBQAh4XXebfbQ
-	 Fug9liCwpVbeoB4tlw7MFgcxW2KjJSDcZwa+sMTz0W4jvHlWT56sbtIRzz79EeCo4vCne
-	 Un0W1zDLXOHk9XetN/gS5w8v7YEES18iDtZ85b1YlLdcuW7+y+LKlglFqxTkpxILqUA3l
-	 SHWjDflUKg6ItUy3MeFAH6r8KmaA9GT8uXDaF8S/ISuRQn/LzPLbWqo2jP9FZbueBSY9l
-	 eY2uDFIGN5fW13WUPmOE2h8KUH8WBLhzMjJ2eyIGz3LU7sGNkeivdJY0OPyVTh6vbvw==
+	b=N9Sp1c9dU7tinnc0jmHZz0siXkGGdSFSF4XBezf4EtuOmScVj2LBbuov/ZDIH2nuMGpI
+	 fjhtuwaLJ+5zqX+rhTJ+6eui1RGLpd3AYnszvC8a6goJsz25a9gbb2ZFKi8WIN9GsfCTe
+	 dZgcGdEy4/o0zpwPZ4uNeHj4192eiv5F/bcX84iC3MK9n1uukXd4A3qtGwI97fXq3dIBN
+	 BtWZRpTqfNVzt746spCb8RRV+oCpRVsvtCgwoftfYMs7B+OKLXbG847j9RGML7luv+Mtz
+	 4xxtEaqaBes1XSZo9v6TTfIegH6YeyM2B50YqFjF9iSfy4GZHJWw9wwnz6GLRK5wWBQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798199742;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=y6o5PGpqu1aNt79LalyiV9T4bwQq+p+BVg/t30aZwMg=;
-	b=fWr+uAwzrkYGifVDRHi2mneq2rp4hhrtTKY5G4TiH7I6/Cp2DYgG8Rvy5mFfMYlk8ENn
-	 cnBp851FSte0IZ6Z40O/XrInAqDHyHPpYmWpz/k8gdN7llEWeXcEslTeMUvjSe3lEpW1U
-	 L/pzpt0i4su2z0Ask7K3BpE2BYrMHqFzXVcSqRIZwDR90ZXw76AGajzr4ccXCQo80D8Jz
-	 6W/iZbXZPajyvQRzqbPlNkIQQYTN8AOlweKSpRP95lWoQXk727mGwnr8A2L/v8j5/PP+1
-	 zeyoADx4srp/+TmgvrYiOAx9Y5SkD2/jU0mZOaK9Cb8jbwxpNt8f7n+jBHytbXbXeiQ==
+	bh=vtAdZ8sUHyDBPmM5FRGNOaYuxoqt5SPa/UfwQOJxe60=;
+	b=b452vNjz9UMyaeHAPSR0AA73EjMna4KBAWx7XWJCCEIX1ZktqPiMsN0cthw7+t9Iz36f
+	 ta4tB+Oldeuioq0LUwQYZpKoOVZgUO/m+05DvyBzg07DLNYVgzoDJhGPLbC6WRlOPkJUP
+	 BaQfcPVjmwXGw5ddoqwk/2nMR+Wdm+p1xkQgC/XesVcjOps6uRLVM6x11b92Kgv/Pt+C+
+	 ke0na+W7Yb8lXx18Lc/eorVNcEzsh3TV0ZvFRst7oDr7iKM9+d5h1gzDt9p2p8QecE4CQ
+	 QhGNJXSRjTj1TTNMD4bkWd4BYCV34fXZ7ax2OqwujswqR+vUMyV0OCg4rUMeaDI99Sg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AC6971F000DA;
+	by smtp.kernel.org (Postfix) with ESMTPS id EC36B1F000DB;
 	Fri, 25 Dec 2026 11:55:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798199742;
-	bh=y6o5PGpqu1aNt79LalyiV9T4bwQq+p+BVg/t30aZwMg=;
+	bh=vtAdZ8sUHyDBPmM5FRGNOaYuxoqt5SPa/UfwQOJxe60=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=oAATE7PC0m7RGSBO4rl5jTgpeMWo4L4ZW1l1TTVks9NCIydqF2D3C0xDM/j9esS6o
-	 UcCVp40T7T7BZ4GRh+hazNJt3jn4W98XCJY1xUh9vpM307QROozMcvpYGxhIE/3/QS
-	 z5m/GLcCmkpCnO8fnIT6hJ6pZa1JPBcdVWujrfz2yZxueJTwgzonKBGZLOHOMJ7e8W
-	 +GnBIR5WN/n8bpxUUA4+CWWstIOZZdBECjhjq0q5qR8kRzf7UgY/W948pyOWgVRoJn
-	 lcuJ19xAqFy9Fy0EykeAEEtGAHyDpuHBUNuI8bUiXndsfH89POPPEDaC3EcSYLnaWw
-	 vHoPFhaK0dWQQ==
+	b=FYzokaDzOnkUSN4jUrkJfZdXqufPkJg/OAGOiHjKn2/VzIIwnc5dhO1ZtDBhDZweO
+	 6IVVypre1MrZNPztsWPpUVr6OTBHr5p0IvQdK8BfLRfD+Me59gKA8u0iiFcbzPUPOD
+	 kP43sQOBBZ6dl1vpEiT5lJt7AwTTnVw/R5VgR46mhsUHNgdO/qgtpsxTAmYMRi8c1M
+	 a7nLtupD5BqioSr65zw4EUMes6+J1dEVB/FVPxG0HYIsj2lMx3fn02w/tSAxxkMSpi
+	 M4/40+WvRdxcyroOgRE84Y0gHvONorbYSl9NiY1gATlAjeiwFLzGbLOP61No1nxvA2
+	 iryTmz3pTEeLA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 34E4A5793F;
+	by lkml.kernel.org (Postfix) with ESMTP id 74C8D57946;
 	Fri, 25 Dec 2026 11:55:41 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Fri, 25 Dec 2026 12:55:27 +0100
-Subject: [PATCH 01/11] cachefiles: track the size of writes by
- fscache_write_to_cache()
+Date: Fri, 25 Dec 2026 12:55:28 +0100
+Subject: [PATCH 02/11] cachefiles: lower read_limit when the backing file
+ is shortened
 X-Mailing-List: netfs@lists.linux.dev
 List-Id: <netfs.lists.linux.dev>
 List-Post: <mailto:netfs@lists.linux.dev>
@@ -84,7 +84,7 @@ List-Owner: <mailto:netfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-cachefiles-state-v1-1-583240f65562@clyso.com>
+Message-Id: <20261225-cachefiles-state-v1-2-583240f65562@clyso.com>
 References: <20261225-cachefiles-state-v1-0-583240f65562@clyso.com>
 In-Reply-To: <20261225-cachefiles-state-v1-0-583240f65562@clyso.com>
 To: David Howells <dhowells@redhat.com>, Paulo Alcantara <pc@manguebit.org>, 
@@ -93,11 +93,11 @@ Cc: netfs@lists.linux.dev, linux-fsdevel@vger.kernel.org,
  ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Xiubo Li <xiubo.li@clyso.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798199734; l=11231;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798199734; l=1211;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=11z48u4QgDypNNlevZtDh79ydXD23kdWOKqaTGF5Hno=;
- b=2s0Ne+Riz+rGyWoBrNxQMIz83Z+6L/maXy3dInzwScEqUBcM+CDl9pwMKVSM3pAAAyVqkqKvZ
- XD8paE7yiODB82Iwzd4noqFBVZgkOC+9+JtSgHWeT3r9lF7akUXvf1f
+ bh=Gxr2Xom3J2t09NpQyP7+RC6IEToKJvU4MDZ17aLjS7g=;
+ b=g1VaBAxOmwhpKjvwslGiNHkmB+HfzWZ8ajTjGC7EE5c2p0kegWpSlnlo+AQK9FVGfv1thzOhY
+ jlqkgVaSFvLCq0543oqbdJu872zxecDrKMuy0HDsUkx6hGEf9batFCy
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
@@ -108,285 +108,36 @@ Content-Transfer-Encoding: 7bit
 
 From: Xiubo Li <xiubo.li@clyso.com>
 
-On a ceph mount with "fsc", a read can return zeros instead of the
-file's data.  It needs plain buffered I/O only:
+read_limit says up to where an object with CACHEFILES_CONTENT_ALL has
+data.  It isn't lowered when the file is truncated.  When the file grows
+again, the part that was cut off is still taken for cached, but reading it
+from the backing file hits the EOF, and the read fails:
 
-  - read a file of 102943 bytes that isn't cached yet
-  - append 100k, fsync(), drop the page cache
-  - ftruncate() to 2M, read 64k at 1M, drop the page cache
-  - read 50k at 102943: zeros
+  - ceph mount with "fsc", read a file of 1M, drop the page cache
+  - ftruncate() to 102405, write 200k there: ENODATA
 
-ceph copies what it writes to the cache with fscache_write_to_cache().
-Unlike the writes issued by netfslib, these don't get to
-cachefiles_collect_write(), so object->object_size stays at 102943 when
-the append extends the backing file.  The read at 1M does get there.
-It is beyond the end of the backing file, and what the file has after
-object_size is taken for the padding of the tail block and cleared.  The
-cachefiles_trunc tracepoint shows the 100k going away:
-
-  CLRPAD l=1921f->33000
-
-Such a write can also leave a hole in the backing file, but content_info
-remains CACHEFILES_CONTENT_ALL.
-
-Do the accounting when the write is prepared, before it is issued: move
-object_size past the new data and switch to CACHEFILES_CONTENT_BACKFS_MAP.
-Remember in the object that there were such writes, so that
-cachefiles_collect_write(), which works with sizes sampled when its
-request was started, neither goes back to CACHEFILES_CONTENT_ALL nor
-lowers object_size.
-
-A mutex serialises this with cachefiles_collect_write() and with
-resizing.  Without it an append can come between reading object_size and
-clearing the padding, and is lost from the cache too: with a delay added
-there, the data read back is zeros without the mutex and correct with it.
-Writeback takes it with folios under writeback, and the folios that a
-request copied may not be unlocked yet when it is collected, so don't let
-reclaim wait for these while the mutex is held.  When reclaim was simulated
-at that point, 6 of 6 collections hung without this and none with it.
-
-The netfs has to pass zeros after the EOF, as padding that gets jumped over
-isn't cleared for these writes.  ceph, the only user, does that with "ceph:
-clear the page after the EOF before writing it back", sent separately.
-
-Only objects written by fscache_write_to_cache(), that is ceph's, go back
-to SEEK_DATA/SEEK_HOLE.  Rereading a cached 16M file showed no difference
-beyond the noise (medians of 3 rounds: 0.200s, 0.197s and 0.191s before,
-0.207s, 0.191s and 0.199s after).
-
-Tested with ceph on a KASAN and lockdep kernel, cache on ext4, before and
-after this series:
-
-                                        before        after
-  growing files, files with bad reads   133 of 1998   0 of 3000
-  random I/O with truncates, runs
-    reading wrong data                  2 of 84       0 of 84
-    failing with ENODATA or SIGBUS      31 of 84      0 of 84
-
-The first test appends to, extends and reads files that were read into
-the cache before.
+Lower read_limit together with the size of the backing file.
 
 Fixes: c990057233d1 ("cachefiles: Don't rely on backing fs storage map for most use cases")
 Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- fs/cachefiles/interface.c | 18 +++++++++++++--
- fs/cachefiles/internal.h  |  2 ++
- fs/cachefiles/io.c        | 56 ++++++++++++++++++++++++++++++++++++++++++-----
- 3 files changed, 68 insertions(+), 8 deletions(-)
+ fs/cachefiles/interface.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/fs/cachefiles/interface.c b/fs/cachefiles/interface.c
-index af12236d4700..0fbf305bd1dd 100644
+index 0fbf305bd1dd..6013047001c2 100644
 --- a/fs/cachefiles/interface.c
 +++ b/fs/cachefiles/interface.c
-@@ -7,6 +7,7 @@
- 
- #include <linux/slab.h>
- #include <linux/mount.h>
-+#include <linux/sched/mm.h>
- #include <linux/xattr.h>
- #include <linux/file.h>
- #include <linux/namei.h>
-@@ -35,6 +36,7 @@ struct cachefiles_object *cachefiles_alloc_object(struct fscache_cookie *cookie)
- 	refcount_set(&object->ref, 1);
- 
- 	spin_lock_init(&object->lock);
-+	mutex_init(&object->size_lock);
- 	INIT_LIST_HEAD(&object->cache_link);
- 	object->volume = volume;
- 	object->debug_id = atomic_inc_return(&cachefiles_object_debug_id);
-@@ -211,10 +213,19 @@ static void cachefiles_resize_cookie(struct netfs_cache_resources *cres,
- 	struct fscache_cookie *cookie = object->cookie;
- 	const struct cred *saved_cred;
- 	struct file *file = cachefiles_cres_file(cres);
--	uoff_t i_size = i_size_read(file_inode(file));
-+	unsigned int nofs_flags;
-+	uoff_t i_size;
- 
- 	_enter("%llu->%llu", object->object_size, new_size);
- 
-+	/* Writeback takes the mutex with folios under writeback, so reclaim must
-+	 * not wait for these.
-+	 */
-+	nofs_flags = memalloc_nofs_save();
-+	mutex_lock(&object->size_lock);
-+
-+	i_size = i_size_read(file_inode(file));
-+
- 	/* If the file shrank, we need to downsize the backing file and clear
- 	 * the end of the final block.
- 	 */
-@@ -227,7 +238,7 @@ static void cachefiles_resize_cookie(struct netfs_cache_resources *cres,
- 		object->cookie->object_size = new_size;
- 		if (new_size == 0)
- 			object->content_info = CACHEFILES_CONTENT_NO_DATA;
--		return;
-+		goto out_unlock;
- 	}
- 
- 	/* The file is being expanded.  We don't need to do anything
-@@ -237,6 +248,9 @@ static void cachefiles_resize_cookie(struct netfs_cache_resources *cres,
- out:
- 	object->object_size = new_size;
- 	cookie->object_size = new_size;
-+out_unlock:
-+	mutex_unlock(&object->size_lock);
-+	memalloc_nofs_restore(nofs_flags);
- }
- 
- /*
-diff --git a/fs/cachefiles/internal.h b/fs/cachefiles/internal.h
-index 664be64ab538..3ad20b26f022 100644
---- a/fs/cachefiles/internal.h
-+++ b/fs/cachefiles/internal.h
-@@ -51,6 +51,7 @@ struct cachefiles_object {
- 	char				*d_name;	/* Backing file name */
- 	unsigned long			flags;
- #define CACHEFILES_OBJECT_USING_TMPFILE	0		/* Have an unlinked tmpfile */
-+#define CACHEFILES_OBJECT_UNCOLLECTED	1		/* Written by fscache_write_to_cache() */
- 	uoff_t				object_size;	/* Size of the object stored
- 							 * (independent of cookie->object_size for
- 							 * coherency reasons)
-@@ -58,6 +59,7 @@ struct cachefiles_object {
- 	atomic64_t			read_limit;	/* Point beyond which uncommitted writes */
- 	int				debug_id;
- 	spinlock_t			lock;
-+	struct mutex			size_lock;	/* Serialises updates of object_size */
- 	refcount_t			ref;
- 	enum cachefiles_content		content_info;	/* Info about content presence */
- };
-diff --git a/fs/cachefiles/io.c b/fs/cachefiles/io.c
-index e1d0f38f1c18..6e3aae6645cc 100644
---- a/fs/cachefiles/io.c
-+++ b/fs/cachefiles/io.c
-@@ -491,6 +491,30 @@ int __cachefiles_prepare_write(struct cachefiles_object *object,
- 	return ret;
- }
- 
-+/*
-+ * Note that fscache_write_to_cache() is about to write to the backing file.
-+ *
-+ * These writes don't go through cachefiles_collect_write(), so do the accounting
-+ * here, before the write is issued: move object_size past the new data so that
-+ * it isn't taken for padding and cleared, and stop assuming that the backing
-+ * file has no holes, as the write may be discontiguous.
-+ *
-+ * Padding that gets jumped over isn't cleared: the netfs has to pass zeros
-+ * after the EOF.
-+ */
-+static void cachefiles_note_uncollected_write(struct cachefiles_object *object,
-+					      uoff_t end, uoff_t i_size)
-+{
-+	mutex_lock(&object->size_lock);
-+	set_bit(CACHEFILES_OBJECT_UNCOLLECTED, &object->flags);
-+	object->content_info = CACHEFILES_CONTENT_BACKFS_MAP;
-+	object->object_size = umax(object->object_size, umin(end, i_size));
-+	mutex_unlock(&object->size_lock);
-+}
-+
-+/*
-+ * Prepare for a write by fscache_write_to_cache().
-+ */
- static int cachefiles_prepare_write(struct netfs_cache_resources *cres,
- 				    uoff_t *_start, size_t *_len, size_t upper_len,
- 				    uoff_t i_size, bool no_space_allocated_yet)
-@@ -512,6 +536,8 @@ static int cachefiles_prepare_write(struct netfs_cache_resources *cres,
- 					 _start, _len, upper_len,
- 					 no_space_allocated_yet);
- 	cachefiles_end_secure(cache, saved_cred);
-+	if (ret == 0)
-+		cachefiles_note_uncollected_write(object, *_start + *_len, i_size);
- 	return ret;
- }
- 
-@@ -633,7 +659,8 @@ static void cachefiles_issue_write(struct netfs_io_subrequest *subreq)
-  * Concurrent updates should be protected against by the caller.  Netfslib
-  * holds NETFS_ICTX_WB_LOCK as a lock on writeback requests.  DIO writes
-  * invalidate the cookie and caching is kept disabled until all users have
-- * unused the cookie.
-+ * unused the cookie.  Writes by fscache_write_to_cache() aren't covered by
-+ * that; object->size_lock serialises us with those and with resizing.
-  */
- static void cachefiles_collect_write(struct netfs_io_request *wreq,
- 				     uoff_t start, size_t len,
-@@ -647,14 +674,24 @@ static void cachefiles_collect_write(struct netfs_io_request *wreq,
- 	uoff_t read_limit;
- 	uoff_t old_size = cres->cache_i_size;
- 	uoff_t new_size;
--	uoff_t data_to = object->object_size;
-+	uoff_t data_to;
-+	bool uncollected;
- 	uoff_t end = start + len;
- 	uoff_t pad_end;
-+	unsigned int nofs_flags;
- 	int ret;
- 
- 	if (!file)
- 		return;
- 
-+	/* The folios that were copied may not be unlocked yet, so reclaim must
-+	 * not wait for these.
-+	 */
-+	nofs_flags = memalloc_nofs_save();
-+	mutex_lock(&object->size_lock);
-+
-+	data_to = object->object_size;
-+	uncollected = test_bit(CACHEFILES_OBJECT_UNCOLLECTED, &object->flags);
- 	inode = file_inode(file);
- 	new_size = i_size_read(inode);
- 
-@@ -667,7 +704,7 @@ static void cachefiles_collect_write(struct netfs_io_request *wreq,
- 		trace_cachefiles_io_error(object, inode, -EIO,
- 					  cachefiles_trace_alignment_error);
- 		cachefiles_remove_object_xattr(cache, object, file->f_path.dentry);
--		return;
-+		goto out_unlock;
- 	}
- 
- 	/* If this is recording a gap, due to discontiguous writes or lack of
-@@ -695,7 +732,7 @@ static void cachefiles_collect_write(struct netfs_io_request *wreq,
- 							  cachefiles_trace_trunc_error);
- 				cachefiles_io_error_obj(object, "truncate failed %d", ret);
- 				cachefiles_remove_object_xattr(cache, object, file->f_path.dentry);
--				return;
-+				goto out_unlock;
- 			}
- 
- 			object->content_info = CACHEFILES_CONTENT_NO_DATA;
-@@ -709,7 +746,7 @@ static void cachefiles_collect_write(struct netfs_io_request *wreq,
- 
- 	/* First case: The backing file was empty. */
- 	if (old_size == 0) {
--		if (start == 0)
-+		if (start == 0 && !uncollected)
- 			object->content_info = CACHEFILES_CONTENT_ALL;
- 		else
- 			object->content_info = CACHEFILES_CONTENT_BACKFS_MAP;
-@@ -788,7 +825,7 @@ static void cachefiles_collect_write(struct netfs_io_request *wreq,
- 						  cachefiles_trace_fallocate_error);
- 			cachefiles_io_error_obj(object, "fallocate zero pad failed %d", ret);
- 			cachefiles_remove_object_xattr(cache, object, file->f_path.dentry);
--			return;
-+			goto out_unlock;
+@@ -198,6 +198,9 @@ static bool cachefiles_shorten_object(struct cachefiles_object *object,
  		}
  	}
  
-@@ -804,9 +841,16 @@ static void cachefiles_collect_write(struct netfs_io_request *wreq,
- 	 */
- 	object->object_size = umin(read_limit, wreq->i_size);
- 
-+	/* wreq->i_size and old_size may predate an uncollected write. */
-+	if (uncollected)
-+		object->object_size = umax(object->object_size, data_to);
-+
- 	/* Raise the limit at which reads can access the file. */
- 	/* Update read_limit after content_info */
- 	atomic64_set_release(&object->read_limit, read_limit);
-+out_unlock:
-+	mutex_unlock(&object->size_lock);
-+	memalloc_nofs_restore(nofs_flags);
++	/* What was cut off isn't cached any more, even if the file grows. */
++	if (atomic64_read(&object->read_limit) > dio_size)
++		atomic64_set(&object->read_limit, dio_size);
+ 	object->object_size = new_size;
+ 	return true;
  }
- 
- /*
 
 -- 
 2.53.0
