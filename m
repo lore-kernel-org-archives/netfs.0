@@ -1,54 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798601454;
-	b=DMGihJbmOMi4zN3WnyG4Q1skGMNcazxj4N4p5xD3qcSTndyKjz20zI56hHdTkawOxu9V
-	 SNBjXCx9NweuENcLTlIRYYfy4aCK7poDgfr5Se2i6o3J84moxPJGi2wVPBqAoj5/jZ2XV
-	 MojaX5AjqlQdKxv4K1SFPQ5ViGyBW6IH0mhmnd761khs5L/dfLlUigt6+Ywo78suPA4dn
-	 5UqVK4VwdWPZWcBtRPUDV8q2GrDrAO39vBZht8A+7zOMdZOKwLd8tX2IokRZySe2iGE6D
-	 0Q3q7I4bvsGq49OAKz5ajT1ZA7aokemfqLLUMa0mmNbrTY98Rd9uUzSt36dVlX3+wxA==
+	t=1798638283;
+	b=rq1nLH6G23A78iUwSimRxAh2vFqvb4ST7/WngZuaEunRw6jADhTnxEQrZ8WJPShUpFB7
+	 GsZ9Kl32bjhhgb6k49Z7P3d02Sq7MrXj5ha0yb5k6rxyIlU794aOWZewUaxpZuD3kM9Sa
+	 7xgARHyYIKlj3piVItE+p5RmXqg9b3Swv9N4D0KXYq77srXA680fGYdSNLWNrrAZR3Ooq
+	 cjio/HSKRUfeTMizK7RisgH9yKGA+uh3bTfJwQlfjYkirOpK9/ivdpJC55P7cPh0OvFjN
+	 ah+AGcdXsblgC1VD/N/eyw0ASE8+D1wvTyNiha16cAo7y3wWbGI4QVFuBF6YCCXcK+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798601454;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type:Content-Transfer-Encoding;
-	bh=3PN9NY/knyR2UIdwGX2UW/wlTdDeZmShUOXX2hgi1Q0=;
-	b=CSk/C08MZkZqRM2mF5rf2mDjfPXLn+Sz4uNf+TtBTI8zHqDzPYAdH6BxWpJp01Kz5G8W
-	 VpXb48heTPnrDHggIysCSJYJ+/hDXDIzk8NQd/WIxzKA8EsEjEetraObXXnkfmPZpo5it
-	 lyzOAaepe3lPI5oygEot9U6MKr4kTaO1FQSc2CzVK7pexmFNAjTcTBzL9YZPpkVyuV76b
-	 Gqa6G0fERbU9bBVo8VvQuR6ZoEYkM7sWqcpieMlZ/qvVqlxmoFCl5SrGT3YAtu8iHr/tN
-	 dRAWBZnTN0ZiVApasp/Yr2dFW8T1lVwm0s+n5Wi6aKT9/4OcmVZ+tgnCz5zo7dpHIuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798638283;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:DKIM-Signature;
+	bh=44IqYdQ9c6dN/tEGQH3EOtO38a4GokNlKFBu8CRzXXc=;
+	b=JPvYkQL7RUMwvyXDm+6MagBFts+Yj3r96M/+QhvE4/N1Db7NeC0lr002B18wudtU48cu
+	 x7gIsKY4HSjiTF6lldkzsMz7sBqnDZeR7ELcXGj/AjRuPD/8jPw2+AePT+VzTINMQYAj/
+	 4CTxTVApwoHTlmj40KsVS+NCqOmjPN7pJYg+nuUcNsd0Gj8vFLYjsMON/11m3jmg5HLtj
+	 6I4FdzoOKcrJbBAvgSbhVZFKZe1dNFe6dR5JnoEGrVAbEGY0y+X1i4aEgd6MVwfm71OXv
+	 hHjh2+mDBOsOuxjfa493ZavpHCRcAK2zhpDs+wJZT7XHmKoi33hLgk3/WNc04NAHJOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.65
-Received: from mail-oa2-f1.google.com (mail-oa2-f1.google.com [74.125.231.65])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=molgen.mpg.de;
+	spf=pass smtp.mailfrom=molgen.mpg.de;
+	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b="n/MjIIDC";
+	arc=none smtp.remote-ip=141.14.17.11
+Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62B9A606A682
-	for <netfs@lists.linux.dev>; Wed, 30 Dec 2026 03:30:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62B9A606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oa2-f1.google.com with SMTP id 586e51a60fabf-523a019c58fso299632fac.0
-        for <netfs@lists.linux.dev>; Tue, 29 Dec 2026 19:30:54 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798601453; x=1799206253;
-        h=content-transfer-encoding:content-type:to:from:subject:message-id
-         :date:mime-version:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3PN9NY/knyR2UIdwGX2UW/wlTdDeZmShUOXX2hgi1Q0=;
-        b=jwlKegzFqIdVyoi4soIpYHphmJ2wvMpIF5eWwZ5bdWxMhke0D3ifwB3NF6gG6wy0O6
-         Tz+gUKg6T47pjmWg86eDQ5asSoJNywkMTlBBlTveS02tH4dbwOSM5sBNOtM8p/AW6uWF
-         RhnnZURzgz0D126ib7+4//DSYOzycBi3CFCIlvatNjWr/VsE3oX3KvBsz+bzk328Hr3f
-         3I+u8XA2IUl1jPV91+i+AzRwxXGPSoM4vHPRdd1JNkbfcFY7TdW/0GJcM72rHd5A5Jxv
-         ReiCZBfVEuf2Hq8gipvsNyPo4CmkDsX0nirI9ixe1vZ/bKS7yC/p9SAQDrY4kYNDZxuM
-         lQKA==
-X-Forwarded-Encrypted: i=1; AL+hErF9bSE1K0642BK9le4lD5uM+Uag9+6AtPlZYi6f8xYgHcEo/fBEf5Nw4pZHL1Arh/6ZqL4row==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGqvp89fPQdWs9TwQC3jILHpqJ1GbcIxo9l/8E3dQ4tVvUzZUXR
-	UP6qrG6cKezlBKT7xK4lEKSOich2ihWr3jV7sMQj3RxAuNrpN+DNXx7LLIiI4s9jZgQMMvohiHt
-	jLTymNZuWggRcxnvUOfkjdhTpy1FrerHkaqx43tT/kiQ/qPjYM9aVMZjvnHs=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAB38606A31F
+	for <netfs@lists.linux.dev>; Wed, 30 Dec 2026 13:44:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAB38606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=n/MjIIDC
+Received: from abreu (ip-095-090-245-133.vkd79.pools.vodafone-ip.de [95.90.245.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: pmenzel)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id E9D404C5E4F55E;
+	Wed, 30 Dec 2026 14:44:30 +0100 (CET)
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+To: David Howells <dhowells@redhat.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
+	Mike Marshall <hubcap@omnibond.com>,
+	Martin Brandenburg <martin@omnibond.com>,
+	netfs@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	devel@lists.orangefs.org,
+	linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 1/2] iov_iter: Build ITER_BVECQ support only when it is used
+Date: Wed, 30 Dec 2026 14:44:20 +0100
+Message-ID: <20261230134426.546915-1-pmenzel@molgen.mpg.de>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: netfs@lists.linux.dev
 List-Id: <netfs.lists.linux.dev>
 List-Post: <mailto:netfs@lists.linux.dev>
@@ -58,289 +66,163 @@ List-Unsubscribe: <mailto:netfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:netfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1b09:b0:573:5cd9:3111 with SMTP id
- 5614622812f47-5899b58e0f6mr22443951b6e.9.1798601453518; Tue, 29 Dec 2026
- 19:30:53 -0800 (PST)
-Date: Tue, 29 Dec 2026 19:30:53 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b347aed.00b9346b.be1cf.0772.GAE@google.com>
-Subject: [syzbot] [integrity?] [lsm?] possible deadlock in ima_file_truncate (2)
-From: syzbot <syzbot+a141bfd742fbbae6f128@syzkaller.appspotmail.com>
-To: dhowells@redhat.com, fred@cloudflare.com, linux-integrity@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org, 
-	netfs@lists.linux.dev, syzkaller-bugs@googlegroups.com, zohar@linux.ibm.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
+	t=1798638271; 
+	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
+	bh=44IqYdQ9c6dN/tEGQH3EOtO38a4GokNlKFBu8CRzXXc=; 
+	b=n/MjIIDCAcqGFJac3seHLLorh0mFJEL46/Kc37ILQKD1e1mVaBwrJg6doIE1CdkCXEiTcKnZtvY+
+	/52OUG2Q5Ux4AHEnDBhaVXNCxFmxjSmtMIKSieZxCOuhHsowQiAX1GrdwSDx6RAiZ6kXqcb/ef3DmQ
+	JJTATR2+bTy17dwW/vK2ZntD8QUtZdQa3Jm/sd3ughycg4LgTXFaCDOoF25HA5SkXdWOfJcr3EOp+C
+	19Y65PiCWdVOv/TqkxVl2RaHCJk9zCd2zqChBbFjc0m5Fuhb6M4/ag5743vMjYdzIg6GnYFVrdjyt2
+	rJDA2Iow5Pz51m5vHJYTxb6GCg4nbuEw==
 
-Hello,
+Fitting Linux into size-constrained environments, like flash ROM chips,
+where it can be the payload of the firmware, gets harder with each
+release, so code without any user should not be built in.
 
-syzbot found the following issue on:
+Commit e0261514eb9b ("iov_iter: Add a segmented queue of bio_vec[]")
+added the iterator type ITER_BVECQ. Only the network filesystem library,
+its users and KUnit tests create such iterators, but every kernel
+carries the code to walk them, inlined into each copy function.
 
-HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel..=
-.
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=3D153f4b83580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=3De5f22949337dd19=
-4
-dashboard link: https://syzkaller.appspot.com/bug?extid=3Da141bfd742fbbae6f=
-128
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+Add the hidden option ITER_BVECQ, and select it from NETFS_SUPPORT and
+TEST_IOV_ITER. Without it, iov_iter_is_bvecq() is always false, so the
+compiler drops the branches, and iov_iter_bvec_queue() isn’t available.
 
-Unfortunately, I don't have any reproducer for this issue yet.
+With GCC 12.5.0, this shrinks the text of tinyconfig by 3328 bytes on
+i386 and by 3424 bytes on x86_64.
 
-Downloadable assets:
-disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98f=
-ce4d0b21b/non_bootable_disk-a79543c1.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/b99e7f0d5a69/vmlinux-=
-a79543c1.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/5df91d20581f/bzI=
-mage-a79543c1.xz
-
-The issue was bisected by AI to:
-
-commit b80bed5c871a80151351342c065579405ce77145
-Author: Mimi Zohar <zohar@linux.ibm.com>
-Date:   Tue Jul 28 00:39:41 2026 +0000
-
-    ima: Instantiate file_truncate and path_truncate hooks
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=3Db70d57e4-ae5f-4b2=
-e-9722-4314a4836216
-
-AI-generated root cause summary:
-Lockdep reports a circular locking dependency between ima_iint_mutex_key[0]=
-,
-9p's i_mutex_key, and the cachefiles backing filesystem's sb_writers. In
-security/integrity/ima/ima_iint.c, ima_iint_lockdep_annotate() assigns
-iint->mutex a lockdep class from the static array
-ima_iint_mutex_key[IMA_MAX_NESTING] indexed solely by
-inode->i_sb->s_stack_depth, so every non-stacked filesystem (depth 0)=E2=80=
-=94including
-both a 9p mount and the cachefiles backing filesystem=E2=80=94shares the si=
-ngle class
-ima_iint_mutex_key[0]. Combining (0) sb_writers -> iint->mutex during
-do_open(O_TRUNC) / ima_file_truncate() on the backing filesystem type, (1)
-iint->mutex -> 9p i_rwsem during process_measurement() / netfs_start_io_rea=
-d(),
-and (2) 9p i_rwsem -> backing sb_writers during do_truncate() /
-v9fs_vfs_setattr_dotl() / __cachefiles_write() / kiocb_start_write() create=
-s an
-apparent 3-way cycle in lockdep. Because 9p does not implement .tmpfile or
-IOP_XATTR, cachefiles_add_cache() forbids using 9p as its own backing
-filesystem, so the actual lock instances belong to distinct filesystems and
-remain strictly acyclic.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=3Da141bfd74=
-2fbbae6f128
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit=
-:
-Reported-by: syzbot+a141bfd742fbbae6f128@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: b80bed5c871a ("ima: Instantiate file_truncate and path_truncate hook=
-s")
-
-loop0: detected capacity change from 0 to 32768
-XFS (loop0): Mounting V5 Filesystem 9f91832a-3b79-45c3-9d6d-ed0bc7357fe4
-XFS (loop0): Ending clean mount
-XFS (loop0): Quotacheck needed: Please wait.
-XFS (loop0): Quotacheck: Done.
-
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D
-WARNING: possible circular locking dependency detected
-syzkaller #0 Not tainted
-------------------------------------------------------
-syz.0.0/5354 is trying to acquire lock:
-ffff888054299cc0 (&ima_iint_mutex_key[depth]){+.+.}-{4:4}, at: ima_reset_ac=
-tion_flags security/integrity/ima/ima_main.c:711 [inline]
-ffff888054299cc0 (&ima_iint_mutex_key[depth]){+.+.}-{4:4}, at: ima_file_tru=
-ncate+0xb6/0x170 security/integrity/ima/ima_main.c:726
-
-but task is already holding lock:
-ffff88801432a478 (sb_writers#12){.+.+}-{0:0}, at: mnt_want_write+0x41/0x90 =
-fs/namespace.c:534
-
-which lock already depends on the new lock.
-
-
-the existing dependency chain (in reverse order) is:
-
--> #2 (sb_writers#12){.+.+}-{0:0}:
-       percpu_down_read_internal include/linux/percpu-rwsem.h:53 [inline]
-       percpu_down_read_freezable include/linux/percpu-rwsem.h:83 [inline]
-       __sb_start_write include/linux/fs/super.h:20 [inline]
-       sb_start_write+0x48/0x1c0 include/linux/fs/super.h:126
-       kiocb_start_write include/linux/fs.h:2839 [inline]
-       kiocb_write_iter include/linux/fs.h:2925 [inline]
-       vfs_iocb_iter_write+0x1f3/0x940 fs/read_write.c:987
-       __cachefiles_write+0x6c9/0xbd0 fs/cachefiles/io.c:355
-       netfs_issue_write fs/netfs/write_issue.c:303 [inline]
-       netfs_advance_write+0x32e/0x4b0 fs/netfs/write_issue.c:344
-       netfs_write_folio fs/netfs/write_issue.c:523 [inline]
-       netfs_writepages+0x15ea/0x28b0 fs/netfs/write_issue.c:620
-       do_writepages+0x39a/0x640 mm/page-writeback.c:2569
-       filemap_writeback mm/filemap.c:391 [inline]
-       filemap_fdatawrite_range mm/filemap.c:416 [inline]
-       filemap_fdatawrite+0x1e9/0x2f0 mm/filemap.c:422
-       v9fs_vfs_setattr_dotl+0x4dc/0xab0 fs/9p/vfs_inode_dotl.c:585
-       notify_change+0xd76/0x10a0 fs/attr.c:560
-       do_truncate+0x1c2/0x250 fs/open.c:68
-       handle_truncate fs/namei.c:4410 [inline]
-       do_open fs/namei.c:4977 [inline]
-       path_openat+0x18f3/0x20e0 fs/namei.c:5138
-       do_file_open+0x23e/0x4a0 fs/namei.c:5167
-       do_sys_openat2+0x115/0x200 fs/open.c:1501
-       do_sys_open fs/open.c:1507 [inline]
-       __do_sys_openat fs/open.c:1523 [inline]
-       __se_sys_openat fs/open.c:1518 [inline]
-       __x64_sys_openat+0x138/0x170 fs/open.c:1518
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #1 (&sb->s_type->i_mutex_key#24){++++}-{4:4}:
-       down_read_interruptible+0x4b/0x3b0 kernel/locking/rwsem.c:1594
-       netfs_start_io_read+0x25/0x180 fs/netfs/locking.c:67
-       netfs_buffered_read_iter+0xd6/0x160 fs/netfs/buffered_read.c:947
-       __kernel_read+0x4ca/0x960 fs/read_write.c:517
-       integrity_kernel_read+0x89/0xd0 security/integrity/iint.c:28
-       ima_calc_file_hash_tfm security/integrity/ima/ima_crypto.c:222 [inli=
-ne]
-       ima_calc_file_hash+0x451/0x890 security/integrity/ima/ima_crypto.c:2=
-80
-       ima_collect_measurement+0x6cb/0xb80 security/integrity/ima/ima_api.c=
-:313
-       process_measurement+0x1394/0x1cb0 security/integrity/ima/ima_main.c:=
-427
-       ima_file_check+0xdc/0x130 security/integrity/ima/ima_main.c:688
-       security_file_post_open+0xb3/0x260 security/security.c:2810
-       do_open fs/namei.c:4975 [inline]
-       path_openat+0x179e/0x20e0 fs/namei.c:5138
-       do_file_open+0x23e/0x4a0 fs/namei.c:5167
-       do_sys_openat2+0x115/0x200 fs/open.c:1501
-       do_sys_open fs/open.c:1507 [inline]
-       __do_sys_openat fs/open.c:1523 [inline]
-       __se_sys_openat fs/open.c:1518 [inline]
-       __x64_sys_openat+0x138/0x170 fs/open.c:1518
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #0 (&ima_iint_mutex_key[depth]){+.+.}-{4:4}:
-       check_prev_add kernel/locking/lockdep.c:3209 [inline]
-       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
-       validate_chain kernel/locking/lockdep.c:3952 [inline]
-       __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5284
-       lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5941
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
-       ima_reset_action_flags security/integrity/ima/ima_main.c:711 [inline=
-]
-       ima_file_truncate+0xb6/0x170 security/integrity/ima/ima_main.c:726
-       security_file_truncate+0x118/0x240 security/security.c:2826
-       handle_truncate fs/namei.c:4408 [inline]
-       do_open fs/namei.c:4977 [inline]
-       path_openat+0x18a1/0x20e0 fs/namei.c:5138
-       do_file_open+0x23e/0x4a0 fs/namei.c:5167
-       do_sys_openat2+0x115/0x200 fs/open.c:1501
-       do_sys_open fs/open.c:1507 [inline]
-       __do_sys_creat fs/open.c:1585 [inline]
-       __se_sys_creat fs/open.c:1579 [inline]
-       __x64_sys_creat+0x8f/0xc0 fs/open.c:1579
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-other info that might help us debug this:
-
-Chain exists of:
-  &ima_iint_mutex_key[depth] --> &sb->s_type->i_mutex_key#24 --> sb_writers=
-#12
-
- Possible unsafe locking scenario:
-
-       CPU0                    CPU1
-       ----                    ----
-  rlock(sb_writers#12);
-                               lock(&sb->s_type->i_mutex_key#24);
-                               lock(sb_writers#12);
-  lock(&ima_iint_mutex_key[depth]);
-
- *** DEADLOCK ***
-
-locks held by syz.0.0/5354: 1, on CPU#0:
- #0: ffff88801432a478 (sb_writers#12){.+.+}-{0:0}, at: mnt_want_write+0x41/=
-0x90 fs/namespace.c:534
-
-stack backtrace:
-CPU: 0 UID: 0 PID: 5354 Comm: syz.0.0 Not tainted syzkaller #0 PREEMPT(full=
-)=20
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16=
-.3-2 04/01/2014
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- print_circular_bug+0x2e2/0x300 kernel/locking/lockdep.c:2087
- check_noncircular+0x12f/0x150 kernel/locking/lockdep.c:2219
- check_prev_add kernel/locking/lockdep.c:3209 [inline]
- check_prevs_add kernel/locking/lockdep.c:3328 [inline]
- validate_chain kernel/locking/lockdep.c:3952 [inline]
- __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5284
- lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5941
- __mutex_lock_common kernel/locking/mutex.c:646 [inline]
- __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
- ima_reset_action_flags security/integrity/ima/ima_main.c:711 [inline]
- ima_file_truncate+0xb6/0x170 security/integrity/ima/ima_main.c:726
- security_file_truncate+0x118/0x240 security/security.c:2826
- handle_truncate fs/namei.c:4408 [inline]
- do_open fs/namei.c:4977 [inline]
- path_openat+0x18a1/0x20e0 fs/namei.c:5138
- do_file_open+0x23e/0x4a0 fs/namei.c:5167
- do_sys_openat2+0x115/0x200 fs/open.c:1501
- do_sys_open fs/open.c:1507 [inline]
- __do_sys_creat fs/open.c:1585 [inline]
- __se_sys_creat fs/open.c:1579 [inline]
- __x64_sys_creat+0x8f/0xc0 fs/open.c:1579
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f9fba9a9c99
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 =
-48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff f=
-f 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007f9fbb802fe8 EFLAGS: 00000246 ORIG_RAX: 0000000000000055
-RAX: ffffffffffffffda RBX: 00007f9fbac35fa0 RCX: 00007f9fba9a9c99
-RDX: 0000000000000000 RSI: 0000000000000182 RDI: 000020000000b240
-RBP: 00007f9fbaa3e253 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007f9fbac36038 R14: 00007f9fbac35fa0 R15: 00007fffafc45f58
- </TASK>
-
-
+Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisec=
-tion
+Notes:
+    Claude Code (claude-opus-5-6) found the size increase by comparing v7.3
+    and linux-next tinyconfig builds, and wrote the patch and the commit
+    message.
+    
+    i386 and x86_64 tinyconfig and defconfig build without new warnings, and
+    an i386 kernel with a serial console and an initramfs boots in QEMU. The
+    iov_iter (17) and bvecq (42) KUnit tests pass in QEMU. Network
+    filesystems were only built, not run.
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+ fs/netfs/Kconfig    | 1 +
+ include/linux/uio.h | 2 +-
+ lib/Kconfig         | 6 ++++++
+ lib/Kconfig.debug   | 1 +
+ lib/iov_iter.c      | 2 ++
+ lib/scatterlist.c   | 4 ++++
+ 6 files changed, 15 insertions(+), 1 deletion(-)
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
+diff --git a/fs/netfs/Kconfig b/fs/netfs/Kconfig
+index d0e7b0971fa3f..69748074cded5 100644
+--- a/fs/netfs/Kconfig
++++ b/fs/netfs/Kconfig
+@@ -2,6 +2,7 @@
+ 
+ config NETFS_SUPPORT
+ 	tristate
++	select ITER_BVECQ
+ 	help
+ 	  This option enables support for network filesystems, including
+ 	  helpers for high-level buffered I/O, abstracting out read
+diff --git a/include/linux/uio.h b/include/linux/uio.h
+index da04bbeebb571..1a738db45e083 100644
+--- a/include/linux/uio.h
++++ b/include/linux/uio.h
+@@ -149,7 +149,7 @@ static inline bool iov_iter_is_discard(const struct iov_iter *i)
+ 
+ static inline bool iov_iter_is_bvecq(const struct iov_iter *i)
+ {
+-	return iov_iter_type(i) == ITER_BVECQ;
++	return IS_ENABLED(CONFIG_ITER_BVECQ) && iov_iter_type(i) == ITER_BVECQ;
+ }
+ 
+ static inline bool iov_iter_is_xarray(const struct iov_iter *i)
+diff --git a/lib/Kconfig b/lib/Kconfig
+index e3a1d286a25a0..d9ad0826d9fdb 100644
+--- a/lib/Kconfig
++++ b/lib/Kconfig
+@@ -484,6 +484,12 @@ source "lib/vdso/Kconfig"
+ 
+ source "lib/fonts/Kconfig"
+ 
++config ITER_BVECQ
++	bool
++	help
++	  Support for I/O iterators over a segmented queue of bio_vec[] arrays
++	  (struct bvecq).  Selected by the users of iov_iter_bvec_queue().
++
+ config SG_SPLIT
+ 	def_bool n
+ 	help
+diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
+index ad803ac4bd3a2..a5a39453217d2 100644
+--- a/lib/Kconfig.debug
++++ b/lib/Kconfig.debug
+@@ -2368,6 +2368,7 @@ config TEST_IOV_ITER
+ 	tristate "Test iov_iter operation" if !KUNIT_ALL_TESTS
+ 	depends on KUNIT
+ 	depends on MMU
++	select ITER_BVECQ
+ 	default KUNIT_ALL_TESTS
+ 	help
+ 	  Enable this to turn on testing of the operation of the I/O iterator
+diff --git a/lib/iov_iter.c b/lib/iov_iter.c
+index 28daa3bbe1826..172902b276a8d 100644
+--- a/lib/iov_iter.c
++++ b/lib/iov_iter.c
+@@ -735,6 +735,7 @@ void iov_iter_bvec(struct iov_iter *i, unsigned int direction,
+ }
+ EXPORT_SYMBOL(iov_iter_bvec);
+ 
++#ifdef CONFIG_ITER_BVECQ
+ /**
+  * iov_iter_bvec_queue - Initialise an I/O iterator to use a segmented bvec queue
+  * @i: The iterator to initialise.
+@@ -764,6 +765,7 @@ void iov_iter_bvec_queue(struct iov_iter *i, unsigned int direction,
+ 	};
+ }
+ EXPORT_SYMBOL(iov_iter_bvec_queue);
++#endif /* CONFIG_ITER_BVECQ */
+ 
+ /**
+  * iov_iter_xarray - Initialise an I/O iterator to use the pages in an xarray
+diff --git a/lib/scatterlist.c b/lib/scatterlist.c
+index d67f289f93ec3..bc96c89f68735 100644
+--- a/lib/scatterlist.c
++++ b/lib/scatterlist.c
+@@ -1267,6 +1267,7 @@ static ssize_t extract_kvec_to_sg(struct iov_iter *iter,
+ 	return ret;
+ }
+ 
++#ifdef CONFIG_ITER_BVECQ
+ /*
+  * Extract up to sg_max folios from an BVECQ-type iterator and add them to
+  * the scatterlist.  The pages are not pinned.
+@@ -1329,6 +1330,7 @@ static ssize_t extract_bvecq_to_sg(struct iov_iter *iter,
+ 	iter->count -= ret;
+ 	return ret;
+ }
++#endif /* CONFIG_ITER_BVECQ */
+ 
+ /*
+  * Extract up to sg_max folios from an XARRAY-type iterator and add them to
+@@ -1426,9 +1428,11 @@ ssize_t extract_iter_to_sg(struct iov_iter *iter, size_t maxsize,
+ 	case ITER_KVEC:
+ 		return extract_kvec_to_sg(iter, maxsize, sgtable, sg_max,
+ 					  extraction_flags);
++#ifdef CONFIG_ITER_BVECQ
+ 	case ITER_BVECQ:
+ 		return extract_bvecq_to_sg(iter, maxsize, sgtable, sg_max,
+ 					   extraction_flags);
++#endif
+ 	case ITER_XARRAY:
+ 		return extract_xarray_to_sg(iter, maxsize, sgtable, sg_max,
+ 					    extraction_flags);
 
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+-- 
+2.56.1
 
-If you want to undo deduplication, reply with:
-#syz undup
