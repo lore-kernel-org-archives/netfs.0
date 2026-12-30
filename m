@@ -1,61 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.233.34.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798582448;
-	b=UThUrKpoQ4R0QIYmdoRaO32ilLafH9IBlDoKiTXIXsyLV/qdjrAjjs/XKJLEsDwu/8Kf
-	 8erQcZoDsGpAGRQrnPwU48FGhtFp6JeX3Ny+8aRHsrtkG2Q52jVOFKrac/BXjLtP6e+vf
-	 8R+aAIkr28ENAguTEwGtollyErCgHM4ddLked5U8eolCJZNaf1kC2TmiXea9q6k6CLXl/
-	 OD40f4QryFeGD9Y9u0gtMhOnzTLBL2+4ZQM1JCMbWHZiiR0ajf0klkrBsgf5eM4OEMEJe
-	 h8+5s2+acHwvDLpWUZpIEPesHAhoRQyDuNOqj/7KsJ1vodv4BCrINZHBsbiNxk+qc5w==
+	t=1798601454;
+	b=DMGihJbmOMi4zN3WnyG4Q1skGMNcazxj4N4p5xD3qcSTndyKjz20zI56hHdTkawOxu9V
+	 SNBjXCx9NweuENcLTlIRYYfy4aCK7poDgfr5Se2i6o3J84moxPJGi2wVPBqAoj5/jZ2XV
+	 MojaX5AjqlQdKxv4K1SFPQ5ViGyBW6IH0mhmnd761khs5L/dfLlUigt6+Ywo78suPA4dn
+	 5UqVK4VwdWPZWcBtRPUDV8q2GrDrAO39vBZht8A+7zOMdZOKwLd8tX2IokRZySe2iGE6D
+	 0Q3q7I4bvsGq49OAKz5ajT1ZA7aokemfqLLUMa0mmNbrTY98Rd9uUzSt36dVlX3+wxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798582448;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-CM-Envelope:
-	 X-Soverin-Id:Mime-Version:Date:Content-Type:Content-Transfer-Encoding:
-	 Message-ID:From:Subject:To:Cc:In-Reply-To:References:X-Priority:
-	 X-Spampanel-Class;
-	bh=eCheD40V9fn50PfacjtsqiNhRZ8YApTlcPQFhXp18Gg=;
-	b=NZdmXegv3cEeU1XX/kmSe2Rklk9tfQ4cdQd47QKS1LHv1H9VDQhDslOMSXW8hH21vj5w
-	 lYr3tpqcsSEPD8X/A9ajJjYP9YIRgEPkEXwCcjfEREYqhEP4iqkcvg3iK6+1xnujktQEk
-	 G+cXyeVaK91cRCjJF+BJE89DZ8fUGvbKP5HfyC8m0EzGSue6PxL7YD/9HJzvupDQ9NOOH
-	 acsQ5NjuO1Cs8YRnYUM00qmVRiYQP7f93W2T92H7jgBzNPzBRt6Km7XHV65VAfQuNav+x
-	 FtJm2gqP+ZFc14z4f3Y7jIuPlWshXxrCOL+KxBppVf4H+Hw2YeL7Ov6P0F0afFmhBDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798601454;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type:Content-Transfer-Encoding;
+	bh=3PN9NY/knyR2UIdwGX2UW/wlTdDeZmShUOXX2hgi1Q0=;
+	b=CSk/C08MZkZqRM2mF5rf2mDjfPXLn+Sz4uNf+TtBTI8zHqDzPYAdH6BxWpJp01Kz5G8W
+	 VpXb48heTPnrDHggIysCSJYJ+/hDXDIzk8NQd/WIxzKA8EsEjEetraObXXnkfmPZpo5it
+	 lyzOAaepe3lPI5oygEot9U6MKr4kTaO1FQSc2CzVK7pexmFNAjTcTBzL9YZPpkVyuV76b
+	 Gqa6G0fERbU9bBVo8VvQuR6ZoEYkM7sWqcpieMlZ/qvVqlxmoFCl5SrGT3YAtu8iHr/tN
+	 dRAWBZnTN0ZiVApasp/Yr2dFW8T1lVwm0s+n5Wi6aKT9/4OcmVZ+tgnCz5zo7dpHIuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tenbrinkmeijs.com;
-	spf=pass smtp.mailfrom=tenbrinkmeijs.com;
-	dkim=pass header.d=tenbrinkmeijs.com header.i=@tenbrinkmeijs.com header.a=rsa-sha256 header.s=soverin1 header.b=nZaBv4PV;
-	arc=none smtp.remote-ip=185.233.34.150
-Received: from dane.soverin.net (dane.soverin.net [185.233.34.150])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.65
+Received: from mail-oa2-f1.google.com (mail-oa2-f1.google.com [74.125.231.65])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2A3A606A31F
-	for <netfs@lists.linux.dev>; Tue, 29 Dec 2026 22:14:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2A3A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tenbrinkmeijs.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tenbrinkmeijs.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tenbrinkmeijs.com header.i=@tenbrinkmeijs.com header.a=rsa-sha256 header.s=soverin1 header.b=nZaBv4PV
-Received: from mail.mijndomein.nl (c02cst-smtp-md01.int.sover.in [10.102.10.154])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by dane.soverin.net (Postfix) with ESMTPS id 4jzSCq29L9zw8p
-	for <netfs@lists.linux.dev>; Tue, 29 Dec 2026 22:13:59 +0000 (UTC)
-Received: from mail.mijndomein.nl (mail.mijndomein.nl [10.102.10.154]) by mijndomein.nl (Postfix) with ESMTPSA id 4jzSCq0kjtz1DW3;
-	Tue, 29 Dec 2026 22:13:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tenbrinkmeijs.com;
-	s=soverin1; t=1798582439;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=eCheD40V9fn50PfacjtsqiNhRZ8YApTlcPQFhXp18Gg=;
-	b=nZaBv4PVk45w/TMjXGRwjfBsB0COXNykX7kpweiAIho9fQf0gtwBkkmlkq7zv3ONgyMqqp
-	HLbrbhbW3cCQ4OWJW0kKYBU14wI7Ybwv9TysMn2p/OsKtLnBEtaQkogXgTIDrUb88P4tmN
-	vCgd6kApwffRUgT1ELDhlkBDORsSGW1ypxmwNaep8cR+Hei04zJd00IW/bROTsBeNpU72g
-	1D7MwfaRM4eEILhPm1eJFN+lvSf3OgVVaiiw6ZbpMAMYZvehk3FEFm1jiVaubI5sbPnGtj
-	ca6MgpI3+UUYLQdxftUzMGuO/3hnSce4MEecyicE2LBOc6Me45mbQwyYVUbwTg==
-X-CM-Envelope: MS4xfHkQWT996DeyXSDyxSDLOKwN94k0SR6VazYSH/pZv8DT17g5+zsQoBcLGBEQYxsYYkymSMAvpM0GfWhsUzoZN+GK8xEA6rtjiC7dazF1gcR7QfmS5Bhv 9jwstU6tWPfqPEQIy/KVuXb60orQZFrh9FtJiemIEyjCDldFNskml5xmpb6H/czHct7h+JuIzzTYto2qKfIYnKEwQtDzleMD0pwh2kSi/OUFGmZ5hE7IYhOi CU7i6aSAbNSy5jC4cdIl5OXE0CrheNOLRC69ma6XBCzuvEKIrgS5APeFuB7LYp0OWwim9eDuz7fjyTrnblhFqVwbFV7GccyMj0iFCprmG3drVjdvojXMyTc4 eF1Lpy3DERmczWn0w3KA3mCaKGNDHC/mWJWP9WpKeNnAWrcLq+7sJTnv9HFsCmcQqF0DPCiRSU/gdZ92/4VbYxRJodPQFz5qw3KUDE4J96XodI394T+1z1Av wWIbUBfoz8HTafMw49Z+EM7eur3k3lwx4RysoRXQTpOXv0n+atWqfcq04pE=
-X-Soverin-Id: 01a2c3de-0c58-7c42-8956-47d2fdf1b46f
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62B9A606A682
+	for <netfs@lists.linux.dev>; Wed, 30 Dec 2026 03:30:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62B9A606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oa2-f1.google.com with SMTP id 586e51a60fabf-523a019c58fso299632fac.0
+        for <netfs@lists.linux.dev>; Tue, 29 Dec 2026 19:30:54 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798601453; x=1799206253;
+        h=content-transfer-encoding:content-type:to:from:subject:message-id
+         :date:mime-version:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3PN9NY/knyR2UIdwGX2UW/wlTdDeZmShUOXX2hgi1Q0=;
+        b=jwlKegzFqIdVyoi4soIpYHphmJ2wvMpIF5eWwZ5bdWxMhke0D3ifwB3NF6gG6wy0O6
+         Tz+gUKg6T47pjmWg86eDQ5asSoJNywkMTlBBlTveS02tH4dbwOSM5sBNOtM8p/AW6uWF
+         RhnnZURzgz0D126ib7+4//DSYOzycBi3CFCIlvatNjWr/VsE3oX3KvBsz+bzk328Hr3f
+         3I+u8XA2IUl1jPV91+i+AzRwxXGPSoM4vHPRdd1JNkbfcFY7TdW/0GJcM72rHd5A5Jxv
+         ReiCZBfVEuf2Hq8gipvsNyPo4CmkDsX0nirI9ixe1vZ/bKS7yC/p9SAQDrY4kYNDZxuM
+         lQKA==
+X-Forwarded-Encrypted: i=1; AL+hErF9bSE1K0642BK9le4lD5uM+Uag9+6AtPlZYi6f8xYgHcEo/fBEf5Nw4pZHL1Arh/6ZqL4row==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGqvp89fPQdWs9TwQC3jILHpqJ1GbcIxo9l/8E3dQ4tVvUzZUXR
+	UP6qrG6cKezlBKT7xK4lEKSOich2ihWr3jV7sMQj3RxAuNrpN+DNXx7LLIiI4s9jZgQMMvohiHt
+	jLTymNZuWggRcxnvUOfkjdhTpy1FrerHkaqx43tT/kiQ/qPjYM9aVMZjvnHs=
 X-Mailing-List: netfs@lists.linux.dev
 List-Id: <netfs.lists.linux.dev>
 List-Post: <mailto:netfs@lists.linux.dev>
@@ -64,51 +57,290 @@ List-Subscribe: <mailto:netfs+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:netfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:netfs+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Date: Tue, 29 Dec 2026 22:13:59 +0000
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+X-Received: by 2002:a05:6808:1b09:b0:573:5cd9:3111 with SMTP id
+ 5614622812f47-5899b58e0f6mr22443951b6e.9.1798601453518; Tue, 29 Dec 2026
+ 19:30:53 -0800 (PST)
+Date: Tue, 29 Dec 2026 19:30:53 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b347aed.00b9346b.be1cf.0772.GAE@google.com>
+Subject: [syzbot] [integrity?] [lsm?] possible deadlock in ima_file_truncate (2)
+From: syzbot <syzbot+a141bfd742fbbae6f128@syzkaller.appspotmail.com>
+To: dhowells@redhat.com, fred@cloudflare.com, linux-integrity@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org, 
+	netfs@lists.linux.dev, syzkaller-bugs@googlegroups.com, zohar@linux.ibm.com
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Message-ID: <23d460906993f9acc5b8cccb15b21227@email.mijndomein.nl>
-From: tip@tenbrinkmeijs.com
-Subject: RE: [PATCH] smb: client: raise netfs zero_point when server EOF
- grows
-To: "Zong Cao" <zong.carry@gmail.com>
-Cc: "Paulo Alcantara" <pc@manguebit.org>, "Namjae Jeon"
- <linkinjeon@kernel.org>, "Ronnie Sahlberg" <ronniesahlberg@gmail.com>,
- "Shyam Prasad N" <sprasad@microsoft.com>, "Tom Talpey" <tom@talpey.com>,
- "Bharath SM" <bharathsm@microsoft.com>, linux-cifs@vger.kernel.org, "David
- Howells" <dhowells@redhat.com>, netfs@lists.linux.dev, "Peter Graham"
- <petegeeg@gmail.com>
-In-Reply-To: <20261229114345.695032-1-zong.carry@gmail.com>
-References: <20261229114345.695032-1-zong.carry@gmail.com>
-X-Priority: 3 (Normal)
-X-Spampanel-Class: ham
 
-Zong Cao wrote:=0A> Raise zero_point to cf_eof in cifs_fattr_to_inode() w=
-hen=0A> !from_readdir and cf_eof exceeds the current zero_point.=0A=0AHi,=
-=0A=0AI believe this patch also covers an even simpler situation that cau=
-ses zeros to be read, which is the one that I ran into:=0A=0AAgain ksmbd =
-with cache=3Dstrict, $A and $B same share mounted twice with -o noshareso=
-ck.=0A=0A```=0Atouch $A/f                 # A creates an empty file=0Als =
-$B                      # B caches the size, 0=0Aecho hello world >> $A/f=
-   # A adds 12 bytes=0Aod -c $B/f                 # B gets 12 zero bytes =
-and no error=0A```=0A=0ASo here B only does a directory listing, no disco=
-nnect needed. If B opens the file again, it gets the right bytes. But if =
-it reads the same open file, it continues to read zeros. Note that the re=
-ads by B need to fall within the cache time after the ls (actimeo, 1 seco=
-nd by default).=0A=0AFurthermore, I used an AI assistant to bisect (it's =
-indeed 3ee1a1fc3981) and run tests with ksmbd and default mount options, =
-on 7.4.0, on 7.4.0 with your patch, and on 6.9.8 (from before 3ee1a1fc398=
-1).=0A=0AWithout a reconnect, 7.4.0 returns zeros in all of these. With y=
-our patch, and on 6.9.8, they are all right:=0A=0A- The four commands.=0A=
-- The same, but read with sendfile().=0A- B had already read the file bef=
-ore it grew.=0A- B keeps the file open and reads it again 3 seconds later=
-.=0A=0AAfter a reconnect, when the file grew while the client was disconn=
-ected:=0A=0A- Reading a file that stayed open, before any new open: stops=
- at the old size on all three.=0A- New open, file was empty before: zeros=
- on 7.4.0, right with your patch, old size on 6.9.8.=0A- New open, client=
- had already read the old contents: ends in zeros on 7.4.0 and also with =
-your patch, old size on 6.9.8.=0A=0AOne note about the second point from =
-Sashiko: Reads on an existing handle after a reconnect: these are indeed =
-not fixed (the first case above). But 6.9.8 does the same, so that proble=
-m is older than 3ee1a1fc3981.=0A=0AHope this helps!=0A=0ATip
+Hello,
+
+syzbot found the following issue on:
+
+HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel..=
+.
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=3D153f4b83580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=3De5f22949337dd19=
+4
+dashboard link: https://syzkaller.appspot.com/bug?extid=3Da141bfd742fbbae6f=
+128
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+
+Unfortunately, I don't have any reproducer for this issue yet.
+
+Downloadable assets:
+disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98f=
+ce4d0b21b/non_bootable_disk-a79543c1.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/b99e7f0d5a69/vmlinux-=
+a79543c1.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/5df91d20581f/bzI=
+mage-a79543c1.xz
+
+The issue was bisected by AI to:
+
+commit b80bed5c871a80151351342c065579405ce77145
+Author: Mimi Zohar <zohar@linux.ibm.com>
+Date:   Tue Jul 28 00:39:41 2026 +0000
+
+    ima: Instantiate file_truncate and path_truncate hooks
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=3Db70d57e4-ae5f-4b2=
+e-9722-4314a4836216
+
+AI-generated root cause summary:
+Lockdep reports a circular locking dependency between ima_iint_mutex_key[0]=
+,
+9p's i_mutex_key, and the cachefiles backing filesystem's sb_writers. In
+security/integrity/ima/ima_iint.c, ima_iint_lockdep_annotate() assigns
+iint->mutex a lockdep class from the static array
+ima_iint_mutex_key[IMA_MAX_NESTING] indexed solely by
+inode->i_sb->s_stack_depth, so every non-stacked filesystem (depth 0)=E2=80=
+=94including
+both a 9p mount and the cachefiles backing filesystem=E2=80=94shares the si=
+ngle class
+ima_iint_mutex_key[0]. Combining (0) sb_writers -> iint->mutex during
+do_open(O_TRUNC) / ima_file_truncate() on the backing filesystem type, (1)
+iint->mutex -> 9p i_rwsem during process_measurement() / netfs_start_io_rea=
+d(),
+and (2) 9p i_rwsem -> backing sb_writers during do_truncate() /
+v9fs_vfs_setattr_dotl() / __cachefiles_write() / kiocb_start_write() create=
+s an
+apparent 3-way cycle in lockdep. Because 9p does not implement .tmpfile or
+IOP_XATTR, cachefiles_add_cache() forbids using 9p as its own backing
+filesystem, so the actual lock instances belong to distinct filesystems and
+remain strictly acyclic.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=3Da141bfd74=
+2fbbae6f128
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit=
+:
+Reported-by: syzbot+a141bfd742fbbae6f128@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: b80bed5c871a ("ima: Instantiate file_truncate and path_truncate hook=
+s")
+
+loop0: detected capacity change from 0 to 32768
+XFS (loop0): Mounting V5 Filesystem 9f91832a-3b79-45c3-9d6d-ed0bc7357fe4
+XFS (loop0): Ending clean mount
+XFS (loop0): Quotacheck needed: Please wait.
+XFS (loop0): Quotacheck: Done.
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D
+WARNING: possible circular locking dependency detected
+syzkaller #0 Not tainted
+------------------------------------------------------
+syz.0.0/5354 is trying to acquire lock:
+ffff888054299cc0 (&ima_iint_mutex_key[depth]){+.+.}-{4:4}, at: ima_reset_ac=
+tion_flags security/integrity/ima/ima_main.c:711 [inline]
+ffff888054299cc0 (&ima_iint_mutex_key[depth]){+.+.}-{4:4}, at: ima_file_tru=
+ncate+0xb6/0x170 security/integrity/ima/ima_main.c:726
+
+but task is already holding lock:
+ffff88801432a478 (sb_writers#12){.+.+}-{0:0}, at: mnt_want_write+0x41/0x90 =
+fs/namespace.c:534
+
+which lock already depends on the new lock.
+
+
+the existing dependency chain (in reverse order) is:
+
+-> #2 (sb_writers#12){.+.+}-{0:0}:
+       percpu_down_read_internal include/linux/percpu-rwsem.h:53 [inline]
+       percpu_down_read_freezable include/linux/percpu-rwsem.h:83 [inline]
+       __sb_start_write include/linux/fs/super.h:20 [inline]
+       sb_start_write+0x48/0x1c0 include/linux/fs/super.h:126
+       kiocb_start_write include/linux/fs.h:2839 [inline]
+       kiocb_write_iter include/linux/fs.h:2925 [inline]
+       vfs_iocb_iter_write+0x1f3/0x940 fs/read_write.c:987
+       __cachefiles_write+0x6c9/0xbd0 fs/cachefiles/io.c:355
+       netfs_issue_write fs/netfs/write_issue.c:303 [inline]
+       netfs_advance_write+0x32e/0x4b0 fs/netfs/write_issue.c:344
+       netfs_write_folio fs/netfs/write_issue.c:523 [inline]
+       netfs_writepages+0x15ea/0x28b0 fs/netfs/write_issue.c:620
+       do_writepages+0x39a/0x640 mm/page-writeback.c:2569
+       filemap_writeback mm/filemap.c:391 [inline]
+       filemap_fdatawrite_range mm/filemap.c:416 [inline]
+       filemap_fdatawrite+0x1e9/0x2f0 mm/filemap.c:422
+       v9fs_vfs_setattr_dotl+0x4dc/0xab0 fs/9p/vfs_inode_dotl.c:585
+       notify_change+0xd76/0x10a0 fs/attr.c:560
+       do_truncate+0x1c2/0x250 fs/open.c:68
+       handle_truncate fs/namei.c:4410 [inline]
+       do_open fs/namei.c:4977 [inline]
+       path_openat+0x18f3/0x20e0 fs/namei.c:5138
+       do_file_open+0x23e/0x4a0 fs/namei.c:5167
+       do_sys_openat2+0x115/0x200 fs/open.c:1501
+       do_sys_open fs/open.c:1507 [inline]
+       __do_sys_openat fs/open.c:1523 [inline]
+       __se_sys_openat fs/open.c:1518 [inline]
+       __x64_sys_openat+0x138/0x170 fs/open.c:1518
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #1 (&sb->s_type->i_mutex_key#24){++++}-{4:4}:
+       down_read_interruptible+0x4b/0x3b0 kernel/locking/rwsem.c:1594
+       netfs_start_io_read+0x25/0x180 fs/netfs/locking.c:67
+       netfs_buffered_read_iter+0xd6/0x160 fs/netfs/buffered_read.c:947
+       __kernel_read+0x4ca/0x960 fs/read_write.c:517
+       integrity_kernel_read+0x89/0xd0 security/integrity/iint.c:28
+       ima_calc_file_hash_tfm security/integrity/ima/ima_crypto.c:222 [inli=
+ne]
+       ima_calc_file_hash+0x451/0x890 security/integrity/ima/ima_crypto.c:2=
+80
+       ima_collect_measurement+0x6cb/0xb80 security/integrity/ima/ima_api.c=
+:313
+       process_measurement+0x1394/0x1cb0 security/integrity/ima/ima_main.c:=
+427
+       ima_file_check+0xdc/0x130 security/integrity/ima/ima_main.c:688
+       security_file_post_open+0xb3/0x260 security/security.c:2810
+       do_open fs/namei.c:4975 [inline]
+       path_openat+0x179e/0x20e0 fs/namei.c:5138
+       do_file_open+0x23e/0x4a0 fs/namei.c:5167
+       do_sys_openat2+0x115/0x200 fs/open.c:1501
+       do_sys_open fs/open.c:1507 [inline]
+       __do_sys_openat fs/open.c:1523 [inline]
+       __se_sys_openat fs/open.c:1518 [inline]
+       __x64_sys_openat+0x138/0x170 fs/open.c:1518
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #0 (&ima_iint_mutex_key[depth]){+.+.}-{4:4}:
+       check_prev_add kernel/locking/lockdep.c:3209 [inline]
+       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+       validate_chain kernel/locking/lockdep.c:3952 [inline]
+       __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5284
+       lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5941
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
+       ima_reset_action_flags security/integrity/ima/ima_main.c:711 [inline=
+]
+       ima_file_truncate+0xb6/0x170 security/integrity/ima/ima_main.c:726
+       security_file_truncate+0x118/0x240 security/security.c:2826
+       handle_truncate fs/namei.c:4408 [inline]
+       do_open fs/namei.c:4977 [inline]
+       path_openat+0x18a1/0x20e0 fs/namei.c:5138
+       do_file_open+0x23e/0x4a0 fs/namei.c:5167
+       do_sys_openat2+0x115/0x200 fs/open.c:1501
+       do_sys_open fs/open.c:1507 [inline]
+       __do_sys_creat fs/open.c:1585 [inline]
+       __se_sys_creat fs/open.c:1579 [inline]
+       __x64_sys_creat+0x8f/0xc0 fs/open.c:1579
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+other info that might help us debug this:
+
+Chain exists of:
+  &ima_iint_mutex_key[depth] --> &sb->s_type->i_mutex_key#24 --> sb_writers=
+#12
+
+ Possible unsafe locking scenario:
+
+       CPU0                    CPU1
+       ----                    ----
+  rlock(sb_writers#12);
+                               lock(&sb->s_type->i_mutex_key#24);
+                               lock(sb_writers#12);
+  lock(&ima_iint_mutex_key[depth]);
+
+ *** DEADLOCK ***
+
+locks held by syz.0.0/5354: 1, on CPU#0:
+ #0: ffff88801432a478 (sb_writers#12){.+.+}-{0:0}, at: mnt_want_write+0x41/=
+0x90 fs/namespace.c:534
+
+stack backtrace:
+CPU: 0 UID: 0 PID: 5354 Comm: syz.0.0 Not tainted syzkaller #0 PREEMPT(full=
+)=20
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16=
+.3-2 04/01/2014
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+ print_circular_bug+0x2e2/0x300 kernel/locking/lockdep.c:2087
+ check_noncircular+0x12f/0x150 kernel/locking/lockdep.c:2219
+ check_prev_add kernel/locking/lockdep.c:3209 [inline]
+ check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+ validate_chain kernel/locking/lockdep.c:3952 [inline]
+ __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5284
+ lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5941
+ __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+ __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
+ ima_reset_action_flags security/integrity/ima/ima_main.c:711 [inline]
+ ima_file_truncate+0xb6/0x170 security/integrity/ima/ima_main.c:726
+ security_file_truncate+0x118/0x240 security/security.c:2826
+ handle_truncate fs/namei.c:4408 [inline]
+ do_open fs/namei.c:4977 [inline]
+ path_openat+0x18a1/0x20e0 fs/namei.c:5138
+ do_file_open+0x23e/0x4a0 fs/namei.c:5167
+ do_sys_openat2+0x115/0x200 fs/open.c:1501
+ do_sys_open fs/open.c:1507 [inline]
+ __do_sys_creat fs/open.c:1585 [inline]
+ __se_sys_creat fs/open.c:1579 [inline]
+ __x64_sys_creat+0x8f/0xc0 fs/open.c:1579
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f9fba9a9c99
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 =
+48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff f=
+f 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f9fbb802fe8 EFLAGS: 00000246 ORIG_RAX: 0000000000000055
+RAX: ffffffffffffffda RBX: 00007f9fbac35fa0 RCX: 00007f9fba9a9c99
+RDX: 0000000000000000 RSI: 0000000000000182 RDI: 000020000000b240
+RBP: 00007f9fbaa3e253 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f9fbac36038 R14: 00007f9fbac35fa0 R15: 00007fffafc45f58
+ </TASK>
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisec=
+tion
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
