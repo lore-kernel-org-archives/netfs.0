@@ -1,65 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798638327;
-	b=pyUtkZRhOCjuXO5b5JtscjpSd+1NG1CE5YNEpxVnmSZAi9A3q2AYAytaZTifQPUfcG+j
-	 +XjKAzWKVJN6dXa/4k42nfFzrJxmOSl/9IzUGsgqBaxsQzjmGO0CPPWmc44/y9e2Gkq1e
-	 ha3aVR1ZAs/khE7iq3RhPOQAkrt/8bvHGP8r8bjom098ae+v2M95IlbOXGaKgm4Gv1wu+
-	 3lMeLz0ABRSTVjJktcMT5duDnHGr3ZTwh1ePOtzRiyOGOQkO/82i17NjaCJMKH7GWtAFb
-	 zGogTv1xkMXsHG7090/DWJV/3iTIhA+kpInOFV7AFQLjMn7Q6vrGt0Dk2NHlqx6tbbw==
+	t=1798709683;
+	b=U0QvTZfQB+I6Qf6m+9Pdu0CBpZK21PL3uhKxUEoU4UEDSZdUV0ZY0c5bV7jbvt9MAKOY
+	 pm9FWmerPqDV+kzXZQ3NlgkETwdtxMKxadFgb9WvSg8tstEppllTbl2kUfEIS4NTDDpa7
+	 kdOTt57k01uah4Mi14oebQbFlyaf+K+fN6E4OXfQBdPs2FWiyJo9jqGyeugLkuau1Az2I
+	 MBhO2vPDfxj4E1uL7YuW7KfYc93zC0jpwuSBI2UYkuy/YSaFgXIwGScn4krNuey0vuH98
+	 Gf0bx9CT2VgxXRwclHoKGCVOvDp18z6PNSk1raPteqoSMg2mHR8WjuG67mT0mV+oYvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798638327;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:DKIM-Signature;
-	bh=1i1IqafejRnTmSQXBFQg2TDV9YNFVk3vQ1MKq9la8GU=;
-	b=FxjGfw8PI1voM3+1GgxVt5Tp6rUFesCX6qLtD3D8qVIHHDP6JjEGokhrZvmL7YUl2vmI
-	 bmROxKlZ2x05KbmXPx560Hbin21YtdzeIvJoioThAfmFSY403qPLprL0uANmX9Yakk7+K
-	 xuJ8eGXJUoerM2hn5aBLBf9W3pE8f30npqUNlEQ001V3L504IMH8+oN2GDX1WGebfjL63
-	 ypP2zxVnSisHtmLEVZGGfWDLYDQYHxbCe7WewZsxwr4PaojK+uEoriav4mMNSIuzkUeIR
-	 j9z9JKeCdwoPEf1hIZtKoGj/WxxcqO9swki4v4XxwQ4hWmZlbTIfTc6O4R3oTZmrfTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798709683;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition;
+	bh=SxaTuSRX9H83h3XBsBLFaSx9kr7AwgS0JHvuINpemz4=;
+	b=vdfL2oc2cxm2KQUqaUnC8Nxv/kprz5T8oyQUXVM4uEkrgrDIe/ickPs1+2ea2AmDVc0P
+	 Kpaf+OebDB93AZh6zzfFHTO0aWUjgbuMa/oSDIDPh/9NLE/U4958r3/ciVV4PhsQvK2LF
+	 O6DSolsuAPJ80VfIDRaD6ZjkqfinSVthfqnXVaYcEpBqcst6VTLYHMZpEmEfXL4s0ryRF
+	 iI5PVy1dzc9IcaBYGQLoTtWCp/mgixrXTtwEh4H77dGuniYjAIbR26Mnhf4eOZYqWPGL0
+	 R9Zgz+b3s/ycbWzYLNsfldHGU2dk7lMl7mq8aS8JU7rETOMrCV7NrZlycMJrhz0MfPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=molgen.mpg.de;
-	spf=pass smtp.mailfrom=molgen.mpg.de;
-	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=iLfo0B4N;
-	arc=none smtp.remote-ip=141.14.17.11
-Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=pereq.eu;
+	spf=pass smtp.mailfrom=cryspen.com;
+	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b="dT/wxsja";
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CF18606A31F
-	for <netfs@lists.linux.dev>; Wed, 30 Dec 2026 13:45:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CF18606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B17C606A683
+	for <netfs@lists.linux.dev>; Thu, 31 Dec 2026 09:34:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B17C606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=iLfo0B4N
-Received: from abreu (ip-095-090-245-133.vkd79.pools.vodafone-ip.de [95.90.245.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 8726B4C621167B;
-	Wed, 30 Dec 2026 14:44:34 +0100 (CET)
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-To: David Howells <dhowells@redhat.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Mike Marshall <hubcap@omnibond.com>,
-	Martin Brandenburg <martin@omnibond.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
-	netfs@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	devel@lists.orangefs.org,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] iov_iter: Build ITER_XARRAY support only when it is used
-Date: Wed, 30 Dec 2026 14:44:21 +0100
-Message-ID: <20261230134426.546915-2-pmenzel@molgen.mpg.de>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261230134426.546915-1-pmenzel@molgen.mpg.de>
-References: <20261230134426.546915-1-pmenzel@molgen.mpg.de>
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=dT/wxsja
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so54187855e9.2
+        for <netfs@lists.linux.dev>; Thu, 31 Dec 2026 01:34:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=pereq.eu; s=google; t=1798709681; x=1799314481; darn=lists.linux.dev;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SxaTuSRX9H83h3XBsBLFaSx9kr7AwgS0JHvuINpemz4=;
+        b=dT/wxsjamo/sVVA4GtlhqRa2mN/iyuA52ucgngBbLO/tTth4aHwhXAb7ijGo7dgJjK
+         jlTspEzbx6rmmvZFICFUqtqoIEoaV8zFi4F+YHnM83MJJ6WXz7onMUmjNmtQv78kmxeF
+         XB8DIRDWGxRFsSQOwCNG43xg19tdPO4EOrQG6xVuLFEtPlMu9LbtL5yIWRdNWjC/yQYh
+         NoJ1q6vJqd5DDlp61HZUGev3KkU8rkacqOmKKFkHiJ7vPMqx+mmjM+Ap9/TyYg2xbSzC
+         7vnKJleOwmWcIQnep+99tIY15wLohfZn710RCQ9YpKjDXYpCl/t6A0sov+1dyP9p+ap7
+         iIow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798709681; x=1799314481;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SxaTuSRX9H83h3XBsBLFaSx9kr7AwgS0JHvuINpemz4=;
+        b=gFzyzbPZmrDcI2S6sysZ3TQ7+SfULKqlAQq9RON0OnnpwZ/YnNyHrxM1FB9kxRv/UC
+         cOKsZt9EZKwCs9XKhBFRhdsh/GoLXsUa4r7o2ileJhnOewRj8cH7nvHmG7ZOVrMZuIS2
+         s6c7CGh/AGUSbB7x+HHJODaJZu3cgiCuIY78nDMIXxbLTNpOQU8YNhQlyqg08BSPWgGq
+         WuvH1a8X8FuoGulmMkpGsOKYHfgRlfh1W3QUq0NJ1u2hBXRJjehgSPCVvgIm0ofLCGNI
+         5THn2T0x+7/8Kjx4ACDrI38TsIPqxxfP+5aswROS63Fd/PeFPc3YQRhpHq+0n6wSZkXO
+         J62w==
+X-Forwarded-Encrypted: i=1; AL+hErF6E0WKy+sMZZ5c/GdEwDdpqhPOmhgrj0N0+BHjvtD+7ZnfjA1GoDqOg6UjOuB1va2GpXJIPA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHvoJCVcfUdBb8hMPmEdOyYXcloKG1ZmprAypM4v9QiHmZx8hQ5
+	O7q+lkQLmE1VfF1iNaN/auo7LRgp92Q2aZ4fffO6D9xwcPFrp+cDfVSZGDxP3Uz7Y0I=
+X-Gm-Gg: AZFdTZfBeowdMtJEFlkK5k3wXnl62DWAXBwTjKgOCajLWpxP2CyfM3KzMbmR1QWQKN9
+	hhd9ku8byI7nR/T67mbjiMOq+cZjPeP8g++Qi6RAL54owq5u84TUWT2THOA+WbvETmtosab0mUs
+	LC0pLPGt8/e2VjLpOtMJdpX8SUSxyYJe8iOcSQfguCtwnHr+/gXvEC/NnO8syKMZTSxmYkKQ0Rd
+	0kwXffjQjhu9VVUoKWojhKvEwjCR6wqyPrkim5ZHoRdWrzoER6f7iW0CwE2hL9LTHCg2ssO2mWA
+	Ct9nA0b71/Z5dX5yKIj6YMzZzirbtWuZZzAyil5oWCvq2OF3xXW3IxMshjdx8JXkw4mL3MP4go2
+	XhRCidTmSLB3TXdpQxdUEKbnVfbXkHmyKsMkY5OEZmWApiJ8udeitHHXEMa1x1h6uITED79y+3q
+	0jOqMa2ACSmq82vUmm4G7K0oOfv5i2InS1vFJkkP/sJsKah2j8SDkV1grx/RRnvSbhgJE/bBnbq
+	T8tTUnqqsJxXU1s2kLyvKcHrg0TVytis1ojBGMzhj4WcXvoilVDk5Mh8NSme0w3Y7DtLnCibZYy
+	YcEEkTKtn5dVGWUiCA4fmbPb79UknjDRgu9ENik0ag==
+X-Received: by 2002:a05:600c:3acf:b0:4bd:8956:753a with SMTP id 5b1f17b1804b1-4bdcf8b091emr465912725e9.24.1798709681230;
+        Thu, 31 Dec 2026 01:34:41 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f16cdb738dsm23073218f8f.22.2026.12.31.01.34.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 01:34:40 -0800 (PST)
+Date: Thu, 31 Dec 2026 12:34:36 +0300
+From: Dan Carpenter <dan@pereq.eu>
+To: David Howells <dhowells@redhat.com>
+Cc: Paulo Alcantara <pc@manguebit.org>, netfs@lists.linux.dev
+Subject: [bug report] netfs: New writeback implementation
+Message-ID: <azYhrI-Ghms--Zug@stanley.mountain>
 X-Mailing-List: netfs@lists.linux.dev
 List-Id: <netfs.lists.linux.dev>
 List-Post: <mailto:netfs@lists.linux.dev>
@@ -69,176 +93,62 @@ List-Unsubscribe: <mailto:netfs+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:netfs+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1798638275; 
-	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=1i1IqafejRnTmSQXBFQg2TDV9YNFVk3vQ1MKq9la8GU=; 
-	b=iLfo0B4NRI/z1jJQ8PwImkeD5wDWGi+PL4lqpX9cCk4QE85VbKKH//igDkRyj++MysnxRITVJv2S
-	Ldp8JnMxtXZmS2UooZ7X3sN58y6di9PrRLpLd0ismn4+k/uRGX4vpHYdtnGF7VVdyj13d/Z7Xn+dbW
-	4j3HiDPP0ib8OOhSLtMEUVveSl4N7e1g+8+uGcX5LvNluW+xF4gnl0bZIzTcrBFg56sgdZXwIedKxJ
-	9w+wsGRSN3moIExtgbTTj0/HctR92SUHFQlAFNkDJVnKfHcBVE0kenD2ymvB5mDAX7BZNgNHmTGv4v
-	qS3dm8/uoYmFQJXLvuw9i4W543h4T/TQ==
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Like ITER_BVECQ, the iterator type ITER_XARRAY has only few users: the
-network filesystem library, OrangeFS and a KUnit test. All of them are
-optional, but every kernel carries the code to walk such iterators,
-which hurts in size-constrained environments, like flash ROM chips.
+Hello David Howells,
 
-Add the hidden option ITER_XARRAY, and select it from NETFS_SUPPORT,
-ORANGEFS_FS and TEST_IOV_ITER. Without it, iov_iter_is_xarray() is
-always false, so the compiler drops the branches, and iov_iter_xarray()
-isn’t available.
+Commit 288ace2f57c9 ("netfs: New writeback implementation") from Mar
+18, 2024 (linux-next), leads to the following Smatch static checker
+warning:
 
-The other iterator types stay unconditional. ITER_UBUF, ITER_IOVEC,
-ITER_KVEC and ITER_BVEC are used by core code, for example, in
-fs/read_write.c and fs/splice.c, and ITER_DMABUF_MAP costs only
-64 bytes.
+	fs/netfs/write_issue.c:335 netfs_advance_write()
+	error: we previously assumed 'subreq' could be null (see line 331)
 
-With GCC 12.5.0, this shrinks the text of tinyconfig by another
-3520 bytes on i386 and 3808 bytes on x86_64.
+fs/netfs/write_issue.c
+    312 size_t netfs_advance_write(struct netfs_io_request *wreq,
+    313 			   struct netfs_io_stream *stream,
+    314 			   uoff_t start, size_t len, bool to_eof)
+    315 {
+    316 	struct netfs_io_subrequest *subreq = stream->construct;
+    317 	size_t part;
+    318 
+    319 	if (!stream->avail) {
+    320 		_leave("no write");
+    321 		return len;
+    322 	}
+    323 
+    324 	_enter("R=%x[%x]", wreq->debug_id, subreq ? subreq->debug_index : 0);
+    325 
+    326 	if (subreq && start != subreq->start + subreq->len) {
+    327 		netfs_issue_write(wreq, stream);
+    328 		subreq = NULL;
+    329 	}
+    330 
+    331 	if (!stream->construct)
+    332 		netfs_prepare_write(wreq, stream, start);
+                                                  ^^^^^^^
+netfs_prepare_write() leaves stream->construct NULL when
+netfs_alloc_subrequest() fails.
 
-Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
----
+    333 	subreq = stream->construct;
+    334 
+--> 335 	part = umin(stream->sreq_max_len - subreq->len, len);
+                                                   ^^^^^^^^^^^
+NULL dereference.
 
-Notes:
-    Claude Code (claude-opus-5-6) wrote the patch and the commit message.
-    
-    i386 and x86_64 tinyconfig and defconfig build without warnings, also
-    without any network filesystem, and with OrangeFS as the only user.
-    These x86_64 defconfig kernels, except the OrangeFS one, and an i386
-    kernel with a serial console and an initramfs boot in QEMU. The iov_iter
-    and bvecq KUnit tests, including the four for ITER_XARRAY, pass in QEMU.
-    Network filesystems and OrangeFS were only built, not run.
+    336 	_debug("part %zx/%zx %zx/%zx", subreq->len, stream->sreq_max_len, part, len);
+    337 	subreq->len += part;
+    338 	subreq->nr_segs++;
+    339 	stream->submit_extendable_to -= part;
+    340 
 
- fs/netfs/Kconfig    | 1 +
- fs/orangefs/Kconfig | 1 +
- include/linux/uio.h | 2 +-
- lib/Kconfig         | 6 ++++++
- lib/Kconfig.debug   | 1 +
- lib/iov_iter.c      | 2 ++
- lib/scatterlist.c   | 4 ++++
- 7 files changed, 16 insertions(+), 1 deletion(-)
+Commit 8fb45a934661 ("netfs: break unbuffered write when
+netfs_alloc_subrequest() fails") made netfs_prepare_write() return
+early on allocation failure and fixed the caller in direct_write.c,
+but netfs_advance_write() still dereferences stream->construct.  It
+returns a size_t, so I wasn't sure how the error should be passed
+back.
 
-diff --git a/fs/netfs/Kconfig b/fs/netfs/Kconfig
-index 69748074cded5..03a54036efdce 100644
---- a/fs/netfs/Kconfig
-+++ b/fs/netfs/Kconfig
-@@ -3,6 +3,7 @@
- config NETFS_SUPPORT
- 	tristate
- 	select ITER_BVECQ
-+	select ITER_XARRAY
- 	help
- 	  This option enables support for network filesystems, including
- 	  helpers for high-level buffered I/O, abstracting out read
-diff --git a/fs/orangefs/Kconfig b/fs/orangefs/Kconfig
-index 890c0ae9a4530..88a9723b0f2c4 100644
---- a/fs/orangefs/Kconfig
-+++ b/fs/orangefs/Kconfig
-@@ -2,6 +2,7 @@
- config ORANGEFS_FS
- 	tristate "ORANGEFS (Powered by PVFS) support"
- 	select FS_POSIX_ACL
-+	select ITER_XARRAY
- 	help
- 	   Orange is a parallel file system designed for use on high end
- 	   computing (HEC) systems.
-diff --git a/include/linux/uio.h b/include/linux/uio.h
-index 1a738db45e083..ccdb76b4da918 100644
---- a/include/linux/uio.h
-+++ b/include/linux/uio.h
-@@ -154,7 +154,7 @@ static inline bool iov_iter_is_bvecq(const struct iov_iter *i)
- 
- static inline bool iov_iter_is_xarray(const struct iov_iter *i)
- {
--	return iov_iter_type(i) == ITER_XARRAY;
-+	return IS_ENABLED(CONFIG_ITER_XARRAY) && iov_iter_type(i) == ITER_XARRAY;
- }
- 
- static inline bool iov_iter_is_dmabuf_map(const struct iov_iter *i)
-diff --git a/lib/Kconfig b/lib/Kconfig
-index d9ad0826d9fdb..89d4499d53945 100644
---- a/lib/Kconfig
-+++ b/lib/Kconfig
-@@ -490,6 +490,12 @@ config ITER_BVECQ
- 	  Support for I/O iterators over a segmented queue of bio_vec[] arrays
- 	  (struct bvecq).  Selected by the users of iov_iter_bvec_queue().
- 
-+config ITER_XARRAY
-+	bool
-+	help
-+	  Support for I/O iterators over the pages in an xarray.  Selected by
-+	  the users of iov_iter_xarray().
-+
- config SG_SPLIT
- 	def_bool n
- 	help
-diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-index a5a39453217d2..853f9675faf1b 100644
---- a/lib/Kconfig.debug
-+++ b/lib/Kconfig.debug
-@@ -2369,6 +2369,7 @@ config TEST_IOV_ITER
- 	depends on KUNIT
- 	depends on MMU
- 	select ITER_BVECQ
-+	select ITER_XARRAY
- 	default KUNIT_ALL_TESTS
- 	help
- 	  Enable this to turn on testing of the operation of the I/O iterator
-diff --git a/lib/iov_iter.c b/lib/iov_iter.c
-index 172902b276a8d..244022215c1b3 100644
---- a/lib/iov_iter.c
-+++ b/lib/iov_iter.c
-@@ -767,6 +767,7 @@ void iov_iter_bvec_queue(struct iov_iter *i, unsigned int direction,
- EXPORT_SYMBOL(iov_iter_bvec_queue);
- #endif /* CONFIG_ITER_BVECQ */
- 
-+#ifdef CONFIG_ITER_XARRAY
- /**
-  * iov_iter_xarray - Initialise an I/O iterator to use the pages in an xarray
-  * @i: The iterator to initialise.
-@@ -794,6 +795,7 @@ void iov_iter_xarray(struct iov_iter *i, unsigned int direction,
- 	};
- }
- EXPORT_SYMBOL(iov_iter_xarray);
-+#endif /* CONFIG_ITER_XARRAY */
- 
- void iov_iter_dmabuf_map(struct iov_iter *i, unsigned int direction,
- 			 struct dma_buf_io_map *map,
-diff --git a/lib/scatterlist.c b/lib/scatterlist.c
-index bc96c89f68735..c30f52c6048e9 100644
---- a/lib/scatterlist.c
-+++ b/lib/scatterlist.c
-@@ -1332,6 +1332,7 @@ static ssize_t extract_bvecq_to_sg(struct iov_iter *iter,
- }
- #endif /* CONFIG_ITER_BVECQ */
- 
-+#ifdef CONFIG_ITER_XARRAY
- /*
-  * Extract up to sg_max folios from an XARRAY-type iterator and add them to
-  * the scatterlist.  The pages are not pinned.
-@@ -1381,6 +1382,7 @@ static ssize_t extract_xarray_to_sg(struct iov_iter *iter,
- 		iov_iter_advance(iter, ret);
- 	return ret;
- }
-+#endif /* CONFIG_ITER_XARRAY */
- 
- /**
-  * extract_iter_to_sg - Extract pages from an iterator and add to an sglist
-@@ -1433,9 +1435,11 @@ ssize_t extract_iter_to_sg(struct iov_iter *iter, size_t maxsize,
- 		return extract_bvecq_to_sg(iter, maxsize, sgtable, sg_max,
- 					   extraction_flags);
- #endif
-+#ifdef CONFIG_ITER_XARRAY
- 	case ITER_XARRAY:
- 		return extract_xarray_to_sg(iter, maxsize, sgtable, sg_max,
- 					    extraction_flags);
-+#endif
- 	default:
- 		pr_err("%s(%u) unsupported\n", __func__, iov_iter_type(iter));
- 		WARN_ON_ONCE(1);
--- 
-2.56.1
-
+regards,
+dan carpenter
